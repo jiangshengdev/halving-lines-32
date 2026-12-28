@@ -1,0 +1,10 @@
+.lake/
+__pycache__/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.pyc
+*.so
+*.jsonl
+*.zst

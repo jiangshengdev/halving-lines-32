@@ -1,0 +1,11 @@
+# Authorship and scope of review
+
+Jiang Sheng directed the research, chose the problem and requested independent checks and public release. The mathematics, formalization, search tools and documentation were developed with AI assistance.
+
+OpenAI Codex developed the 32-point argument, found the integer witness, implemented the Lean proofs and reproducibility tools, and ran the source-proof checks. The 30-point and 28-point dependencies have their own [H30](https://github.com/jiangshengdev/halving-lines-30/blob/e1664c055436df976706a2aee1c1f8eaae580ddc/CONTRIBUTIONS.md) and [H28](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/CONTRIBUTIONS.md) credits. Adam Henriksson supplied the earlier 30-point construction through his published work. See [NOTICE.md](NOTICE.md).
+
+Separate Gemini and Claude sessions reviewed the underlying mathematical argument before release. These were AI reviews. Their scope does not include validation of this release workflow, and no human peer review is claimed. No endorsement by a model provider is implied.
+
+The mathematical question, the correspondence between ordinary geometry and the formal statement, and machine checking of the resulting terms are separate review tasks. See the [proof guide](audit/guide.md) and [machine-checking boundary](audit/README.md). The project makes no priority claim.
+
+For a reproducible report, identify the commit or the SHA-256 of `SHA256SUMS`, the theorem or path, and the command and diagnostic. Omit credentials and account details.

@@ -1,0 +1,673 @@
+H32.halving_lines_32_exact :
+  IsGreatest
+    {p |
+      ∃ s,
+        s.card = 32 ∧
+          (∀ a ∈ s,
+              ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) ∧
+            ∃ ls,
+              ls.card = p ∧
+                ∀ (ℓ : Set (ℝ × ℝ)),
+                  ℓ ∈ ls ↔
+                    ∃ A B C,
+                      (A ≠ 0 ∨ B ≠ 0) ∧
+                        ℓ = {x | A * x.1 + B * x.2 + C = 0} ∧
+                          {x ∈ s | 0 < A * x.1 + B * x.2 + C}.card = 15 ∧ {x ∈ s | A * x.1 + B * x.2 + C < 0}.card = 15}
+    77
+'H32.halving_lines_32_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.lines_upper77 (s : Finset H30.Point) (n : s.card = 32) (gp : H30.GeneralPosition s) : (H32.lines s).card ≤ 77
+'H32.lines_upper77' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.halving_lines_32_lower77 :
+  ∃ s,
+    s.card = 32 ∧
+      (∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) ∧
+        ∃ lines,
+          lines.card = 77 ∧
+            ∀ (ℓ : Set (ℝ × ℝ)),
+              ℓ ∈ lines ↔
+                ∃ A B C,
+                  (A ≠ 0 ∨ B ≠ 0) ∧
+                    ℓ = {p | A * p.1 + B * p.2 + C = 0} ∧
+                      {p ∈ s | 0 < A * p.1 + B * p.2 + C}.card = 15 ∧ {p ∈ s | A * p.1 + B * p.2 + C < 0}.card = 15
+'H32.halving_lines_32_lower77' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.exact_pairs :
+  IsGreatest {p | ∃ s, s.card = 32 ∧ H30.GeneralPosition s ∧ {z ∈ s.offDiag | H32.Balanced s z.1 z.2}.card = 2 * p} 77
+'H32.exact_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.exact_words : IsGreatest {p | ∃ β a u, a.card = 32 ∧ (H30.Word.count u fun g => g = 16) = p} 77
+'H32.exact_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.list_exact :
+  IsGreatest {p | ∃ q, q.length = 496 ∧ (∀ x < 32, H30.Literal.pos 32 q 496 x + x = 31) ∧ List.count 16 q = p} 77
+'H32.list_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.mem_affineSet {s : Finset H30.Point} {ℓ : Set H30.Point} (n : s.card = 32) : ℓ ∈ H32.affineSet s ↔ ℓ ∈ H32.lines s
+'H32.mem_affineSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.affineSet_eq {s : Finset H30.Point} (n : s.card = 32) : H32.affineSet s = ↑(H32.lines s)
+'H32.affineSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.oriented_count {s : Finset H30.Point} (gp : H30.GeneralPosition s) (w : H30.Sweep s) :
+  (H32.lines s).card = (H30.Word.forwardPairs w (H32.Balanced s)).card
+'H32.oriented_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.classify {s : Finset H30.Point} (f : H30.Shear s) (gp : H30.GeneralPosition s) (n : s.card = 32) {t : ℕ}
+  {a b : H30.Point} (ht : t < (f.schedule gp).word.L) (st : (f.schedule gp).word.step t a b) :
+  H32.Balanced s a b ↔ (f.schedule gp).word.rank t b = 16
+'H32.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.real_to_word (s : Finset H30.Point) (n : s.card = 32) (gp : H30.GeneralPosition s) :
+  ∃ w, (H32.lines s).card = H30.Word.count w fun g => g = 16
+'H32.real_to_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.upper77 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 32) : (H30.Word.count w fun g => g = 16) ≤ 77
+'H30.Word.upper77' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.upper77_of_sharp {α : Type} {s : Finset α} (ub : H32.Retain.Thirty α) (ten : H30.Dry.WCap 10 10 7 33)
+  (w : H30.Sweep s) (n : s.card = 32) : (H30.Word.count w fun g => g = 16) ≤ 77
+'H30.Word.upper77_of_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.word_upper70 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 30) : (H30.Word.count w fun g => g = 15) ≤ 70
+'H30.word_upper70' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.W10_10_7.bound : H30.Dry.WCap 10 10 7 33
+'H30.Cert.W10_10_7.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.frame78 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 32) (ub : H32.Retain.Thirty α)
+  (high : 78 ≤ H30.Word.count w fun g => g = 16) :
+  ∃ T, H30.Frame78 13 (H30.Word.leg₀ T.inner T.W) (H30.Word.leg₁ T.inner T.W) (H30.Word.leg₂ T.inner T.W)
+'H30.Word.frame78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.kept78 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (l : (A.home 13).card ≤ (B.home 13).card) (r : (B.home 13).card ≤ (C.home 13).card) :
+  H30.record78 A B C ∈ H30.Budget78.kept (H30.spare 13 A B C).card
+'H30.Frame78.kept78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.dry_cycle78 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (zero : (H30.spare 13 A B C).card = 0) (a : 1 ≤ (A.home 13).card) (b : 1 ≤ (B.home 13).card)
+  (c : 1 ≤ (C.home 13).card) :
+  ∃ xs ys zs, H30.Finite.DryCycle78 (A.home 13).card (B.home 13).card (C.home 13).card xs ys zs
+'H30.Frame78.dry_cycle78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Budget78.use_weight78 {k a b e f n : ℕ} (l : 1 ≤ a) (r : 1 ≤ b) (w : H30.Dry.WCap k (a - 1) (b - 1) n) :
+  H30.Budget78.Limit k a b 0 e f n
+'H30.Budget78.use_weight78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.bound248 {α : Type} : H30.Bound248 α
+'H30.bound248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.shallow248 {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (high : 75 ≤ H30.Word.gates w W 15) : 248 ≤ H30.Word.shallow w 11
+'H30.Word.shallow248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.Witness77.distinct : H32.Witness77.Q.Nodup
+'H32.Witness77.distinct' does not depend on any axioms
+H32.Witness77.position : (H32.Witness77.Q.all fun a => H32.Witness77.Q.all (H32.Witness77.general a)) = true
+'H32.Witness77.position' does not depend on any axioms
+H32.Witness77.count : (List.map H32.Witness77.degree H32.Witness77.Q).sum = 154
+'H32.Witness77.count' does not depend on any axioms
+H32.Witness77.card_points : H32.Witness77.points.card = 32
+'H32.Witness77.card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.Witness77.general_position : H30.GeneralPosition H32.Witness77.points
+'H32.Witness77.general_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.Witness77.line_count : (H32.lines H32.Witness77.points).card = 77
+'H32.Witness77.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.Word77.length : H32.Word77.exampleWord.length = 496
+'H32.Word77.length' does not depend on any axioms
+H32.Word77.middle : List.count 16 H32.Word77.exampleWord = 77
+'H32.Word77.middle' does not depend on any axioms
+H32.Word77.checked :
+  ((List.range 32).all fun x =>
+      decide (List.foldl (fun v g => H30.Literal.swapAt 32 g v) x H32.Word77.exampleWord + x + 1 = 32)) =
+    true
+'H32.Word77.checked' does not depend on any axioms
+H32.Word77.reversed : H30.Literal.Reversal 32 H32.Word77.exampleWord
+'H32.Word77.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.Word77.attained : ∃ w, (H30.Word.count w fun g => g = 16) = 77
+'H32.Word77.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.ordered_pairs_eq (s : Finset H30.Point) (gp : H30.GeneralPosition s) :
+  {p ∈ s.offDiag | H32.Balanced s p.1 p.2}.card = 2 * (H32.lines s).card
+'H32.ordered_pairs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Literal.Reversal.onto {n t : ℕ} {q : List ℕ} (V : H30.Literal.Reversal n q) (ht : t < q.length) :
+  ∃ x y, x < y ∧ y < n ∧ V.time x y = t
+'H30.Literal.Reversal.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Literal.to_sweep {n : ℕ} {q : List ℕ} (V : H30.Literal.Reversal n q) :
+  ∃ w, ∀ (g : ℕ), (H30.Word.count w fun i => i = g) = List.count g q
+'H30.Literal.to_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Literal.from_sweep {α : Type} {s : Finset α} (w : H30.Sweep s) (size : 2 ≤ s.card) :
+  ∃ q, H30.Literal.Reversal s.card q ∧ ∀ (g : ℕ), List.count g q = H30.Word.count w fun i => i = g
+'H30.Literal.from_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+H32.same_counts :
+  {p | ∃ q, q.length = 496 ∧ (∀ x < 32, H30.Literal.pos 32 q 496 x + x = 31) ∧ List.count 16 q = p} =
+    {p | ∃ β a u, a.card = 32 ∧ (H30.Word.count u fun g => g = 16) = p}
+'H32.same_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Trim.shape26 {α : Type} {s : Finset α} {w : H30.Sweep s} (T : H30.Trim w) (n : s.card = 29)
+  (exactQ : H30.Word.shallow w 11 ≤ 246) :
+  have D := H30.Word.leg₀ T.inner T.W;
+  have E := H30.Word.leg₁ T.inner T.W;
+  have F := H30.Word.leg₂ T.inner T.W;
+  have a := (D.home 11).card;
+  have b := (E.home 11).card;
+  have c := (F.home 11).card;
+  H30.Layer26 11 D E F ∧
+    (H30.spare 11 D E F).card = 0 ∧
+      H30.used 11 D E F = 0 ∧
+        (H30.good26 a b c ∨ H30.good26 b c a ∨ H30.good26 c a b) ∧
+          H30.internal26 F D E 11 = H30.prize26 a ∧
+            H30.internal26 D E F 11 = H30.prize26 b ∧ H30.internal26 E F D 11 = H30.prize26 c
+'H30.Trim.shape26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Window.clock_shift {L : ℕ} (W : H30.Window L) (pos : 0 < L) (t : ℕ) : W.clock (t + L) = W.clock t + 3
+'H30.Window.clock_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Window.clock_even {L : ℕ} (W : H30.Window L) (pos : 0 < L) {t : ℕ} (h : W.covers t) : W.clock t % 2 = 0
+'H30.Window.clock_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.central26_sum {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (U : H30.Window w.L) : U.sum (H30.Word.central26 w W) = H30.Word.gates w W 15
+'H30.Word.central26_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.both26_total {α : Type} {s : Finset α} (w : H30.Sweep s) {p : α} (n : s.card = 29) (hp : p ∈ s)
+  (first : ∃ t, H30.Word.rank w t p = 0) (a : ℕ) : H30.span a (a + w.L) (H30.Word.atPole w p H30.Word.both26) = 2
+'H30.Word.both26_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.charge26_miss {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) {p : α} {t : ℕ}
+  (n : s.card = 29) (hp : p ∈ s) (first : ∃ t, H30.Word.rank w t p = 0) {y : α} (e : H30.Word.step w t p y)
+  (g : H30.Word.both26 (H30.Word.rank w t y)) (miss : H30.Word.rank w t y ≠ H30.Word.chosen26 w W t) :
+  H30.Word.charge26 w W p ≤ 1
+'H30.Word.charge26_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.start26 {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) {p q : α} {a b : ℕ} (n : s.card = 29)
+  (size : 5 ≤ s.card) (A : (H30.Word.motion w size).Mark p a) (B : (H30.Word.motion w size).Mark q (b + w.L))
+  (pq : p ≠ q) (ab : a ≤ b) (len : b < a + w.L) : ∃ u, H30.Word.Start26 w W p a b u
+'H30.Word.start26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Window.plan26_total {L : ℕ} (W U : H30.Window L) (pos : 0 < L) {x y z : ℕ} (x1 : U.a ≤ x) (x2 : x ≤ U.b)
+  (y1 : U.b + L ≤ y) (y2 : y ≤ U.c + L) (z1 : U.c ≤ z) (z2 : z ≤ U.a + L) :
+  (W.plan26 U.a U.b x).pos + (W.plan26 (U.b + L) (U.c + L) y).pos + (W.plan26 U.c (U.a + L) z).pos ≤ 3 ∧
+    (W.plan26 U.a U.b x).r + (W.plan26 (U.b + L) (U.c + L) y).r + (W.plan26 U.c (U.a + L) z).r ≤ 3
+'H30.Window.plan26_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Trim.cover26 {α : Type} {s : Finset α} {w : H30.Sweep s} (T : H30.Trim w) (W : H30.Window w.L) (n : s.card = 29) :
+  H30.Word.gates w W 15 ≤
+    T.W.sum (H30.Word.keep26 w T.core W) + H30.Word.charge26 w W T.p + H30.Word.charge26 w W T.q +
+      H30.Word.charge26 w W T.r
+'H30.Trim.cover26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Trim.on_leg26 {α : Type} {s : Finset α} {w : H30.Sweep s} (T : H30.Trim w) (W : H30.Window w.L) (n : s.card = 29)
+  {p : α} {u : ℕ} (A : H30.Leg T.core) (eq : A.w = T.inner) (forward : A.back = false) (deleted : p ∉ T.core)
+  (arc : ∀ (t : ℕ), A.a ≤ t → t < A.b → T.W.covers t) (H : H30.Word.Start26 w W p A.a A.b u) :
+  H30.span A.a A.b (H30.Word.keep26 w T.core W) ≤ A.score26 (W.plan26 A.a A.b u)
+'H30.Trim.on_leg26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.plans26 {α : Type} {s : Finset α} {w : H30.Sweep s} {size : 5 ≤ s.card} (D : (H30.Word.motion w size).Cuts)
+  (W : H30.Window w.L) (n : s.card = 29) (high : 75 ≤ H30.Word.gates w W 15) :
+  have T := H30.Word.poles26 D;
+  have U := T.W;
+  ∃ X Y Z,
+    X.r + Y.r + Z.r ≤ 3 ∧
+      X.pos + Y.pos + Z.pos ≤ 3 ∧
+        69 + X.r + Y.r + Z.r ≤
+          (H30.Word.leg₀ T.inner U).score26 X + (H30.Word.leg₁ T.inner U).score26 Y +
+            (H30.Word.leg₂ T.inner U).score26 Z
+'H30.Word.plans26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.task26 {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (q : H30.Word.shallow w 11 ≤ 246) (high : 75 ≤ H30.Word.gates w W 15) :
+  ∃ T A B C X Y Z, H30.Task26 A B C X Y Z ∧ H30.good26 (A.home 11).card (B.home 11).card (C.home 11).card
+'H30.Word.task26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.conflict26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} {g i j : ℕ}
+  (P : H30.Task26 A B C X Y Z) (lo : 13 ≤ g) (hi : g ≤ 14) (u : A.cell (B.home 11) g i) (v : A.cell (C.home 11) g j) :
+  (A.home 11).card + i + j ≠ g
+'H30.Task26.conflict26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.split26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} (P : H30.Task26 A B C X Y Z) :
+  A.score26 X = A.mixed26 (B.home 11) X + A.inner26 (B.home 11) X + A.inner26 (C.home 11) X
+'H30.Task26.split26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.mixed26_limit {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26}
+  (P : H30.Task26 A B C X Y Z) : A.mixed26 (B.home 11) X + (A.home 11).card ≤ 13 + X.pos
+'H30.Task26.mixed26_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.tick26_eq {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} {t u : ℕ}
+  (P : H30.Task26 A B C X Y Z) (ht : t ≤ A.len) (hu : u ≤ A.len)
+  (eq : A.tick26 (B.home 11) X t = A.tick26 (B.home 11) X u) :
+  X.f t = X.f u ∧
+    X.height t = X.height u ∧
+      A.front (B.home 11) (X.height t) t = A.front (B.home 11) (X.height u) u ∧
+        A.front (C.home 11) (X.height t) t = A.front (C.home 11) (X.height u) u
+'H30.Task26.tick26_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.spots_limit26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26}
+  (P : H30.Task26 A B C X Y Z) :
+  A.distinct26 X (B.home 11) + A.distinct26 X (C.home 11) + (A.home 11).card ≤ 14 + X.pos + X.r
+'H30.Task26.spots_limit26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.target26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} (P : H30.Task26 A B C X Y Z) :
+  87 + (X.r + Y.r + Z.r) + 3 * (3 - (X.pos + Y.pos + Z.pos)) ≤
+    H30.value26 C A B Z Y + H30.value26 A B C X Z + H30.value26 B C A Y X
+'H30.Task26.target26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.budget {α : Type} {s : Finset α} {A B C : H30.Leg s} {r : ℕ} (P : H30.Layer26 r A B C) :
+  r + (H30.spare r A B C).card + H30.used r A B C ≤ H30.total3 A B C r + 4
+'H30.Layer26.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.free_interval {α : Type} {s : Finset α} {A B C : H30.Leg s} {z : α} {r : ℕ} (P : H30.Layer26 r A B C)
+  (few : (H30.spare r A B C).card ≤ 1) (hz : z ∈ H30.spare r A B C) :
+  (A.mass fun x x_1 g => x = z ∧ H30.quad r g) +
+      (r - (A.home r).card - A.prior (H30.spare r A B C) 0 z - A.prior (B.home r) 0 z) ≤
+    min (A.rev.prior (C.home r) 0 z) (r + 4 - (A.home r).card - A.rev.prior (H30.spare r A B C) 0 z) +
+      A.passed (H30.spare r A B C) A.len z
+'H30.Layer26.free_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.free_total {α : Type} {s : Finset α} {A B C : H30.Leg s} {r : ℕ} (P : H30.Layer26 r A B C)
+  (few : (H30.spare r A B C).card ≤ 1) :
+  ∑ z ∈ H30.spare r A B C, A.push z (r + 1) + ∑ z ∈ H30.spare r A B C, A.push z (r + 2) +
+          ∑ z ∈ H30.spare r A B C, A.push z (r + 3) +
+        ∑ z ∈ H30.spare r A B C, A.push z (r + 4) +
+      (H30.spare r A B C).card * (r + 4 - (A.home r).card) ≤
+    A.front (H30.spare r A B C) (r + 1) 0 + A.front (H30.spare r A B C) (r + 2) 0 +
+                A.front (H30.spare r A B C) (r + 3) 0 +
+              A.front (H30.spare r A B C) (r + 4) 0 +
+            H30.Lengths.pairs (H30.spare r A B C).card +
+          A.charge (B.home r) (H30.spare r A B C) (r + 4 - (A.home r).card) +
+        A.rev.charge (C.home r) (H30.spare r A B C) (r + 4 - (A.home r).card) +
+      A.zz (H30.spare r A B C)
+'H30.Layer26.free_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.mixed_one26 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Layer26 11 A B C)
+  (one : (H30.spare 11 A B C).card = 1) :
+  H30.fourVol A B C 11 ≤
+    H30.internal26 A B C 11 + H30.cost26 A B C 11 + (H30.internal26 B C A 11 + H30.cost26 B C A 11) +
+        (H30.internal26 C A B 11 + H30.cost26 C A B 11) +
+      42
+'H30.Layer26.mixed_one26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Share.charge_quad_spare {α : Type} {s : Finset α} {r : ℕ} {D : H30.Leg s} {U Z : Finset α} {M N : Finset (α × α)}
+  {S T : ℕ} (h : H30.Share D U M N) (sub : U ⊆ s) (o : H30.Outward D U)
+  (allow : 4 + D.inside U r + (U.card - (S + 1)) ≤ T) (cap : ℕ)
+  (prior :
+    ∀ y ∈ U,
+      ∀ t ≤ D.len,
+        H30.quad r (D.rank t y) → D.prior U t y ≤ cap - Z.card + {z ∈ Z | D.prior U 0 y < D.prior U 0 z}.card) :
+  D.quadArea U r + ∑ x ∈ U, (H30.Rows.row M x - T) + H30.Lengths.pairs (U.card - S) ≤
+    M.card + ∑ y ∈ U, (H30.Rows.row N y - S) + D.rowBonus U Z cap S
+'H30.Share.charge_quad_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.raw_row26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {S T : ℕ} (P : H30.Layer26 11 A B C)
+  (few : (H30.spare 11 A B C).card ≤ 1) (a : 15 - (A.home 11).card - (H30.spare 11 A B C).card ≤ S)
+  (c : 15 - (C.home 11).card - (H30.spare 11 A B C).card ≤ T) (hs : 4 + C.inside (B.home 11) 11 ≤ S)
+  (ht : 4 + A.inside (B.home 11) 11 ≤ T)
+  (joint : (B.home 11).card + 3 + max (A.inside (B.home 11) 11) (C.inside (B.home 11) 11) ≤ S + T) :
+  H30.internal26 A B C 11 + H30.cost26 A B C 11 + H30.Lengths.pairs ((B.home 11).card - S) +
+      H30.Lengths.pairs ((B.home 11).card - T) ≤
+    H30.Lengths.pairs (B.home 11).card + (B.home 11).card * (H30.spare 11 A B C).card
+'H30.Layer26.raw_row26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Rate26.take {k p q : ℕ} {v u : List ℕ} {x : H30.Chip.Token} (ok : H30.Rate26.page k x.c p q = true)
+  (e : H30.Finite.Asc v x.i u) (len : v.length = k) :
+  H30.Cert.unit p (H28.Finite.Rank.rank u) + (H30.Rate26.hot x).toNat ≤
+    H30.Cert.unit p (H28.Finite.Rank.rank v) + (H30.Rate26.low x).toNat
+'H30.Rate26.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Rate26.follow {a b c k : ℕ} {v w : List ℕ} {F : ℕ → ℕ} {xs : List H30.Chip.Token}
+  (ok : H30.Rate26.complete k a b F = true) (l : a ≤ c) (path : H30.Chip.Path v xs w) (len : v.length = k)
+  (ord : List.Pairwise H30.Chip.Token.order xs) (fit : ∀ x ∈ xs, c ≤ x.c ∧ x.c < b) :
+  List.countP H30.Rate26.hot xs ≤ H30.Cert.unit (F c) (H28.Finite.Rank.rank v) + List.countP H30.Rate26.low xs
+'H30.Rate26.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Rate26.sound {a b k : ℕ} {F : ℕ → ℕ} {n : ℕ} (ok : H30.Rate26.complete k a b F = true)
+  (start : H30.Cert.unit (F a) (H28.Finite.Rank.rank (List.range k)) ≤ n) : H30.Rate26.Bound k a b n
+'H30.Rate26.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Rate26.scalar26 : H30.Rate26.Bound 8 7 21 23
+'H30.Rate26.scalar26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.phys_quad26 {α : Type} {s U : Finset α} {t : ℕ} {x y : α} (D : H30.Leg s) (F : H30.Plan26) (sd : Bool)
+  (sub : U ⊆ s) (disj : Disjoint (D.home 11) U) (e : D.step t x y) (hx : x ∈ U) (hy : y ∈ U)
+  (live : H30.quad 11 (D.rank t y)) : H30.Rate26.hot (D.tag26 U sd F t y) = true
+'H30.Leg.phys_quad26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.tag_quad26 {α : Type} {s U : Finset α} (D : H30.Leg s) (F : H30.Plan26) (sd : Bool) (sub : U ⊆ s)
+  (disj : Disjoint (D.home 11) U) :
+  have xs := D.copyAt U (D.tag26 U sd F) D.len;
+  D.quadArea U 11 ≤ List.countP H30.Rate26.hot xs ∧ List.countP H30.Rate26.low xs = D.inside U 11
+'H30.Leg.tag_quad26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.silent_low26 {α : Type} {s : Finset α} (D : H30.Leg s) (U : Finset α) :
+  List.countP H30.Rate26.low (D.copyAt U (D.silent26 U) D.len) = 0
+'H30.Leg.silent_low26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.rare26 {α : Type} : H30.Rare26 α
+'H30.rare26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.account26 {m e f g : ℕ} (small : m + e + f + g ≤ 1) : (m, e, f, g) ∈ H30.assignments26
+'H30.account26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.totals26 :
+  ((List.range 12).all fun a =>
+      (List.range 12).all fun b =>
+        (List.range 12).all fun c =>
+          H30.assignments26.all fun x =>
+            match x with
+            | (m, e, f, g) =>
+              decide
+                (a + b + c + m = 26 →
+                  147 ≤ 58 - 16 * m + H30.offer26 a c b m e + H30.offer26 b a c m f + H30.offer26 c b a m g →
+                    m = 0 ∧ (H30.shapeMore26 a b c ∨ H30.shapeMore26 b c a ∨ H30.shapeMore26 c a b))) =
+    true
+'H30.totals26' does not depend on any axioms
+H30.Layer26.amount_bound26 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Layer26 11 A B C)
+  (light : (H30.spare 11 A B C).card + H30.innerLow 11 A B C ≤ 1) :
+  H30.internal26 A B C 11 + H30.cost26 A B C 11 ≤
+    H30.amount26 (B.home 11).card (A.home 11).card (C.home 11).card (H30.spare 11 A B C).card (H30.innerLow 11 A B C)
+'H30.Layer26.amount_bound26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.offer_bound26 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Layer26 11 A B C) (rare : H30.Rare26 α)
+  (light : (H30.spare 11 A B C).card + H30.innerLow 11 A B C ≤ 1) :
+  H30.internal26 A B C 11 + H30.cost26 A B C 11 ≤
+    H30.offer26 (B.home 11).card (A.home 11).card (C.home 11).card (H30.spare 11 A B C).card (H30.innerLow 11 A B C)
+'H30.Layer26.offer_bound26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.mixed26 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Layer26 11 A B C)
+  (few : (H30.spare 11 A B C).card ≤ 1) :
+  H30.fourVol A B C 11 ≤
+    58 - 16 * (H30.spare 11 A B C).card + (H30.internal26 C A B 11 + H30.cost26 C A B 11) +
+        (H30.internal26 A B C 11 + H30.cost26 A B C 11) +
+      (H30.internal26 B C A 11 + H30.cost26 B C A 11)
+'H30.Layer26.mixed26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Layer26.one_shape26 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Layer26 11 A B C) (rare : H30.Rare26 α)
+  (low : H30.total3 A B C 11 ≤ 8) (big : 147 ≤ H30.fourVol A B C 11) :
+  have a := (A.home 11).card;
+  have b := (B.home 11).card;
+  have c := (C.home 11).card;
+  (H30.spare 11 A B C).card = 0 ∧ (H30.shapeMore26 a b c ∨ H30.shapeMore26 b c a ∨ H30.shapeMore26 c a b)
+'H30.Layer26.one_shape26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.cap_more {X Y : H30.Plan26} {a x d f : ℕ} (p : H30.Chip.EightMore d f) (good : d < 32 - f)
+  (small : X.r + Y.r ≤ 3) (left : H30.Chip.Covers (H30.board26 8 d f X Y) x a) :
+  x ≤ 25 ∧ (X.pos = 0 ∨ Y.pos = 0 → x ≤ 24)
+'H30.Chip.cap_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.last_more {L M N : List H30.Cert.Sparse.Band}
+  (l : H30.Chip.Certified { k := 8, a := 10, b := 8, s := 1, r := 0, t := 1, u := 0 } 25 L)
+  (m : H30.Chip.Certified { k := 8, a := 8, b := 10, s := 1, r := 0, t := 1, u := 0 } 25 M)
+  (n : H30.Chip.Certified { k := 10, a := 8, b := 8, s := 1, r := 0, t := 1, u := 0 } 37 N)
+  (pass : H30.Chip.clash_more L M N = true) : H30.Chip.LastMore
+'H30.Chip.last_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.extra {X Y Z : H30.Plan26} {a b c x y z : ℕ} (prices : H30.Chip.PricesMore) (last : H30.Chip.LastMore)
+  (left : H30.Chip.Covers (H30.board26 8 10 8 Z Y) x a) (mid : H30.Chip.Covers (H30.board26 8 8 10 X Z) y b)
+  (right : H30.Chip.Covers (H30.board26 10 8 8 Y X) z c) (ab : H30.Chip.conflict 10 a b = false)
+  (bc : H30.Chip.conflict 8 b c = false) (ca : H30.Chip.conflict 8 c a = false) (turn : X.r + Y.r + Z.r ≤ 3)
+  (positive : X.pos + Y.pos + Z.pos ≤ 3)
+  (high : 87 + (X.r + Y.r + Z.r) + 3 * (3 - (X.pos + Y.pos + Z.pos)) ≤ x + y + z) : False
+'H30.Chip.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.impossibleExtra {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26}
+  (D : H30.Task26 A B C X Y Z) (sizes : (A.home 11).card = 8 ∧ (B.home 11).card = 8 ∧ (C.home 11).card = 10)
+  (prices : H30.Chip.PricesMore) (ends : H30.Chip.LastMore) : False
+'H30.Task26.impossibleExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.task248 {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (q : H30.Word.shallow w 11 ≤ 247) (high : 75 ≤ H30.Word.gates w W 15) :
+  ∃ T A B C X Y Z, H30.Task26 A B C X Y Z ∧ H30.shapeMore26 (A.home 11).card (B.home 11).card (C.home 11).card
+'H30.Word.task248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.shallow248_of_checks {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (high : 75 ≤ H30.Word.gates w W 15) (prices : H30.Chip.Prices) (ends : H30.Chip.Ends) (more : H30.Chip.PricesMore)
+  (last : H30.Chip.LastMore) : 248 ≤ H30.Word.shallow w 11
+'H30.Word.shallow248_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.low11 {α : Type} {s : Finset α} (bound : H30.Bound248 α) (w : H30.Sweep s) (W : H30.Window w.L)
+  (n : s.card = 29) (P : H30.Frame78 13 (H30.Word.leg₀ w W) (H30.Word.leg₁ w W) (H30.Word.leg₂ w W)) :
+  H30.total3 (H30.Word.leg₀ w W) (H30.Word.leg₁ w W) (H30.Word.leg₂ w W) 13 ≤ 11
+'H30.Word.low11' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.light248 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (small : H30.total3 A B C 13 ≤ 11) : (H30.spare 13 A B C).card + H30.used 13 A B C ≤ 1
+'H30.Frame78.light248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.sorted_light248 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (small : H30.total3 A B C 13 ≤ 11) :
+  ∃ D E F,
+    H30.Frame78 13 D E F ∧
+      (D.home 13).card ≤ (E.home 13).card ∧ (E.home 13).card ≤ (F.home 13).card ∧ H30.total3 D E F 13 ≤ 11
+'H30.Frame78.sorted_light248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.thin248 {α : Type} {s : Finset α} (bound : H30.Bound248 α) (w : H30.Sweep s) (n : s.card = 32)
+  (ub : H32.Retain.Thirty α) (high : 78 ≤ H30.Word.count w fun g => g = 16) :
+  ∃ T D E F,
+    H30.Frame78 13 D E F ∧
+      (D.home 13).card ≤ (E.home 13).card ∧
+        (E.home 13).card ≤ (F.home 13).card ∧
+          H30.total3 D E F 13 ≤ 11 ∧ (H30.spare 13 D E F).card + H30.used 13 D E F ≤ 1
+'H30.Word.thin248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Budget78.lengths248 : H30.Budget78.oneCases248.length = 114 ∧ H30.Budget78.oneKept248.length = 21
+'H30.Budget78.lengths248' does not depend on any axioms
+H30.Budget78.triples248 : H30.Budget78.oneKept248.all H30.Budget78.Case.triple248 = true
+'H30.Budget78.triples248' does not depend on any axioms
+H30.Frame78.triple248 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (l : (A.home 13).card ≤ (B.home 13).card) (r : (B.home 13).card ≤ (C.home 13).card)
+  (few : (H30.spare 13 A B C).card + H30.used 13 A B C ≤ 1) :
+  (H30.spare 13 A B C).card = 0 ∧
+    ((A.home 13).card = 8 ∧ (B.home 13).card = 10 ∧ (C.home 13).card = 11 ∧ H30.win78 C A B ≤ 24 ∨
+      (A.home 13).card = 9 ∧ (B.home 13).card = 9 ∧ (C.home 13).card = 11 ∨
+        (A.home 13).card = 9 ∧ (B.home 13).card = 10 ∧ (C.home 13).card = 10)
+'H30.Frame78.triple248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.no_asymmetric248 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (ten : H30.Dry.WCap 10 10 7 33) (eleven : H30.Dry.WCap 11 9 7 41) (m : (H30.spare 13 A B C).card = 0)
+  (a : (A.home 13).card = 8) (b : (B.home 13).card = 10) (c : (C.home 13).card = 11) (left : H30.win78 C A B ≤ 24) :
+  False
+'H30.Frame78.no_asymmetric248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.no_three248 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C) (dry : H30.DryClosed78)
+  (ten : H30.Dry.WCap 10 10 7 33) (eleven : H30.Dry.WCap 11 9 7 41) (l : (A.home 13).card ≤ (B.home 13).card)
+  (r : (B.home 13).card ≤ (C.home 13).card) (few : (H30.spare 13 A B C).card + H30.used 13 A B C ≤ 1) : False
+'H30.Frame78.no_three248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.upper77_of_248 {α : Type} {s : Finset α} (ub : H32.Retain.Thirty α) (bound : H30.Bound248 α)
+  (dry : H30.DryClosed78) (ten : H30.Dry.WCap 10 10 7 33) (eleven : H30.Dry.WCap 11 9 7 41) (w : H30.Sweep s)
+  (n : s.card = 32) : (H30.Word.count w fun g => g = 16) ≤ 77
+'H30.Word.upper77_of_248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.upper77_of_tables {α : Type} {s : Finset α} (ub : H32.Retain.Thirty α) (dry : H30.DryClosed78)
+  (ten : H30.Dry.WCap 10 10 7 33) (eleven : H30.Dry.WCap 11 9 7 41) (prices : H30.Chip.Prices) (ends : H30.Chip.Ends)
+  (more : H30.Chip.PricesMore) (last : H30.Chip.LastMore) (w : H30.Sweep s) (n : s.card = 32) :
+  (H30.Word.count w fun g => g = 16) ≤ 77
+'H30.Word.upper77_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.W9_8_10.bound : H30.Dry.WCap 9 8 10 29
+'H30.Cert.W9_8_10.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.W9_9_9.bound : H30.Dry.WCap 9 9 9 30
+'H30.Cert.W9_9_9.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.W10_9_8.bound : H30.Dry.WCap 10 9 8 35
+'H30.Cert.W10_9_8.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Sparse.P9_8_10.m9_8_10 : H30.Dry.MaskCap 9 8 10 29 H30.Dry.p9_8_10
+'H30.Cert.Sparse.P9_8_10.m9_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Sparse.P9_9_9.top : H30.Dry.MaskCap 9 9 9 30 H30.Dry.topTags
+'H30.Cert.Sparse.P9_9_9.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Sparse.P9_9_9.next : H30.Dry.MaskCap 9 9 9 29 H30.Dry.nextTags
+'H30.Cert.Sparse.P9_9_9.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Sparse.Ten78.near : H30.Dry.MaskCap 10 9 8 34 H30.Cert.Sparse.Ten78.nearTen
+'H30.Cert.Sparse.Ten78.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Sparse.Ten78.m10_9_8 : H30.Dry.MaskCap 10 9 8 35 H30.Dry.p10_9_8
+'H30.Cert.Sparse.Ten78.m10_9_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Full11.bound : H30.Dry.WCap 11 8 8 41
+'H30.Cert.Full11.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Ban11.bound : H30.Cert.W11.BanCap78
+'H30.Cert.Ban11.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Dry.force78 :
+  (H30.Dry.p9_8_10.all fun u =>
+      H30.Dry.p9_8_10.all fun v => H30.Dry.clash78 [14] 10 true false u v || H30.Dry.pins78 u v) =
+    true
+'H30.Dry.force78' depends on axioms: [propext, Classical.choice]
+H30.Dry.both78 : H30.Dry.join78 H30.Dry.highs H30.Dry.p10_9_8 H30.Dry.p10_9_8 = true
+'H30.Dry.both78' depends on axioms: [propext, Classical.choice]
+H30.Dry.left78 : H30.Dry.join78 H30.Dry.topTags H30.Cert.Sparse.Ten78.nearTen H30.Dry.p10_9_8 = true
+'H30.Dry.left78' depends on axioms: [propext, Classical.choice]
+H30.Dry.right78 : H30.Dry.join78 H30.Dry.topTags H30.Dry.p10_9_8 H30.Cert.Sparse.Ten78.nearTen = true
+'H30.Dry.right78' depends on axioms: [propext, Classical.choice]
+H30.Dry.no_ten78 {xs ys zs : List H30.Finite.Hit} (D : H30.Finite.DryCycle78 9 10 10 xs ys zs) : False
+'H30.Dry.no_ten78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Dry.no_eleven78 {xs ys zs : List H30.Finite.Hit} (D : H30.Finite.DryCycle78 9 9 11 xs ys zs)
+  (cap : H30.Dry.WCap 11 8 8 41) (ban : H30.Cert.W11.BanCap78) : False
+'H30.Dry.no_eleven78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Dry.closed78 : H30.DryClosed78
+'H30.Dry.closed78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26AWide.verified : H30.Chip.Certified H30.Chip.G26AWide.cfg 27 H30.Chip.G26AWide.bands
+'H30.Chip.G26AWide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ABoth.verified : H30.Chip.Certified H30.Chip.G26ABoth.cfg 25 H30.Chip.G26ABoth.bands
+'H30.Chip.G26ABoth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ALeft0.verified : H30.Chip.Certified H30.Chip.G26ALeft0.cfg 26 H30.Chip.G26ALeft0.bands
+'H30.Chip.G26ALeft0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ARight0.verified : H30.Chip.Certified H30.Chip.G26ARight0.cfg 26 H30.Chip.G26ARight0.bands
+'H30.Chip.G26ARight0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ALeft1.verified : H30.Chip.Certified H30.Chip.G26ALeft1.cfg 26 H30.Chip.G26ALeft1.bands
+'H30.Chip.G26ALeft1.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ARight1.verified : H30.Chip.Certified H30.Chip.G26ARight1.cfg 26 H30.Chip.G26ARight1.bands
+'H30.Chip.G26ARight1.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BWide.verified : H30.Chip.Certified H30.Chip.G26BWide.cfg 33 H30.Chip.G26BWide.bands
+'H30.Chip.G26BWide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BOnce.verified : H30.Chip.Certified H30.Chip.G26BOnce.cfg 32 H30.Chip.G26BOnce.bands
+'H30.Chip.G26BOnce.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BNoLeft.verified : H30.Chip.Certified H30.Chip.G26BNoLeft.cfg 31 H30.Chip.G26BNoLeft.bands
+'H30.Chip.G26BNoLeft.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BNoRight.verified : H30.Chip.Certified H30.Chip.G26BNoRight.cfg 31 H30.Chip.G26BNoRight.bands
+'H30.Chip.G26BNoRight.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BBoth.verified : H30.Chip.Certified H30.Chip.G26BBoth.cfg 30 H30.Chip.G26BBoth.bands
+'H30.Chip.G26BBoth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BLeft0.verified : H30.Chip.Certified H30.Chip.G26BLeft0.cfg 31 H30.Chip.G26BLeft0.bands
+'H30.Chip.G26BLeft0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BRight0.verified : H30.Chip.Certified H30.Chip.G26BRight0.cfg 31 H30.Chip.G26BRight0.bands
+'H30.Chip.G26BRight0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BLeft1.verified : H30.Chip.Certified H30.Chip.G26BLeft1.cfg 31 H30.Chip.G26BLeft1.bands
+'H30.Chip.G26BLeft1.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26BRight1.verified : H30.Chip.Certified H30.Chip.G26BRight1.cfg 31 H30.Chip.G26BRight1.bands
+'H30.Chip.G26BRight1.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CWide.verified : H30.Chip.Certified H30.Chip.G26CWide.cfg 33 H30.Chip.G26CWide.bands
+'H30.Chip.G26CWide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26COnce.verified : H30.Chip.Certified H30.Chip.G26COnce.cfg 32 H30.Chip.G26COnce.bands
+'H30.Chip.G26COnce.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CNoLeft.verified : H30.Chip.Certified H30.Chip.G26CNoLeft.cfg 31 H30.Chip.G26CNoLeft.bands
+'H30.Chip.G26CNoLeft.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CNoRight.verified : H30.Chip.Certified H30.Chip.G26CNoRight.cfg 31 H30.Chip.G26CNoRight.bands
+'H30.Chip.G26CNoRight.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CBoth.verified : H30.Chip.Certified H30.Chip.G26CBoth.cfg 30 H30.Chip.G26CBoth.bands
+'H30.Chip.G26CBoth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CLeft0.verified : H30.Chip.Certified H30.Chip.G26CLeft0.cfg 31 H30.Chip.G26CLeft0.bands
+'H30.Chip.G26CLeft0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CRight0.verified : H30.Chip.Certified H30.Chip.G26CRight0.cfg 31 H30.Chip.G26CRight0.bands
+'H30.Chip.G26CRight0.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CLeft1.verified : H30.Chip.Certified H30.Chip.G26CLeft1.cfg 31 H30.Chip.G26CLeft1.bands
+'H30.Chip.G26CLeft1.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26CRight1.verified : H30.Chip.Certified H30.Chip.G26CRight1.cfg 31 H30.Chip.G26CRight1.bands
+'H30.Chip.G26CRight1.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.take {B : H30.Chip.Board} {G : H30.Chip.Grid} {T c j m w : ℕ} {s : Bool} (ok : H30.Chip.check B T G c j = true)
+  {v u : List ℕ} {i : ℕ} (e : H30.Finite.Asc v i u) (len : v.length = B.k)
+  (h : H30.Cert.Sparse.Safe T (G c j) (H28.Finite.Rank.rank v) s w m) :
+  H30.Cert.Sparse.Safe T (G c j) (H28.Finite.Rank.rank u) (H30.Finite.seenAfter s ((B.pay c j).event i))
+    (w + H30.Finite.gain s ((B.pay c j).event i)) (m ||| H30.Chip.stamp c i)
+'H30.Chip.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.turn {B : H30.Chip.Board} {G : H30.Chip.Grid} {T c j r m w : ℕ} {s : Bool}
+  (ok : H30.Chip.check B T G c j = true) (lt : j < B.last c) (hr : r < H28.Finite.Rank.fact B.k)
+  (h : H30.Cert.Sparse.Safe T (G c j) r s w m) : H30.Cert.Sparse.Safe T (G c (j + 1)) r false w m
+'H30.Chip.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.next {B : H30.Chip.Board} {G : H30.Chip.Grid} {T c j r m w : ℕ} {s : Bool}
+  (ok : H30.Chip.check B T G c j = true) (hr : r < H28.Finite.Rank.fact B.k)
+  (h : H30.Cert.Sparse.Safe T (G c j) r s w m) : H30.Cert.Sparse.Safe T (G (c + 1) (B.afterCol c j)) r false w m
+'H30.Chip.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.follow26 {B : H30.Chip.Board} {G : H30.Chip.Grid} {T c j w m : ℕ} {hot : Bool} {xs : List H30.Chip.Token}
+  {v u : List ℕ} (ok : H30.Chip.complete B T G = true) (p : H30.Chip.Path v xs u) (a : H30.Chip.Ahead B c j hot xs)
+  (len : v.length = B.k) (state : H30.Cert.Sparse.Safe T (G c j) (H28.Finite.Rank.rank v) hot w m) :
+  ∃ z,
+    w + 2 * H30.Chip.tally B xs + H30.Chip.bonus B xs c j hot ≤ z + (H30.Chip.cells B xs).card ∧
+      H30.Cert.Sparse.Safe T (G B.stop 0) (H28.Finite.Rank.rank u) false z (m ||| H30.Chip.code xs)
+'H30.Chip.follow26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.Certified.sound {B : H30.Chip.Board} {T : ℕ} {bands : List H30.Cert.Sparse.Band} {v m : ℕ}
+  (book : H30.Chip.Certified B T bands) (ordered : B.a < B.stop) (p : H30.Chip.Covers B v m) :
+  ∃ z, v ≤ z ∧ H30.Chip.Result T bands z m
+'H30.Chip.Certified.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.Covers.pad {B : H30.Chip.Board} {l r v m : ℕ} (p : H30.Chip.Covers B v m) (left : B.s + B.r ≤ l)
+  (right : B.t + B.u ≤ r) : H30.Chip.Covers (B.pad l r) v m
+'H30.Chip.Covers.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.arranged {p q : ℕ → ℕ} {B : H30.Chip.Board} {xs : List H30.Chip.Token} {v : ℕ} (start : ∀ i < B.k, p i = i)
+  (finish : ∀ i < B.k, q i = B.k - 1 - i) (walk : H30.Commute.Walk B.k H30.Chip.Token.i p xs q)
+  (order : List.Pairwise H30.Chip.Token.early xs) (valid : ∀ x ∈ xs, H30.Chip.Token.valid B x)
+  (value : v ≤ 2 * H30.Chip.tally B xs - (H30.Chip.cells B xs).card) : H30.Chip.Covers B v (H30.Chip.code xs)
+'H30.Chip.arranged' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.prices26 : H30.Chip.Prices
+'H30.Chip.prices26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastAll : H30.Chip.EndCase 1 0 1 0 1 0
+'H30.Chip.lastAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastA0 : H30.Chip.EndCase 0 1 1 0 1 0
+'H30.Chip.lastA0' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastA1 : H30.Chip.EndCase 1 1 1 0 1 0
+'H30.Chip.lastA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastB0 : H30.Chip.EndCase 1 0 0 1 1 0
+'H30.Chip.lastB0' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastB1 : H30.Chip.EndCase 1 0 1 1 1 0
+'H30.Chip.lastB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastC0 : H30.Chip.EndCase 1 0 1 0 0 1
+'H30.Chip.lastC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.lastC1 : H30.Chip.EndCase 1 0 1 0 1 1
+'H30.Chip.lastC1' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.ends26 : H30.Chip.Ends
+'H30.Chip.ends26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.seven {X Y Z : H30.Plan26} (ends : H30.Chip.Ends) {a b c x y z : ℕ}
+  (left : H30.Chip.Covers (H30.board26 8 9 9 Z Y) x a) (mid : H30.Chip.Covers (H30.board26 9 8 9 X Z) y b)
+  (right : H30.Chip.Covers (H30.board26 9 9 8 Y X) z c) (ab : H30.Chip.conflict 9 a b = false)
+  (bc : H30.Chip.conflict 8 b c = false) (ca : H30.Chip.conflict 9 c a = false) (xp : X.pos = 1) (yp : Y.pos = 1)
+  (zp : Z.pos = 1) (r : X.r + Y.r + Z.r ≤ 1) (lx : x ≤ 26) (ly : y ≤ 31) (lz : z ≤ 31)
+  (high : 87 + X.r + Y.r + Z.r ≤ x + y + z) : False
+'H30.Chip.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.force {X Y Z : H30.Plan26} (prices : H30.Chip.Prices) (ends : H30.Chip.Ends) {a b c x y z : ℕ}
+  (left : H30.Chip.Covers (H30.board26 8 9 9 Z Y) x a) (mid : H30.Chip.Covers (H30.board26 9 8 9 X Z) y b)
+  (right : H30.Chip.Covers (H30.board26 9 9 8 Y X) z c) (ab : H30.Chip.conflict 9 a b = false)
+  (bc : H30.Chip.conflict 8 b c = false) (ca : H30.Chip.conflict 9 c a = false) (switches : X.r + Y.r + Z.r ≤ 3)
+  (positive : X.pos + Y.pos + Z.pos ≤ 3)
+  (high : 87 + (X.r + Y.r + Z.r) + 3 * (3 - (X.pos + Y.pos + Z.pos)) ≤ x + y + z) : False
+'H30.Chip.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.tag26_count {α : Type} {s U : Finset α} (D : H30.Leg s) (F : H30.Plan26) (sd : Bool) (Q : H30.Chip.Board)
+  (st : (if sd = true then Q.t else Q.s) = F.s) (sub : U ⊆ s) (disj : Disjoint (D.home 11) U) :
+  have xs := D.copyAt U (D.tag26 U sd F) D.len;
+  H30.Chip.tally Q xs = D.inner26 U F ∧ H30.Chip.cells Q xs = Finset.image (H30.locate26 sd F) (D.spots26 F U D.len)
+'H30.Leg.tag26_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.group26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} (P : H30.Task26 A B C X Y Z) :
+  ∃ m, H30.Group26 A B C X Z m
+'H30.Task26.group26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.clear26 {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} (P : H30.Task26 A B C X Y Z)
+  {l r : ℕ} (L : H30.Group26 A B C X Z l) (R : H30.Group26 B C A Y X r) : H30.Chip.conflict (A.home 11).card l r = false
+'H30.Task26.clear26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Task26.impossible {α : Type} {s : Finset α} {A B C : H30.Leg s} {X Y Z : H30.Plan26} (D : H30.Task26 A B C X Y Z)
+  (sizes : H30.good26 (A.home 11).card (B.home 11).card (C.home 11).card) (prices : H30.Chip.Prices)
+  (ends : H30.Chip.Ends) : False
+'H30.Task26.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.shallow247_of_books {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (high : 75 ≤ H30.Word.gates w W 15) (prices : H30.Chip.Prices) (ends : H30.Chip.Ends) : 247 ≤ H30.Word.shallow w 11
+'H30.Word.shallow247_of_books' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.shallow247 {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 29)
+  (high : 75 ≤ H30.Word.gates w W 15) : 247 ≤ H30.Word.shallow w 11
+'H30.Word.shallow247' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.supplement248 : H30.Chip.PricesMore ∧ H30.Chip.LastMore ∧ H30.Dry.WCap 11 9 7 41
+'H30.supplement248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Left11.bound : H30.Dry.WCap 11 9 7 41
+'H30.Cert.Left11.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.more26 : H30.Chip.PricesMore
+'H30.Chip.more26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.allMore26 : H30.Chip.LastMore
+'H30.Chip.allMore26' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.add_run {B : H30.Chip.Board} {G : H30.Chip.Grid} {T c n : ℕ} (prev : H30.Chip.Runs B T G c n)
+  (ok : H30.Chip.check B T G c n = true) : H30.Chip.Runs B T G c (n + 1)
+'H30.Chip.add_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.add_col {B : H30.Chip.Board} {G : H30.Chip.Grid} {T n : ℕ} (prev : H30.Chip.Columns B T G n)
+  (row : H30.Chip.Runs B T G (B.a + n) (B.last (B.a + n) + 1)) : H30.Chip.Columns B T G (n + 1)
+'H30.Chip.add_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.to_complete {B : H30.Chip.Board} {G : H30.Chip.Grid} {T : ℕ} (ok : H30.Chip.Columns B T G (B.stop - B.a)) :
+  H30.Chip.complete B T G = true
+'H30.Chip.to_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26XWide.verified : H30.Chip.Certified H30.Chip.G26XWide.cfg 26 H30.Chip.G26XWide.bands
+'H30.Chip.G26XWide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26XNoLeft.verified : H30.Chip.Certified H30.Chip.G26XNoLeft.cfg 25 H30.Chip.G26XNoLeft.bands
+'H30.Chip.G26XNoLeft.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26XNoRight.verified : H30.Chip.Certified H30.Chip.G26XNoRight.cfg 25 H30.Chip.G26XNoRight.bands
+'H30.Chip.G26XNoRight.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26XBoth.verified : H30.Chip.Certified H30.Chip.G26XBoth.cfg 25 H30.Chip.G26XBoth.bands
+'H30.Chip.G26XBoth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26YWide.verified : H30.Chip.Certified H30.Chip.G26YWide.cfg 26 H30.Chip.G26YWide.bands
+'H30.Chip.G26YWide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26YNoLeft.verified : H30.Chip.Certified H30.Chip.G26YNoLeft.cfg 25 H30.Chip.G26YNoLeft.bands
+'H30.Chip.G26YNoLeft.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26YNoRight.verified : H30.Chip.Certified H30.Chip.G26YNoRight.cfg 25 H30.Chip.G26YNoRight.bands
+'H30.Chip.G26YNoRight.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26YBoth.verified : H30.Chip.Certified H30.Chip.G26YBoth.cfg 25 H30.Chip.G26YBoth.bands
+'H30.Chip.G26YBoth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ZBoth.verified : H30.Chip.Certified H30.Chip.G26ZBoth.cfg 37 H30.Chip.G26ZBoth.bands
+'H30.Chip.G26ZBoth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ZOnce.verified : H30.Chip.Certified H30.Chip.G26ZOnce.cfg 38 H30.Chip.G26ZOnce.bands
+'H30.Chip.G26ZOnce.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chip.G26ZWide.verified : H30.Chip.Certified H30.Chip.G26ZWide.cfg 40 H30.Chip.G26ZWide.bands
+'H30.Chip.G26ZWide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Half78.first_half {α : Type} {S : Finset α} (s : H30.Half78 S) {t : ℕ} (ht : t ≤ s.L) (x y : α) :
+  s.R t x y ↔ s.F t x y
+'H30.Half78.first_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Half78.unique {α : Type} {S : Finset α} (s : H30.Half78 S) {t : ℕ} {x y z v : α} (h : H30.Switch s.R t x y)
+  (k : H30.Switch s.R t z v) : x = z ∧ y = v
+'H30.Half78.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Half78.reduce {α : Type} {S : Finset α} (s : H30.Half78 S) {t : ℕ} {x y : α} {u : ℕ} (lt : t < u)
+  (small : u < t + s.L) (h : H30.Switch s.R t x y) (k : H30.Switch s.R u y x) : False
+'H30.Half78.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Sew78.finish {α : Type} {s : Finset α} {A B C : H30.Leg s} (K : H30.Chain A B C) (x y : α) :
+  H30.Sew78.path A B C (A.len + B.len + C.len) x y ↔ H30.Sew78.path A B C 0 y x
+'H30.Sew78.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Sew78.positive {α : Type} {s : Finset α} {A B C : H30.Leg s} (K : H30.Chain A B C) (size : 2 ≤ s.card) :
+  0 < A.len + B.len + C.len
+'H30.Sew78.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Sew78.single {α : Type} {s : Finset α} {A B C : H30.Leg s} {t : ℕ} {x y z p : α} (K : H30.Chain A B C)
+  (h : t < A.len + B.len + C.len) (e : H30.Switch (H30.Sew78.path A B C) t x y)
+  (f : H30.Switch (H30.Sew78.path A B C) t z p) : x = z ∧ y = p
+'H30.Sew78.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Sew78.cases_step {α : Type} {s : Finset α} {A B C : H30.Leg s} {t : ℕ} {x y : α} (K : H30.Chain A B C)
+  (h : t < A.len + B.len + C.len)
+  (e : H30.Switch (H30.Sew78.path A B C) t x y ∨ H30.Switch (H30.Sew78.path A B C) t y x) :
+  H30.Sew78.AtLeg A x y t 0 ∨ H30.Sew78.AtLeg B x y t A.len ∨ H30.Sew78.AtLeg C x y t (A.len + B.len)
+'H30.Sew78.cases_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Sew78.once {α : Type} {s : Finset α} {A B C : H30.Leg s} {t u : ℕ} {x y : α} (K : H30.Chain A B C)
+  (ht : t < A.len + B.len + C.len) (hu : u < A.len + B.len + C.len) (e : H30.Switch (H30.Sew78.path A B C) t x y)
+  (f : H30.Switch (H30.Sew78.path A B C) u x y ∨ H30.Switch (H30.Sew78.path A B C) u y x) : t = u
+'H30.Sew78.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.same_mass78 {α : Type} {s : Finset α} (D E : H30.Leg s) (len : D.len = E.len)
+  (same : ∀ t ≤ E.len, ∀ (x y : α), D.R t x y ↔ E.R t x y) (F : α → α → ℕ → Prop) : D.mass F = E.mass F
+'H30.Leg.same_mass78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Chain.reclose78 {α : Type} {s : Finset α} {A B C : H30.Leg s} (K : H30.Chain A B C) (size : 2 ≤ s.card) :
+  ∃ w W, ∀ (i : ℕ), H30.Word.gates w W i = H30.total3 A B C i
+'H30.Chain.reclose78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.low_of_shallow {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C) {k : ℕ}
+  (q : ∀ (w : H30.Sweep s) (W : H30.Window w.L), s.card = 29 → 75 ≤ H30.Word.gates w W 15 → k ≤ H30.Word.shallow w 11) :
+  k + H30.total3 A B C 13 ≤ 259
+'H30.Frame78.low_of_shallow' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.not_tight {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C) :
+  (H30.spare 13 A B C).card + H30.used 13 A B C ≤ 2
+'H30.Frame78.not_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.freeClosed78 {α : Type} : H30.FreeClosed78 α
+'H30.freeClosed78' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.contradiction248 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C)
+  (bound : H30.Bound248 α) (dry : H30.DryClosed78) (ten : H30.Dry.WCap 10 10 7 33) (eleven : H30.Dry.WCap 11 9 7 41) :
+  False
+'H30.Frame78.contradiction248' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Frame78.impossible78 {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Frame78 13 A B C) : False
+'H30.Frame78.impossible78' depends on axioms: [propext, Classical.choice, Quot.sound]

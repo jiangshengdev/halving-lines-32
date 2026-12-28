@@ -1,0 +1,93 @@
+name: H32 clean build and dual kernel verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Rebuild from source, replay 98 and 190 roots, export H32
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      bundle: ${{ steps.pack.outputs.bundle }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check source integrity and install pinned Lean
+        run: bash tools/install-lean.sh
+      - name: Regenerate all certificates, replay both batches and export the solution
+        shell: bash
+        env:
+          SHARP_JOBS: "2"
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v ./verify.sh --export "$RUNNER_TEMP/export" 2>&1 | tee "$RUNNER_TEMP/rebuild.log"
+          git diff --exit-code
+          {
+            echo "### Rebuilt $GITHUB_SHA"
+            echo '~~~'
+            grep -E '^(PASS H30|PASS H32|SINGLE ROOT |Kernel replay from |verified H32.halving_lines_32_exact |PUBLIC TYPE |PASS source|.*Maximum resident set size)' "$RUNNER_TEMP/rebuild.log"
+            head -2 "$RUNNER_TEMP/export/export.sha256"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Seal this run's export
+        id: pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          tar -C export -cf - . | zstd -T2 -3 -o h32.tar.zst
+          digest=$(sha256sum h32.tar.zst | cut -c1-64)
+          echo "bundle=$digest" >> "$GITHUB_OUTPUT"
+          echo "Export archive $digest"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: h32-${{ github.sha }}
+          path: ${{ runner.temp }}/h32.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  check:
+    name: Check exported theorem with ${{ matrix.kernel }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        kernel: [lean, con-ron]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check source integrity and install pinned Lean
+        run: bash tools/install-lean.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: h32-${{ github.sha }}
+          path: ${{ runner.temp }}/input
+      - name: Check archive digest, source binding and kernel verdict
+        shell: bash
+        env:
+          KERNEL: ${{ matrix.kernel }}
+          BUNDLE: ${{ needs.build.outputs.bundle }}
+          CON_RON_JOBS: "4"
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/input/h32.tar.zst"
+          echo "$BUNDLE  $archive" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/export"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP/export"
+          /usr/bin/time -v ./verify.sh --kernel "$KERNEL" "$RUNNER_TEMP/export" 2>&1 | tee "$RUNNER_TEMP/kernel.log"
+          git diff --exit-code
+          {
+            echo "### $KERNEL accepted $GITHUB_SHA"
+            echo '~~~'
+            grep -E '^(PASS |Solution.jsonl |Lean default kernel|con-ron: accepted|.*Maximum resident set size)' "$RUNNER_TEMP/kernel.log"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"

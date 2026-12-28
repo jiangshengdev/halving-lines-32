@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Cite this software with its exact Git commit or the SHA-256 of SHA256SUMS. See NOTICE.md for inherited material."
+type: software
+title: "The maximum number of halving lines on 32 points"
+authors:
+  - family-names: "Jiang"
+    given-names: "Sheng"
+version: "1.0.0"
+repository-code: "https://github.com/jiangshengdev/halving-lines-32"
+abstract: "AI-assisted Lean 4 proof that the maximum number of distinct halving lines for 32 real planar points in general position is 77. Includes an integer witness, an upper bound for reversal words and reproducible certificate checks. No human peer review."
+keywords:
+  - halving lines
+  - discrete geometry
+  - Lean 4
+references:
+  - type: software
+    title: "The maximum number of halving lines on 30 points"
+    authors:
+      - family-names: "Jiang"
+        given-names: "Sheng"
+    repository-code: "https://github.com/jiangshengdev/halving-lines-30"
+    commit: "e1664c055436df976706a2aee1c1f8eaae580ddc"
+  - type: preprint
+    title: "A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers"
+    authors:
+      - family-names: "Henriksson"
+        given-names: "Adam"
+    year: 2026
+    url: "https://hexagonmath.org/2612.07622v1"

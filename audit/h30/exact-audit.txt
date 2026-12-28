@@ -1,0 +1,343 @@
+H30.halving_lines_30_exact :
+  IsGreatest
+    {p |
+      ∃ s,
+        s.card = 30 ∧
+          (∀ a ∈ s,
+              ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) ∧
+            ∃ lines,
+              lines.card = p ∧
+                ∀ (ℓ : Set (ℝ × ℝ)),
+                  ℓ ∈ lines ↔
+                    ∃ A B C,
+                      (A ≠ 0 ∨ B ≠ 0) ∧
+                        ℓ = {x | A * x.1 + B * x.2 + C = 0} ∧
+                          {x ∈ s | 0 < A * x.1 + B * x.2 + C}.card = 14 ∧ {x ∈ s | A * x.1 + B * x.2 + C < 0}.card = 14}
+    70
+'H30.halving_lines_30_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.exact_lines : IsGreatest H30.LinePossible 70
+'H30.exact_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.exact_pairs : IsGreatest H30.Possible 70
+'H30.exact_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.exact_words : IsGreatest {p | ∃ α s w, s.card = 30 ∧ (H30.Word.count w fun g => g = 15) = p} 70
+'H30.exact_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.lines_upper70 (s : Finset H30.Point) (n : s.card = 30) (gp : H30.GeneralPosition s) : (H30.halvingLines s).card ≤ 70
+'H30.lines_upper70' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.real_upper70 (s : Finset H30.Point) (n : s.card = 30) (gp : H30.GeneralPosition s) : H30.halvingCount s ≤ 70
+'H30.real_upper70' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.word_upper70 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 30) : (H30.Word.count w fun g => g = 15) ≤ 70
+'H30.word_upper70' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.lower70 : 70 ∈ H30.LinePossible
+'H30.lower70' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.halving_lines_30_lower :
+  ∃ s,
+    s.card = 30 ∧
+      (∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1) ≠ 0) ∧
+        ∃ lines,
+          lines.card = 70 ∧
+            ∀ (ℓ : Set (ℝ × ℝ)),
+              ℓ ∈ lines ↔
+                ∃ A B C,
+                  (A ≠ 0 ∨ B ≠ 0) ∧
+                    ℓ = {p | A * p.1 + B * p.2 + C = 0} ∧
+                      {p ∈ s | 0 < A * p.1 + B * p.2 + C}.card = 14 ∧ {p ∈ s | A * p.1 + B * p.2 + C < 0}.card = 14
+'H30.halving_lines_30_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Henriksson.distinct : H30.Henriksson.Q.Nodup
+'H30.Henriksson.distinct' does not depend on any axioms
+H30.Henriksson.position : (H30.Henriksson.Q.all fun a => H30.Henriksson.Q.all (H30.Henriksson.general a)) = true
+'H30.Henriksson.position' does not depend on any axioms
+H30.Henriksson.count : (List.map H30.Henriksson.degree H30.Henriksson.Q).sum = 140
+'H30.Henriksson.count' does not depend on any axioms
+H30.Henriksson.general_position : H30.GeneralPosition H30.Henriksson.points
+'H30.Henriksson.general_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Henriksson.card_points : H30.Henriksson.points.card = 30
+'H30.Henriksson.card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Henriksson.halving_count : H30.halvingCount H30.Henriksson.points = 70
+'H30.Henriksson.halving_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Henriksson.lines : (H30.halvingLines H30.Henriksson.points).card = 70
+'H30.Henriksson.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.line_possible : H30.LinePossible = H30.Possible
+'H30.line_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.line_count (s : Finset H30.Point) (gp : H30.GeneralPosition s) : (H30.halvingLines s).card = H30.halvingCount s
+'H30.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.mem_affineLines {s : Finset H30.Point} {ℓ : Set H30.Point} (n : s.card = 30) :
+  ℓ ∈ H30.affineLines s ↔ ℓ ∈ H30.halvingLines s
+'H30.mem_affineLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Local.tied_disjoint {s : Finset H30.Point} (f : H30.Shear s) (gp : H30.GeneralPosition s) {a b c d : H30.Point}
+  (ab : f.Base a b) (cd : f.Base c d) (tie : f.slope a b = f.slope c d) (diff : (a, b) ≠ (c, d)) :
+  a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d
+'H30.Local.tied_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.real_to_word (s : Finset H30.Point) (n : s.card = 30) (gp : H30.GeneralPosition s) :
+  ∃ w, H30.halvingCount s = H30.Word.count w fun g => g = 15
+'H30.real_to_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.s0 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 12) : 3 ≤ H30.Word.shallow w 0
+'H30.Word.s0' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.s10 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 27) : 207 ≤ H30.Word.shallow w 10
+'H30.Word.s10' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Trim.exists_of_size {α : Type} {s : Finset α} (w : H30.Sweep s) (size : 5 ≤ s.card) : Nonempty (H30.Trim w)
+'H30.Trim.exists_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Trim.recurrence_step {α : Type} {s : Finset α} {w : H30.Sweep s} (T : H30.Trim w) {k : ℕ}
+  (room : 2 * k + 4 ≤ s.card) (pos : 2 ≤ k) :
+  6 * k + 3 + H30.Word.shallow T.inner (k - 2) + (3 * k - (s.card - 3)) ≤ H30.Word.shallow w k
+'H30.Trim.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Trim.central {α : Type} {s : Finset α} {w : H30.Sweep s} (T : H30.Trim w) {m : ℕ} (size : s.card = 2 * m)
+  (hm : 3 ≤ m) :
+  (H30.Word.count w fun g => g = m) = T.W.sum (T.dead fun g => g = m) + H30.Word.gates T.inner T.W (m - 1) ∧
+    T.W.sum (T.dead fun g => g = m) ≤ 3
+'H30.Trim.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.inner_upper {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 27) :
+  H30.Word.gates w W 14 ≤ 68
+'H30.inner_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.no_critical {α : Type} {s : Finset α} {w : H30.Sweep s} {W : H30.Window w.L} (h : H30.Critical w W) : False
+'H30.no_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Finite.excluded {l r t : List H30.Finite.Hit} (p : H30.Finite.Projection 9 9 9 none 0 l)
+  (q : H30.Finite.Projection 9 9 9 none 0 r) (s : H30.Finite.Projection 9 9 9 none 0 t) (pq : H30.Finite.Avoid 9 l r)
+  (qs : H30.Finite.Avoid 9 r t) (sp : H30.Finite.Avoid 9 t l)
+  (total : H30.Finite.mid l + H30.Finite.mid r + H30.Finite.mid t = 54) : False
+'H30.Finite.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.large30 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 30)
+  (h : 71 ≤ H30.Word.count w fun g => g = 15) :
+  ∃ T, H30.Scene 12 (H30.Word.leg₀ T.inner T.W) (H30.Word.leg₁ T.inner T.W) (H30.Word.leg₂ T.inner T.W)
+'H30.Word.large30' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Word.balance {α : Type} {s : Finset α} (w : H30.Sweep s) (W : H30.Window w.L) (n : s.card = 27) :
+  H30.Balance (H30.Word.leg₀ w W) (H30.Word.leg₁ w W) (H30.Word.leg₂ w W)
+'H30.Word.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.budget {α : Type} {s : Finset α} {A B C : H30.Leg s} {r : ℕ} (P : H30.Scene r A B C) :
+  r + (H30.spare r A B C).card + H30.used r A B C ≤ 14
+'H30.Scene.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.tight_exits {α : Type} {s : Finset α} {A B C : H30.Leg s} {r : ℕ} (P : H30.Scene r A B C)
+  (tight : r + (H30.spare r A B C).card + H30.used r A B C = 14) :
+  A.front (H30.spare r A B C) r 0 = ∑ z ∈ H30.spare r A B C, A.push z r
+'H30.Scene.tight_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.row_bound {α : Type} {s : Finset α} {A B C : H30.Leg s} {r S T : ℕ} (P : H30.Scene r A B C)
+  (hs : 3 + C.inside (B.home r) r ≤ S) (ht : 3 + A.inside (B.home r) r ≤ T)
+  (hst : (B.home r).card + 2 + max (A.inside (B.home r) r) (C.inside (B.home r) r) ≤ S + T) :
+  A.area (B.home r) r + C.area (B.home r) r + H30.Lengths.pairs ((B.home r).card - S) +
+      H30.Lengths.pairs ((B.home r).card - T) ≤
+    H30.Lengths.pairs (B.home r).card + A.rowBonus (B.home r) (H30.spare r A B C) (r + 3 - (A.home r).card) S +
+      C.rev.rowBonus (B.home r) (H30.spare r A B C) (r + 3 - (C.home r).card) T
+'H30.Scene.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.mixed_arc {α : Type} {s : Finset α} {A B C : H30.Leg s} {r : ℕ} (P : H30.Scene r A B C) :
+  A.volume r + (H30.spare r A B C).card * (r + 3 - (A.home r).card) ≤
+    A.area (B.home r) r + A.area (C.home r) r + 3 * (r + 2 - (A.home r).card) +
+            H30.Lengths.pairs (H30.spare r A B C).card +
+          A.charge (B.home r) (H30.spare r A B C) (r + 3 - (A.home r).card) +
+        A.rev.charge (C.home r) (H30.spare r A B C) (r + 3 - (A.home r).card) +
+      A.zz (H30.spare r A B C)
+'H30.Scene.mixed_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.mixed_total {α : Type} {s : Finset α} {A B C : H30.Leg s} {r : ℕ} (P : H30.Scene r A B C) :
+  16 * r - 59 + (H30.spare r A B C).card * (r + 6 + (H30.spare r A B C).card) ≤
+    H30.earned r A B C + H30.earned r B C A + H30.earned r C A B + 3 * (r + 3 + (H30.spare r A B C).card) +
+      4 * H30.Lengths.pairs (H30.spare r A B C).card
+'H30.Scene.mixed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.sorted_profile {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C) :
+  ∃ hs, H30.SharpProfile A B C hs
+'H30.Scene.sorted_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.depth_agree {α : Type} {s U : Finset α} {r g t : ℕ} {x y : α} (D : H30.Leg s) (sub : U ⊆ s)
+  (disj : Disjoint (D.home r) U) (e : D.step t x y) (hx : x ∈ U) (hy : y ∈ U) (lo : r ≤ g) (hi : g ≤ r + 3) :
+  D.rank t y = g ↔ D.depth r U t y + D.prior U t y = g
+'H30.Leg.depth_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Leg.depth_gap {α : Type} {s U : Finset α} {r t u : ℕ} {x y v w : α} (D : H30.Leg s) (o : H30.Outward D U)
+  (e : D.step t x y) (hx : x ∈ U) (f : D.step u v w) (hw : w ∈ U) (tu : t < u)
+  (inv : D.depth r U u w < D.depth r U t y) : D.prior U u w + 1 < D.prior U t y
+'H30.Leg.depth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.spare_threshold {α : Type} {s : Finset α} {A B C : H30.Leg s} {r t : ℕ} {x y z : α} (P : H30.Scene r A B C)
+  (e : A.step t x y) (hy : y ∈ B.home r) (hz : z ∈ H30.spare r A B C)
+  (sh : A.depth r (B.home r) t y ≤ (A.home r).card + A.prior (H30.spare r A B C) 0 z) :
+  A.prior (B.home r) t y < A.prior (B.home r) 0 z
+'H30.Scene.spare_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.tight_group {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C) (ha : A.tight)
+  (hc : C.tight) (d : ℕ) :
+  (H30.bandColumn d (A.trail (B.home 12) 12 A.len) = [] ∨
+      H30.Rhythm (H30.bandColumn d (A.trail (B.home 12) 12 A.len)) 1) ∧
+    (H30.bandColumn d (C.trail (B.home 12) 12 C.len) = [] ∨
+      H30.Rhythm (H30.bandColumn d (C.trail (B.home 12) 12 C.len)) 1)
+'H30.Scene.tight_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.classified {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C)
+  (ha : (A.home 12).card ≤ (B.home 12).card) (hb : (B.home 12).card ≤ (C.home 12).card)
+  (bands : 0 < (H30.spare 12 A B C).card → H30.Budget.Bands s) :
+  (H30.Budget.actual A B C).realized A B C ∧ H30.Budget.keep (H30.Budget.actual A B C) = true
+'H30.Scene.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.free_tight {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C)
+  (ha : (A.home 12).card ≤ (B.home 12).card) (hb : (B.home 12).card ≤ (C.home 12).card)
+  (pos : 0 < (H30.spare 12 A B C).card) (bands : H30.Budget.Bands s) :
+  12 + (H30.spare 12 A B C).card + H30.used 12 A B C = 14
+'H30.Scene.free_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Budget.verified {m : ℕ} (h : m ≤ 2) : H30.Budget.exam m = true
+'H30.Budget.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.no_free_small {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C)
+  (ha : (A.home 12).card ≤ (B.home 12).card) (hb : (B.home 12).card ≤ (C.home 12).card)
+  (zero : (H30.spare 12 A B C).card = 0) (D : H30.Dry.Core) (left : H30.Dry.WCap 11 9 7 43)
+  (mid : H30.Dry.WCap 11 8 8 43) : False
+'H30.Scene.no_free_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.dry_twelve {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C)
+  (zero : (H30.spare 12 A B C).card = 0) (a : (A.home 12).card = 8) (b : (B.home 12).card = 12)
+  (c : (C.home 12).card = 7) (low : A.inside (B.home 12) 12 = 0) (low' : C.inside (B.home 12) 12 = 0) :
+  A.area (B.home 12) 12 + C.area (B.home 12) 12 ≤ 48
+'H30.Scene.dry_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.zero_excluded {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C)
+  (ha : (A.home 12).card ≤ (B.home 12).card) (hb : (B.home 12).card ≤ (C.home 12).card)
+  (z : (H30.spare 12 A B C).card = 0) : False
+'H30.Scene.zero_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.core : H30.Dry.Core
+'H30.Cert.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.w11left : H30.Dry.WCap 11 9 7 43
+'H30.Cert.w11left' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.w11mid : H30.Dry.WCap 11 8 8 43
+'H30.Cert.w11mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.W11Mid.bound : H30.Dry.WCap 11 8 8 42
+'H30.Cert.W11Mid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.small_boxes (w : H30.Budget.Box) : w ∈ H30.Budget.boxes → w.k ≤ 10 → w.Sound
+'H30.Cert.small_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.eleven (w : H30.Budget.Box) (hw : w ∈ H30.Budget.boxes) (hk : w.k = 11) : w.Sound
+'H30.Cert.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.through_eleven (w : H30.Budget.Box) (mem : w ∈ H30.Budget.boxes) (le : w.k ≤ 11) : w.Sound
+'H30.Cert.through_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T11a.sound : { k := 11, a := 7, b := 7, e := 0, f := 0, X := [3, 3], Y := [8, 8], price := 36 }.Sound
+'H30.Cert.T11a.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T11b.sound : { k := 11, a := 7, b := 7, e := 0, f := 0, X := [3, 8], Y := [7, 8], price := 37 }.Sound
+'H30.Cert.T11b.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T11c.sound : { k := 11, a := 7, b := 7, e := 0, f := 0, X := [5, 7], Y := [7, 7], price := 36 }.Sound
+'H30.Cert.T11c.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Wing.pair {k a b : ℕ} {X Y : List ℕ} {strict : Bool} {hs : List H30.Finite.Hit}
+  (run : H30.Finite.Projection k a b none 0 hs) (pos : H30.capOnBothSides a b X Y hs) (left : H30.faceLow false hs = 0)
+  (right : H30.faceLow true hs = 0) (sizeA : 12 - a ≤ k) (sizeB : 12 - b ≤ k)
+  (test : strict = true → H30.strictOnBothSides hs) :
+  ∃ w p q,
+    w.Perm (List.range k) ∧
+      H30.Wing.Reach k a X strict 0 w p 0 ∧
+        H30.Wing.Reach k b Y strict 0 (H30.Finite.complement k w) q 0 ∧ H30.Finite.three hs ≤ p + q
+'H30.Wing.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Wing.pair_low {hs : List H30.Finite.Hit} (run : H30.Finite.Projection 12 7 7 none 0 hs)
+  (pos : H30.capOnBothSides 7 7 [9] [9] hs) (left : H30.faceLow false hs = 1) (right : H30.faceLow true hs = 0) :
+  ∃ w p q,
+    w.Perm (List.range 12) ∧
+      H30.Wing.LowReach 0 w p 1 ∧
+        H30.Wing.Reach 12 7 [9] false 0 (H30.Finite.complement 12 w) q 0 ∧ H30.Finite.three hs ≤ p + q
+'H30.Wing.pair_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.offers {k : ℕ} {f g : H30.Cert.Plane} {pay : ℕ → Option ℕ} (bound : k ≤ 12)
+  (ok : H30.Cert.FromTo (H30.Cert.inspect k f g pay) 0 (H30.Cert.blocks k)) : H30.Cert.Offers k f g pay
+'H30.Cert.offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.slice {n a b : ℕ} {f g : H30.Cert.Plane} (limit : n ≤ 11) (ha : a ≤ n) (hb : b ≤ n)
+  (ok : H30.Cert.FromTo (H30.Cert.comparePage n f a g b) 0 (H30.Cert.blocks n)) : H30.Cert.Slice n f a g b
+'H30.Cert.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Checked.read {k a c p q base ceil : ℕ} {X v : List ℕ} {back st : Bool} {F : H30.Cert.Board}
+  (checks : H30.Cert.Checked back st k a X base ceil F) (fit : 12 - a ≤ k) (run : H30.Wing.Reach k a X st c v p q)
+  (lt : ∀ x ∈ v, x < k) (nd : v.Nodup) : H30.Cert.Meter back k base ceil (F c q) v p
+'H30.Cert.Checked.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Meter.meet {k p q base ceil : ℕ} {v : List ℕ} {f : H30.Cert.Plane} {b' : ℕ}
+  (left : H30.Cert.Meter false k base ceil f v p)
+  (right : H30.Cert.Meter true k b' ceil f (H30.Finite.complement k v) q) (perm : v.Perm (List.range k)) :
+  p + q + base + b' ≤ ceil
+'H30.Cert.Meter.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.weighted_sound {k a b u e z x : ℕ} {st : Bool} {f : H30.Cert.Plane} {y z' v' : ℕ}
+  (L : H30.Cert.Menu false st k a x y u e f) (R : H30.Cert.Menu true st k b z z' v' e f) (fit : 12 - a ≤ k)
+  (fit' : 12 - b ≤ k) : { k := k, a := a, b := b, X := [x, y], Y := [z, z'], u := u, v := v', price := e }.Sound
+'H30.Cert.weighted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.LowChecked.read {F : H30.Cert.Board} {c q p : ℕ} {v : List ℕ} (L : H30.Cert.LowChecked F)
+  (reach : H30.Wing.LowReach c v p q) (live : 0 < c ∨ q = 1) : p + 36 ≤ H30.Cert.rd (F c q) (H28.Finite.Rank.rank v)
+'H30.Cert.LowChecked.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.low_sound {F : H30.Cert.Board} (L : H30.Cert.LowChecked F)
+  (R : H30.Cert.Paid true false 12 7 [9] 0 47 (F 0 1)) :
+  { k := 12, a := 7, b := 7, e := 0, f := 1, X := [9], Y := [9], price := 47 }.Sound
+'H30.Cert.low_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.raised_box {k a b t e z : ℕ} {X Y : List ℕ} {f : H30.Cert.Plane} (L : H30.Cert.Raised k a X t e f)
+  (R : H30.Cert.Paid true false k b Y 0 e f) (fit : 12 - a ≤ k) (fit' : 12 - b ≤ k) (amount : e ≤ z + t) :
+  { k := k, a := a, b := b, e := 0, f := 0, X := X, Y := Y, price := z }.Sound
+'H30.Cert.raised_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12Center.s0 : H30.Cert.Offers 12 H30.Cert.T12Center.p0 H30.Cert.T12Center.p0 H30.Cert.ordinary
+'H30.Cert.T12Center.s0' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12a.sound : { k := 12, a := 7, b := 6, X := [4, 12], Y := [5, 12], u := 8, v := 9, price := 42 }.Sound
+'H30.Cert.T12a.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12b.sound : { k := 12, a := 8, b := 5, X := [3, 10], Y := [5, 10], u := 7, v := 10, price := 41 }.Sound
+'H30.Cert.T12b.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12c.sound : { k := 12, a := 7, b := 6, e := 0, f := 0, X := [7, 9], Y := [5, 8], price := 44 }.Sound
+'H30.Cert.T12c.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12d.sound : { k := 12, a := 7, b := 6, e := 0, f := 0, X := [4, 6], Y := [9, 9], price := 43 }.Sound
+'H30.Cert.T12d.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12e.sound : { k := 12, a := 7, b := 6, e := 0, f := 0, X := [9, 9], Y := [4, 4], price := 44 }.Sound
+'H30.Cert.T12e.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.T12f.sound : { k := 12, a := 7, b := 7, e := 0, f := 1, X := [9], Y := [9], price := 47 }.Sound
+'H30.Cert.T12f.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.boxes_verified (w : H30.Budget.Box) : w ∈ H30.Budget.boxes → w.Sound
+'H30.boxes_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Budget.bands_of_boxes {α : Type} (s : Finset α) (good : ∀ w ∈ H30.Budget.boxes, w.Sound) : H30.Budget.Bands s
+'H30.Budget.bands_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Join.small_verified : H30.Join.smallOK
+'H30.Join.small_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.aligned_words {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C) (bound : A.tight)
+  (sat : 12 + (H30.spare 12 A B C).card + H30.used 12 A B C = 14) :
+  H30.Align.AcceptsWords (A.home 12).card (B.home 12).card (C.home 12).card (H30.spare 12 A B C).card
+    (A.zz (H30.spare 12 A B C)) (A.vector (B.home 12) (H30.spare 12 A B C))
+    (A.rev.vector (C.home 12) (H30.spare 12 A B C)) (A.trail (B.home 12) 12 A.len) (A.trail (C.home 12) 12 A.len)
+    (A.mixed (B.home 12) (C.home 12) 12)
+'H30.Scene.aligned_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Scene.aligned_back {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C) (bound : A.tight)
+  (sat : 12 + (H30.spare 12 A B C).card + H30.used 12 A B C = 14) :
+  H30.Align.AcceptsWords (A.home 12).card (C.home 12).card (B.home 12).card (H30.spare 12 A B C).card
+    (A.zz (H30.spare 12 A B C)) (A.rev.vector (C.home 12) (H30.spare 12 A B C))
+    (A.vector (B.home 12) (H30.spare 12 A B C)) (A.trail (C.home 12) 12 A.len).reverse
+    (A.trail (B.home 12) 12 A.len).reverse (A.mixed (B.home 12) (C.home 12) 12)
+'H30.Scene.aligned_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Align.Check.fast_sound {b : H30.Align.Check.Bundle}
+  (static : H30.Align.Check.Seg (H30.Align.Check.staticTest b) 0 b.count)
+  (dynamic : H30.Align.Check.Seg (H30.Align.Check.fastTest b) 0 b.book.size) : H30.Align.Check.Certified b.book
+'H30.Align.Check.fast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Align.Check.complete : H30.Join.selected = H30.Align.Check.allArcs
+'H30.Align.Check.complete' depends on axioms: [propext, Classical.choice]
+H30.Align.Check.selected_ok : H30.Join.selectedOK
+'H30.Align.Check.selected_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Join.end_checked : H30.Budget.active.all H30.Join.verifyEnd = true
+'H30.Join.end_checked' depends on axioms: [propext, Classical.choice]
+H30.Join.adjustment_checked : H30.Join.smallTable.all H30.Join.verifyAdjustments = true
+'H30.Join.adjustment_checked' depends on axioms: [propext, Classical.choice]
+H30.Join.row_checks : H30.Join.rows.all H30.Join.Residual.check = true
+'H30.Join.row_checks' depends on axioms: [propext, Classical.choice]
+H30.Join.row_sizes :
+  H30.Join.rows.length = 49 ∧
+    (List.filter (fun x => x.weighted) H30.Join.rows).length = 35 ∧
+      (List.filter (fun r => !r.weighted) H30.Join.rows).length = 14 ∧
+        (List.filter (fun r => r.a == 5) H30.Join.rows).length = 7 ∧
+          (List.filter (fun r => r.a == 6) H30.Join.rows).length = 42 ∧
+            (List.map (fun r => (r.a, r.b, r.x)) H30.Join.rows).Nodup
+'H30.Join.row_sizes' does not depend on any axioms
+H30.terminal_verified : H30.Join.terminalOK
+'H30.terminal_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.residual_verified (r : H30.Join.Residual) : r ∈ H30.Join.rows → r.closed
+'H30.residual_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.endpoints_verified (q : H30.Budget.Active) (hq : q ∈ H30.Budget.active) (x : List ℕ)
+  (hx : x ∈ H30.Budget.vectors q.c q.m) : H30.Join.endpoint q x = true
+'H30.endpoints_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.counts_verified :
+  H30.Budget.boxes.length = 50 ∧
+    H30.Budget.active.length = 9 ∧
+      (List.map (fun q => (H30.Budget.vectors q.c q.m).length) H30.Budget.active).sum = 273 ∧
+        H30.Join.smallTable.length = 92 ∧
+          (List.map (fun r => r.entries.length) H30.Join.smallTable).sum = 480 ∧
+            H30.Join.LocalSmall.plans.length = 203 ∧ H30.Join.selected.length = 304
+'H30.counts_verified' depends on axioms: [propext, Classical.choice]
+H30.Scene.no_positive {α : Type} {s : Finset α} {A B C : H30.Leg s} (P : H30.Scene 12 A B C)
+  (bands : H30.Budget.Bands s) (small : H30.Join.smallOK) (aligned : H30.Join.selectedOK) (final : H30.Join.terminalOK)
+  (bound : H30.total3 A B C 12 + A.volume 12 + B.volume 12 + C.volume 12 ≤ 144)
+  (ha : (A.home 12).card ≤ (B.home 12).card) (hb : (B.home 12).card ≤ (C.home 12).card)
+  (pos : 0 < (H30.spare 12 A B C).card) : False
+'H30.Scene.no_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.ledger : H30.Ledger
+'H30.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Ledger.exclude {α : Type} {s : Finset α} {A B C : H30.Leg s} (D : H30.Ledger) (P : H30.Scene 12 A B C)
+  (h : H30.Balance A B C) : False
+'H30.Ledger.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Ledger.word {α : Type} {s : Finset α} (D : H30.Ledger) (w : H30.Sweep s) (n : s.card = 30) :
+  (H30.Word.count w fun g => g = 15) ≤ 70
+'H30.Ledger.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Controls.reject_first_price :
+  H30.Cert.inspect 11 H30.Cert.Controls.inflated H30.Cert.T11a.p0 H30.Cert.ordinary 0 = false
+'H30.Cert.Controls.reject_first_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Controls.reject_digit_link : H30.Cert.comparePage 10 H30.Cert.Controls.inflated 0 H30.Cert.T11a.p0 0 0 = false
+'H30.Cert.Controls.reject_digit_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Cert.Controls.reject_smaller_ceiling : H30.Cert.init true 12 6 36 113 (H30.Cert.T12a.R0 6 0) = false
+'H30.Cert.Controls.reject_smaller_ceiling' depends on axioms: [propext, Classical.choice]
+H30.Cert.Controls.reject_missing_ticket :
+  H30.Join.LocalSmall.batch (List.drop 1 H30.Join.LocalSmall.plans) H30.Join.smallTable H30.Join.LocalSmall.tests =
+    false
+'H30.Cert.Controls.reject_missing_ticket' depends on axioms: [propext, Classical.choice]
