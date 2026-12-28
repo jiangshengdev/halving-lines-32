@@ -1,4 +1,7 @@
+module
+
 import Lean
+public section
 open Lean
 
 /-! Inspect the single target's constant graph, independently of the

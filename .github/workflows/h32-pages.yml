@@ -1,0 +1,69 @@
+name: H32 certificate dictionaries
+on:
+  push:
+    branches: ['palomar/h32']
+    paths: ['.github/workflows/h32-pages.yml', 'palomar/tools/pack.py']
+permissions:
+  contents: read
+jobs:
+  pack:
+    if: github.repository == 'jiangshengdev/halving-lines-32'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify sources and regenerate only H32 pages
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet --strict SHA256SUMS
+          /usr/bin/time -v python3 -B -S palomar/tools/pack.py
+          python3 -B -S palomar/tools/pages.py
+          git diff --exit-code
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: h32-pages-${{ github.sha }}
+          path: |
+            palomar/pages.json
+            palomar/H32/Pages/*.bin
+          if-no-files-found: error
+          retention-days: 7
+      - name: Check candidate size including all tracked files
+        run: |
+          git add -- palomar/pages.json palomar/H32/Pages
+          python3 -B -S palomar/tools/size.py
+  preserve:
+    needs: pack
+    if: github.repository == 'jiangshengdev/halving-lines-32' && github.ref == 'refs/heads/palomar/h32'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: h32-pages-${{ github.sha }}
+          path: palomar
+      - name: Recheck stream digests and seal the candidate
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet --strict SHA256SUMS
+          test "$(jq -r .source_commit palomar/pages.json)" = "$GITHUB_SHA"
+          python3 -B -S palomar/tools/pages.py
+          git add -- palomar/pages.json palomar/H32/Pages/*.bin
+          git ls-files -z -- ':!SHA256SUMS' | xargs -0 sha256sum > SHA256SUMS
+          git add -- SHA256SUMS
+          python3 -B -S palomar/tools/size.py
+          bash verify.sh --quick
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Seal 67 verified H32 page dictionaries'
+      - name: Fast-forward only the independent packaging branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push origin HEAD:refs/heads/palomar/h32

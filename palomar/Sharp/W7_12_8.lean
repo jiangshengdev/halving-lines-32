@@ -1,0 +1,75 @@
+module
+
+public import Sharp.Dense
+public import Sharp.DryData
+public import H28.Finite.DataLoader
+
+@[expose] public section
+
+/-! Every proposed price is read as a natural number literal. The guarded
+inequalities below are evaluated by the Lean kernel. -/
+namespace H30.Cert.W7_12_8
+open H30.Finite
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+noncomputable def p15 : Price := readLE% "../.lake/price/W7_12_8/15.bin"
+noncomputable def p14 : Price := readLE% "../.lake/price/W7_12_8/14.bin"
+noncomputable def p13 : Price := readLE% "../.lake/price/W7_12_8/13.bin"
+noncomputable def p12 : Price := readLE% "../.lake/price/W7_12_8/12.bin"
+noncomputable def p11 : Price := readLE% "../.lake/price/W7_12_8/11.bin"
+noncomputable def p10 : Price := readLE% "../.lake/price/W7_12_8/10.bin"
+noncomputable def p9 : Price := readLE% "../.lake/price/W7_12_8/9.bin"
+noncomputable def p8 : Price := p9
+noncomputable def p7 : Price := p9
+noncomputable def p6 : Price := p9
+noncomputable def p5 : Price := p9
+noncomputable def p4 : Price := p9
+noncomputable def p3 : Price := p9
+noncomputable def p2 : Price := p9
+noncomputable def p1 : Price := p10
+noncomputable def p0 : Price := readLE% "../.lake/price/W7_12_8/0.bin"
+noncomputable def p16 : Price := 0
+
+def c0 : Col := ⟨false,12,7,0⟩
+theorem d0 : dense 7 c0 p0 p1 false = true := by decide +kernel
+def c1 : Col := ⟨false,13,7,0⟩
+theorem d1 : dense 7 c1 p1 p2 false = true := by decide +kernel
+def c2 : Col := ⟨false,14,7,0⟩
+theorem d2 : dense 7 c2 p2 p3 false = true := by decide +kernel
+def c3 : Col := ⟨false,15,7,0⟩
+theorem d3 : dense 7 c3 p3 p4 false = true := by decide +kernel
+def c4 : Col := ⟨false,16,7,0⟩
+theorem d4 : dense 7 c4 p4 p5 false = true := by decide +kernel
+def c5 : Col := ⟨false,17,7,0⟩
+theorem d5 : dense 7 c5 p5 p6 false = true := by decide +kernel
+def c6 : Col := ⟨true,17,7,0⟩
+theorem d6 : dense 7 c6 p6 p7 false = true := by decide +kernel
+def c7 : Col := ⟨true,16,7,0⟩
+theorem d7 : dense 7 c7 p7 p8 false = true := by decide +kernel
+def c8 : Col := ⟨true,15,7,0⟩
+theorem d8 : dense 7 c8 p8 p9 false = true := by decide +kernel
+def c9 : Col := ⟨true,14,7,0⟩
+theorem d9 : dense 7 c9 p9 p10 false = true := by decide +kernel
+def c10 : Col := ⟨true,13,7,0⟩
+theorem d10 : dense 7 c10 p10 p11 false = true := by decide +kernel
+def c11 : Col := ⟨true,12,7,0⟩
+theorem d11 : dense 7 c11 p11 p12 false = true := by decide +kernel
+def c12 : Col := ⟨true,11,7,0⟩
+theorem d12 : dense 7 c12 p12 p13 false = true := by decide +kernel
+def c13 : Col := ⟨true,10,7,0⟩
+theorem d13 : dense 7 c13 p13 p14 false = true := by decide +kernel
+def c14 : Col := ⟨true,9,7,0⟩
+theorem d14 : dense 7 c14 p14 p15 false = true := by decide +kernel
+def c15 : Col := ⟨true,8,7,0⟩
+theorem d15 : dense 7 c15 p15 p16 false = true := by decide +kernel
+
+theorem tables : Tables 7 false (columns 7 12 8 none 0) p0 :=
+  .cons d0 (.cons d1 (.cons d2 (.cons d3 (.cons d4 (.cons d5 (.cons d6 (.cons d7 (.cons d8 (.cons d9 (.cons d10 (.cons d11 (.cons d12 (.cons d13 (.cons d14 (.cons d15 (.nil))))))))))))))))
+
+theorem bound : Dry.WCap 7 12 8 17 := by
+  intro hs path
+  have h := tables.bound (by decide) path (good_plain hs)
+  exact h.trans (by decide +kernel)
+
+end H30.Cert.W7_12_8

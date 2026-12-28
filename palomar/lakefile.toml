@@ -1,0 +1,624 @@
+name = "halving30"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+moreLeanArgs = ["-s65536", "-DElab.async=false"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "H28"
+
+[[lean_lib]]
+name = "H30"
+
+[[lean_lib]]
+name = "PageReader"
+precompileModules = true
+
+# Limit simultaneous large certificate checks on 16 GiB runners. These
+# Lake dependencies affect the build order only. No proof imports change.
+[[lean_lib]]
+name = "Sharp"
+roots = [
+  "Sharp.Address", "Sharp.Align", "Sharp.AlignAccounting", "Sharp.AlignBand",
+  "Sharp.AlignBytes", "Sharp.AlignCheck", "Sharp.AlignEndpoint", "Sharp.AlignFast",
+  "Sharp.AlignFastSound", "Sharp.AlignLocal", "Sharp.AlignModel", "Sharp.AlignSound",
+  "Sharp.AlignState", "Sharp.AlignTransition", "Sharp.AlignVerified", "Sharp.AllPrices",
+  "Sharp.Audit", "Sharp.Balance", "Sharp.Bands", "Sharp.BoxModel",
+  "Sharp.BoxMove", "Sharp.BoxPath", "Sharp.BoxSymm", "Sharp.BoxVerified",
+  "Sharp.BudgetCap", "Sharp.BudgetCheck", "Sharp.BudgetCost", "Sharp.BudgetData",
+  "Sharp.BudgetEnum", "Sharp.BudgetHints", "Sharp.Cases", "Sharp.CasesExhaust",
+  "Sharp.CasesPrep", "Sharp.Common", "Sharp.Controls", "Sharp.Core",
+  "Sharp.Dense", "Sharp.DryCells", "Sharp.DryCut", "Sharp.DryData",
+  "Sharp.DryLimit", "Sharp.DryMasks", "Sharp.DryModel", "Sharp.DryPartners",
+  "Sharp.DryPlate", "Sharp.DryResult", "Sharp.DryReverse", "Sharp.DryScene",
+  "Sharp.DrySeparation", "Sharp.DrySmall", "Sharp.DryTwelve", "Sharp.Endpoints",
+  "Sharp.Entry", "Sharp.Exact", "Sharp.FastBits", "Sharp.Guard",
+  "Sharp.JoinData", "Sharp.JoinFinal", "Sharp.JoinGain", "Sharp.JoinGlobal",
+  "Sharp.JoinModel", "Sharp.JoinNumbers", "Sharp.JoinRows", "Sharp.JoinRowsCore",
+  "Sharp.JoinSelect", "Sharp.JoinTerminal", "Sharp.JoinTests", "Sharp.JoinWing",
+  "Sharp.LargeEleven", "Sharp.LocalSmall", "Sharp.LocalSmallDone", "Sharp.LocalSmallPlan",
+  "Sharp.LowMeter", "Sharp.LowMeterModel", "Sharp.Meter", "Sharp.Mixed",
+  "Sharp.MixedCounters", "Sharp.MixedFree", "Sharp.MixedPairs", "Sharp.MixedPotential",
+  "Sharp.Packed", "Sharp.Page", "Sharp.Panel", "Sharp.Raised",
+  "Sharp.Read", "Sharp.Ready", "Sharp.Residents", "Sharp.Residual",
+  "Sharp.Row", "Sharp.RowPartner", "Sharp.Rules", "Sharp.Side",
+  "Sharp.Slice", "Sharp.SortCopy", "Sharp.SortDepth", "Sharp.SortEncode",
+  "Sharp.SortProfile", "Sharp.SortStable", "Sharp.Sparse", "Sharp.SparseRead",
+  "Sharp.Split", "Sharp.Tight", "Sharp.TightColumn", "Sharp.TightMixed",
+  "Sharp.TightRhythm", "Sharp.TightSlots", "Sharp.TightSpacing", "Sharp.TightUpdate",
+  "Sharp.Vector", "Sharp.W11", "Sharp.W11Book", "Sharp.W11Combine",
+  "Sharp.W11Left", "Sharp.W11Mask", "Sharp.W11Mid", "Sharp.W11Path",
+  "Sharp.W11Sound", "Sharp.W11Step", "Sharp.Weighted", "Sharp.WingCut",
+  "Sharp.WingForward", "Sharp.WingHeld", "Sharp.WingLow", "Sharp.WingLowModel",
+  "Sharp.WingModel", "Sharp.WingSize", "Sharp.WingSupport", "Sharp.WingTape",
+  "Sharp.WingWalk",
+]
+
+[[lean_lib]]
+name = "Batch01"
+roots = ["Sharp.W5_12_10", "Sharp.W6_12_9", "Sharp.W6_11_10"]
+
+[[lean_lib]]
+name = "Batch02"
+roots = ["Sharp.W7_12_8", "Sharp.W7_11_9", "Sharp.W7_10_10"]
+needs = ["Batch01"]
+
+[[lean_lib]]
+name = "Batch03"
+roots = ["Sharp.W8_12_7", "Sharp.W8_11_8", "Sharp.W8_10_9"]
+needs = ["Batch02"]
+
+[[lean_lib]]
+name = "Batch04"
+roots = ["Sharp.W9_9_9", "Sharp.W9_8_10", "Sharp.B9_9_9"]
+needs = ["Batch03"]
+
+[[lean_lib]]
+name = "Batch05"
+roots = ["Sharp.W9_12_6", "Sharp.W9_11_7", "Sharp.W9_10_8"]
+needs = ["Batch04"]
+
+[[lean_lib]]
+name = "Batch06"
+roots = ["Sharp.W10_9_8", "Sharp.W10_10_7"]
+needs = ["Batch05"]
+
+[[lean_lib]]
+name = "Batch07"
+roots = ["Sharp.W10_11_6", "Sharp.W10_12_5"]
+needs = ["Batch06"]
+
+[[lean_lib]]
+name = "Batch08"
+roots = ["Sharp.SparseP10_9_8", "Sharp.SparseP9_8_10", "Sharp.SparseP9_9_9"]
+needs = ["Batch07"]
+
+[[lean_lib]]
+name = "Batch09"
+roots = ["Sharp.BoxK8", "Sharp.LocalSmallBan6", "Sharp.LocalSmallBan5"]
+needs = ["Batch08"]
+
+[[lean_lib]]
+name = "Batch10"
+roots = ["Sharp.BoxK9", "Sharp.LocalSmallBan7", "Sharp.LocalSmallBan8"]
+needs = ["Batch09"]
+
+[[lean_lib]]
+name = "Batch11"
+roots = ["Sharp.AlignG681", "Sharp.AlignG771", "Sharp.AlignG861"]
+needs = ["Batch10"]
+
+[[lean_lib]]
+name = "Batch12"
+roots = ["Sharp.AlignG582", "Sharp.AlignG762", "Sharp.AlignG852"]
+needs = ["Batch11"]
+
+[[lean_lib]]
+name = "Batch13"
+roots = ["Sharp.AlignG672"]
+needs = ["Batch12"]
+
+[[lean_lib]]
+name = "Batch14"
+roots = ["Sharp.BoxK10"]
+needs = ["Batch13"]
+
+[[lean_lib]]
+name = "Batch15"
+roots = ["Sharp.T11a", "Sharp.T11b", "Sharp.T11c"]
+needs = ["Batch14"]
+
+[[lean_lib]]
+name = "Batch16"
+roots = ["Sharp.T12a"]
+needs = ["Batch15"]
+
+[[lean_lib]]
+name = "Batch17"
+roots = ["Sharp.T12Center"]
+needs = ["Batch16"]
+
+[[lean_lib]]
+name = "Batch18"
+roots = ["Sharp.T12b"]
+needs = ["Batch17"]
+
+[[lean_lib]]
+name = "Batch19"
+roots = ["Sharp.T12f"]
+needs = ["Batch18"]
+
+[[lean_lib]]
+name = "Batch20"
+roots = ["Sharp.T12c", "Sharp.T12d"]
+needs = ["Batch19"]
+
+[[lean_lib]]
+name = "Batch21"
+roots = ["Sharp.T12e"]
+needs = ["Batch20"]
+
+[[lean_lib]]
+name = "Batch22"
+roots = ["Sharp.W11LeftPages"]
+needs = ["Batch21"]
+
+[[lean_lib]]
+name = "Batch23"
+roots = ["Sharp.W11MidPages"]
+needs = ["Batch22"]
+
+[[lean_lib]]
+name = "FiniteReversal"
+
+[[lean_lib]]
+name = "FromSweep"
+
+[[lean_lib]]
+name = "PricesScalar26"
+roots = ["H32.Scalar26"]
+needs = ["Batch23"]
+
+[[lean_lib]]
+name = "PricesG26AWide"
+roots = ["H32.G26AWide"]
+needs = ["PricesScalar26"]
+
+[[lean_lib]]
+name = "PricesG26BWide"
+roots = ["H32.G26BWide"]
+needs = ["PricesG26AWide"]
+
+[[lean_lib]]
+name = "PricesG26BOnce"
+roots = ["H32.G26BOnce"]
+needs = ["PricesG26BWide"]
+
+[[lean_lib]]
+name = "PricesG26BNoLeft"
+roots = ["H32.G26BNoLeft"]
+needs = ["PricesG26BOnce"]
+
+[[lean_lib]]
+name = "PricesG26BNoRight"
+roots = ["H32.G26BNoRight"]
+needs = ["PricesG26BNoLeft"]
+
+[[lean_lib]]
+name = "PricesG26CWide"
+roots = ["H32.G26CWide"]
+needs = ["PricesG26BNoRight"]
+
+[[lean_lib]]
+name = "PricesG26COnce"
+roots = ["H32.G26COnce"]
+needs = ["PricesG26CWide"]
+
+[[lean_lib]]
+name = "PricesG26CNoLeft"
+roots = ["H32.G26CNoLeft"]
+needs = ["PricesG26COnce"]
+
+[[lean_lib]]
+name = "PricesG26CNoRight"
+roots = ["H32.G26CNoRight"]
+needs = ["PricesG26CNoLeft"]
+
+[[lean_lib]]
+name = "PricesG26ABoth"
+roots = ["H32.G26ABoth"]
+needs = ["PricesG26CNoRight"]
+
+[[lean_lib]]
+name = "PricesG26BBoth"
+roots = ["H32.G26BBoth"]
+needs = ["PricesG26ABoth"]
+
+[[lean_lib]]
+name = "PricesG26CBoth"
+roots = ["H32.G26CBoth"]
+needs = ["PricesG26BBoth"]
+
+[[lean_lib]]
+name = "PricesG26BLeft0"
+roots = ["H32.G26BLeft0"]
+needs = ["PricesG26CBoth"]
+
+[[lean_lib]]
+name = "PricesG26CRight0"
+roots = ["H32.G26CRight0"]
+needs = ["PricesG26BLeft0"]
+
+[[lean_lib]]
+name = "PricesG26BLeft1"
+roots = ["H32.G26BLeft1"]
+needs = ["PricesG26CRight0"]
+
+[[lean_lib]]
+name = "PricesG26CRight1"
+roots = ["H32.G26CRight1"]
+needs = ["PricesG26BLeft1"]
+
+[[lean_lib]]
+name = "PricesG26ARight0"
+roots = ["H32.G26ARight0"]
+needs = ["PricesG26CRight1"]
+
+[[lean_lib]]
+name = "PricesG26CLeft0"
+roots = ["H32.G26CLeft0"]
+needs = ["PricesG26ARight0"]
+
+[[lean_lib]]
+name = "PricesG26ARight1"
+roots = ["H32.G26ARight1"]
+needs = ["PricesG26CLeft0"]
+
+[[lean_lib]]
+name = "PricesG26CLeft1"
+roots = ["H32.G26CLeft1"]
+needs = ["PricesG26ARight1"]
+
+[[lean_lib]]
+name = "PricesG26ALeft0"
+roots = ["H32.G26ALeft0"]
+needs = ["PricesG26CLeft1"]
+
+[[lean_lib]]
+name = "PricesG26BRight0"
+roots = ["H32.G26BRight0"]
+needs = ["PricesG26ALeft0"]
+
+[[lean_lib]]
+name = "PricesG26ALeft1"
+roots = ["H32.G26ALeft1"]
+needs = ["PricesG26BRight0"]
+
+[[lean_lib]]
+name = "PricesG26BRight1"
+roots = ["H32.G26BRight1"]
+needs = ["PricesG26ALeft1"]
+
+[[lean_lib]]
+name = "PricesG26XBoth"
+roots = ["H32.G26XBoth"]
+needs = ["PricesG26BRight1"]
+
+[[lean_lib]]
+name = "PricesG26YBoth"
+roots = ["H32.G26YBoth"]
+needs = ["PricesG26XBoth"]
+
+[[lean_lib]]
+name = "PricesG26ZBoth"
+roots = ["H32.G26ZBoth"]
+needs = ["PricesG26YBoth"]
+
+[[lean_lib]]
+name = "PricesG26XWide"
+roots = ["H32.G26XWide"]
+needs = ["PricesG26ZBoth"]
+
+[[lean_lib]]
+name = "PricesG26XNoLeft"
+roots = ["H32.G26XNoLeft"]
+needs = ["PricesG26XWide"]
+
+[[lean_lib]]
+name = "PricesG26XNoRight"
+roots = ["H32.G26XNoRight"]
+needs = ["PricesG26XNoLeft"]
+
+[[lean_lib]]
+name = "PricesG26YWide"
+roots = ["H32.G26YWide"]
+needs = ["PricesG26XNoRight"]
+
+[[lean_lib]]
+name = "PricesG26YNoLeft"
+roots = ["H32.G26YNoLeft"]
+needs = ["PricesG26YWide"]
+
+[[lean_lib]]
+name = "PricesG26YNoRight"
+roots = ["H32.G26YNoRight"]
+needs = ["PricesG26YNoLeft"]
+
+[[lean_lib]]
+name = "PricesG26ZWide"
+roots = ["H32.G26ZWide"]
+needs = ["PricesG26YNoRight"]
+
+[[lean_lib]]
+name = "PricesG26ZOnce"
+roots = ["H32.G26ZOnce"]
+needs = ["PricesG26ZWide"]
+
+[[lean_lib]]
+name = "PricesFull11Step19"
+roots = ["H32.Full11Step19"]
+needs = ["PricesG26ZOnce"]
+
+[[lean_lib]]
+name = "PricesFull11Step18"
+roots = ["H32.Full11Step18"]
+needs = ["PricesFull11Step19"]
+
+[[lean_lib]]
+name = "PricesFull11Step17"
+roots = ["H32.Full11Step17"]
+needs = ["PricesFull11Step18"]
+
+[[lean_lib]]
+name = "PricesFull11Step16"
+roots = ["H32.Full11Step16"]
+needs = ["PricesFull11Step17"]
+
+[[lean_lib]]
+name = "PricesFull11Step15"
+roots = ["H32.Full11Step15"]
+needs = ["PricesFull11Step16"]
+
+[[lean_lib]]
+name = "PricesFull11Step14"
+roots = ["H32.Full11Step14"]
+needs = ["PricesFull11Step15"]
+
+[[lean_lib]]
+name = "PricesFull11Step5"
+roots = ["H32.Full11Step5"]
+needs = ["PricesFull11Step14"]
+
+[[lean_lib]]
+name = "PricesFull11Step4"
+roots = ["H32.Full11Step4"]
+needs = ["PricesFull11Step5"]
+
+[[lean_lib]]
+name = "PricesFull11Step3"
+roots = ["H32.Full11Step3"]
+needs = ["PricesFull11Step4"]
+
+[[lean_lib]]
+name = "PricesFull11Step2"
+roots = ["H32.Full11Step2"]
+needs = ["PricesFull11Step3"]
+
+[[lean_lib]]
+name = "PricesFull11Step1"
+roots = ["H32.Full11Step1"]
+needs = ["PricesFull11Step2"]
+
+[[lean_lib]]
+name = "PricesFull11Step0"
+roots = ["H32.Full11Step0"]
+needs = ["PricesFull11Step1"]
+
+[[lean_lib]]
+name = "PricesBan11Step19"
+roots = ["H32.Ban11Step19"]
+needs = ["PricesFull11Step0"]
+
+[[lean_lib]]
+name = "PricesBan11Step17"
+roots = ["H32.Ban11Step17"]
+needs = ["PricesBan11Step19"]
+
+[[lean_lib]]
+name = "PricesBan11Step15"
+roots = ["H32.Ban11Step15"]
+needs = ["PricesBan11Step17"]
+
+[[lean_lib]]
+name = "PricesBan11Step14"
+roots = ["H32.Ban11Step14"]
+needs = ["PricesBan11Step15"]
+
+[[lean_lib]]
+name = "PricesBan11Step5"
+roots = ["H32.Ban11Step5"]
+needs = ["PricesBan11Step14"]
+
+[[lean_lib]]
+name = "PricesBan11Step4"
+roots = ["H32.Ban11Step4"]
+needs = ["PricesBan11Step5"]
+
+[[lean_lib]]
+name = "PricesBan11Step0"
+roots = ["H32.Ban11Step0"]
+needs = ["PricesBan11Step4"]
+
+[[lean_lib]]
+name = "PricesLeft11Step19"
+roots = ["H32.Left11Step19"]
+needs = ["PricesBan11Step0"]
+
+[[lean_lib]]
+name = "PricesLeft11Step18"
+roots = ["H32.Left11Step18"]
+needs = ["PricesLeft11Step19"]
+
+[[lean_lib]]
+name = "PricesLeft11Step17"
+roots = ["H32.Left11Step17"]
+needs = ["PricesLeft11Step18"]
+
+[[lean_lib]]
+name = "PricesLeft11Step16"
+roots = ["H32.Left11Step16"]
+needs = ["PricesLeft11Step17"]
+
+[[lean_lib]]
+name = "PricesLeft11Step15"
+roots = ["H32.Left11Step15"]
+needs = ["PricesLeft11Step16"]
+
+[[lean_lib]]
+name = "PricesLeft11Step14"
+roots = ["H32.Left11Step14"]
+needs = ["PricesLeft11Step15"]
+
+[[lean_lib]]
+name = "PricesLeft11Step13"
+roots = ["H32.Left11Step13"]
+needs = ["PricesLeft11Step14"]
+
+[[lean_lib]]
+name = "PricesLeft11Step4"
+roots = ["H32.Left11Step4"]
+needs = ["PricesLeft11Step13"]
+
+[[lean_lib]]
+name = "PricesLeft11Step3"
+roots = ["H32.Left11Step3"]
+needs = ["PricesLeft11Step4"]
+
+[[lean_lib]]
+name = "PricesLeft11Step2"
+roots = ["H32.Left11Step2"]
+needs = ["PricesLeft11Step3"]
+
+[[lean_lib]]
+name = "PricesLeft11Step1"
+roots = ["H32.Left11Step1"]
+needs = ["PricesLeft11Step2"]
+
+[[lean_lib]]
+name = "PricesLeft11Step0"
+roots = ["H32.Left11Step0"]
+needs = ["PricesLeft11Step1"]
+
+[[lean_lib]]
+name = "H32"
+roots = [
+  "H32.Retain",
+  "H32.PoleGap",
+  "H32.HighGate",
+  "H32.Frame",
+  "H32.FrameBudget",
+  "H32.Layer26",
+  "H32.Quad26",
+  "H32.Guard78",
+  "H32.Weight78",
+  "H32.Required78",
+  "H32.Row78",
+  "H32.Spare26",
+  "H32.QuadRows26",
+  "H32.Shape26",
+  "H32.OneShape26",
+  "H32.Chip26",
+  "H32.Token26",
+  "H32.Rate26",
+  "H32.Clock26",
+  "H32.Pole26",
+  "H32.Plan26",
+  "H32.Cuts26",
+  "H32.Meter26",
+  "H32.Spots26",
+  "H32.Route26",
+  "H32.Tags26",
+  "H32.TagCount26",
+  "H32.Project26",
+  "H32.RareCount26",
+  "H32.Rare26",
+  "H32.Advance26",
+  "H32.Pad26",
+  "H32.Case26",
+  "H32.Force26",
+  "H32.CaseMore26",
+  "H32.Task248",
+  "H32.Prices26",
+  "H32.Last26All",
+  "H32.Last26A0",
+  "H32.Last26A1",
+  "H32.Last26B0",
+  "H32.Last26B1",
+  "H32.Last26C0",
+  "H32.Last26C1",
+  "H32.NotTight26",
+  "H32.GridRows26",
+  "H32.FinishMore26",
+  "H32.PricesMore26",
+  "H32.Bound248",
+  "H32.Enumerate78",
+  "H32.Transfer78",
+  "H32.Encode78",
+  "H32.Profile78",
+  "H32.Group78",
+  "H32.Corner78",
+  "H32.SmallRanks78",
+  "H32.Crossing78",
+  "H32.Seven78",
+  "H32.Book78",
+  "H32.Ledger78",
+  "H32.Selected78",
+  "H32.Shift78",
+  "H32.DryScene78",
+  "H32.Close78",
+  "H32.Thin248",
+  "H32.Select248",
+  "H32.Joint248",
+  "H32.Bridge248",
+  "H32.Eleven78",
+  "H32.Mask78",
+  "H32.Join78",
+  "H32.SparseTen78",
+  "H32.Ten78",
+  "H32.Full11",
+  "H32.Ban11",
+  "H32.Balanced78",
+  "H32.Left11",
+  "H32.Supplement248",
+  "H32.Ceiling77",
+  "H32.Geometry",
+  "H32.Affine",
+  "H32.Q77",
+  "H32.Lower77",
+  "H32.Exact77",
+  "H32.Word77",
+  "H32.Measures77",
+  "H32.Half78",
+  "H32.Sew78",
+  "H32.SewGates78",
+  "H32.Light78",
+  "H32.ClosedFree78",
+  "H32.AllFrames78",
+  "H32.Final77",
+]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+needs = ["PricesLeft11Step0"]

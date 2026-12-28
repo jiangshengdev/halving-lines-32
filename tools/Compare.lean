@@ -1,9 +1,12 @@
+module
+
 import Lake.Check.Compare
 import Lake.Check.Axioms
 
 /- Apply the exported-statement and axiom checks of Lean 4.37.0's Lake
 comparator. The two checking kernels run separately, on this very export.
 The external specification is never imported by the proof. -/
+public section
 open Lean
 
 private def readExport (path : System.FilePath) : IO LeanExport.ExportedEnv :=
