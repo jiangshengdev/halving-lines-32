@@ -18,6 +18,10 @@ name = "H28"
 name = "H30"
 
 [[lean_lib]]
+name = "DictionaryBlock"
+precompileModules = true
+
+[[lean_lib]]
 name = "PageReader"
 precompileModules = true
 

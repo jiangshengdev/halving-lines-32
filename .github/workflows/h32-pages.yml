@@ -2,9 +2,10 @@ name: H32 certificate dictionaries
 on:
   push:
     branches: ['palomar/h32']
-    paths: ['.github/workflows/h32-pages.yml', 'palomar/tools/pack.py']
+    paths: ['.github/workflows/h32-pages.yml', 'palomar/tools/repack.py']
 permissions:
   contents: read
+  actions: read
 jobs:
   pack:
     if: github.repository == 'jiangshengdev/halving-lines-32'
@@ -14,11 +15,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Verify sources and regenerate only H32 pages
+      - name: Install pinned Lean for the reader test only
+        run: bash tools/install-lean.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52412910767
+          artifact-ids: 18100070546
+          merge-multiple: true
+          path: ${{ runner.temp }}/original
+      - name: Verify and compress the sealed dictionaries
         run: |
           set -euo pipefail
-          sha256sum --check --quiet --strict SHA256SUMS
-          /usr/bin/time -v python3 -B -S palomar/tools/pack.py
+          /usr/bin/time -v python3 -B -S palomar/tools/repack.py "$RUNNER_TEMP/original" "$GITHUB_SHA"
           python3 -B -S palomar/tools/pages.py
           git diff --exit-code
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -26,13 +35,15 @@ jobs:
           name: h32-pages-${{ github.sha }}
           path: |
             palomar/pages.json
-            palomar/H32/Pages/*.bin
+            palomar/H32/Pages/*.lz4
           if-no-files-found: error
           retention-days: 7
       - name: Check candidate size including all tracked files
         run: |
           git add -- palomar/pages.json palomar/H32/Pages
           python3 -B -S palomar/tools/size.py
+      - name: Compile the reader and verify all Lean-decoded bytes
+        run: bash palomar/tools/check-reader.sh
   preserve:
     needs: pack
     if: github.repository == 'jiangshengdev/halving-lines-32' && github.ref == 'refs/heads/palomar/h32'
@@ -54,7 +65,7 @@ jobs:
           sha256sum --check --quiet --strict SHA256SUMS
           test "$(jq -r .source_commit palomar/pages.json)" = "$GITHUB_SHA"
           python3 -B -S palomar/tools/pages.py
-          git add -- palomar/pages.json palomar/H32/Pages/*.bin
+          git add -- palomar/pages.json palomar/H32/Pages/*.lz4
           git ls-files -z -- ':!SHA256SUMS' | xargs -0 sha256sum > SHA256SUMS
           git add -- SHA256SUMS
           python3 -B -S palomar/tools/size.py

@@ -107,6 +107,7 @@ def check(name, data):
 
 
 if __name__ == '__main__':
+    from codec import encode_block, decode_block
     parser = argparse.ArgumentParser()
     parser.add_argument('--pack',type=Path,help='directory of regenerated H32 source files and literal streams')
     parser.add_argument('names',nargs='*')
@@ -116,14 +117,14 @@ if __name__ == '__main__':
     for name in names:
         if name not in records:
             raise ValueError(name)
-        dest = PAGES/(name+".bin")
+        dest = PAGES/(name+".lz4")
         if args.pack:
             PAGES.mkdir(exist_ok=True)
             data = encode(name, 360 if "11Step" in name else 720, args.pack)
             check(name,data)
-            dest.write_bytes(data)
+            dest.write_bytes(encode_block(data))
         else:
-            totals.append(check(name,dest.read_bytes()))
+            totals.append(check(name,decode_block(dest.read_bytes())))
     if not args.pack and not args.names:
         n,s,t = map(sum,zip(*totals))
         if (n,s) != (1633,1630258560):

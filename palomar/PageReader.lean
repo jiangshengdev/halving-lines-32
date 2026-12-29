@@ -1,6 +1,7 @@
 module
 
 public meta import Lean.Elab.Term
+public meta import DictionaryBlock
 
 /-! Decode untrusted candidate prices as closed terms in the language of
 natural numbers. References share repeated intervals of the price arrays.
@@ -69,16 +70,22 @@ files are used. Read the adjacent dictionary once per source file. -/
 def read (src : String) (key : String) : IO Expr := do
   let path := System.FilePath.mk src
   let some name := path.fileStem | throw (IO.userError "missing source name")
-  let pack := path.parent.getD "." / "Pages" / (name ++ ".bin")
+  let dir := path.parent.getD "."
+  let compressed := dir.fileName == some "H32"
+  let pack := dir / "Pages" / (name ++ (if compressed then ".lz4" else ".bin"))
+  let load : IO Table := do
+    let bytes ← IO.FS.readBinFile pack
+    let data ← if compressed then DictionaryBlock.unpack bytes else pure bytes
+    decode data
   let table ← do
     if let some (p, t) ← lastTable.get then
       if p == pack then pure t
       else
-        let t ← decode (← IO.FS.readBinFile pack)
+        let t ← load
         lastTable.set (some (pack, t))
         pure t
     else
-      let t ← decode (← IO.FS.readBinFile pack)
+      let t ← load
       lastTable.set (some (pack, t))
       pure t
   let some (_, e) := table.find? (fun x => x.1 == key)

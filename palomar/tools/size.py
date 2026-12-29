@@ -14,7 +14,7 @@ report = json.loads((ROOT/'pages.json').read_text())
 if set(report['streams']) != records.keys():
     raise ValueError('incomplete page inventory')
 for name,r in report['streams'].items():
-    f = PAGES/(name+'.bin')
-    if (f.relative_to(ROOT.parent) not in files or f.stat().st_size != r['packed_bytes']
-            or sha256(f.read_bytes()).hexdigest() != r['packed_sha256']):
+    f = PAGES/(name+'.lz4')
+    if (f.relative_to(ROOT.parent) not in files or f.stat().st_size != r['block_bytes']
+            or sha256(f.read_bytes()).hexdigest() != r['block_sha256']):
         raise ValueError(name)

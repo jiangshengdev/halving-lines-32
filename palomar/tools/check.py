@@ -25,4 +25,4 @@ for l in cfg['lean_lib']:
  for m in l.get('roots',[]): assert (p/(m.replace('.','/')+'.lean')).exists(),m
 print('PASS pins and Lake roots')
 for d,n in [('Sharp',38),('H32',67)]:
- assert len(list((p/d/'Pages').glob('*.bin')))==n,d+' page dictionaries incomplete'
+ assert len(list((p/d/'Pages').glob('*.bin' if d=='Sharp' else '*.lz4')))==n,d+' page dictionaries incomplete'
