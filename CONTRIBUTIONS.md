@@ -9,3 +9,9 @@ Separate Gemini and Claude sessions reviewed the underlying mathematical argumen
 The mathematical question, the correspondence between ordinary geometry and the formal statement, and machine checking of the resulting terms are separate review tasks. See the [proof guide](audit/guide.md) and [machine-checking boundary](audit/README.md). The project makes no priority claim.
 
 For a reproducible report, identify the commit or the SHA-256 of `SHA256SUMS`, the theorem or path, and the command and diagnostic. Omit credentials and account details.
+
+## Citation
+
+For the paper, cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) (family name Jiang), *The maximum number of halving lines on 32 points*, [Hexagon 2612.10754v2](https://hexagonmath.org/2612.10754v2), 29 December 2026. The paper is licensed under [CC BY 4.0](preprint/LICENSE).
+
+For the Lean proof, cite Jiang Sheng, *The maximum number of halving lines on 32 points*, software version 1.0.0, commit [`5e5b24360fdceff12190b96bad8b2d2a25629fcd`](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd). This is the historical proof snapshot cited in the paper. The [MIT license](LICENSE) and [third-party notices](NOTICE.md) describe the terms of reuse.

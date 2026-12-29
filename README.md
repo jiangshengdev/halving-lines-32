@@ -1,5 +1,9 @@
 # The maximum number of halving lines on 32 points
 
+[Hexagon preprint 2612.10754v2](https://hexagonmath.org/2612.10754v2) · [Author-compiled PDF](preprint/halving-lines.pdf) · [Source and version history](preprint/README.md)
+
+Cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) for the [CC BY 4.0 paper](preprint/LICENSE). For reproduction, cite the [MIT-licensed proof snapshot, version 1.0.0](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd) separately. See [third-party terms](NOTICE.md).
+
 **The maximum is 77.** Choose 32 distinct points in the real plane with no three collinear. A halving line has exactly 15 points in each open half-plane. The other two points lie on the line. Equal lines count once, even when their equations differ.
 
 [![Clean build and dual kernel verification](https://github.com/jiangshengdev/halving-lines-32/actions/workflows/verify-h32.yml/badge.svg?branch=main)](https://github.com/jiangshengdev/halving-lines-32/actions/workflows/verify-h32.yml)

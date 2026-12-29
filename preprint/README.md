@@ -1,10 +1,14 @@
 # The maximum number of halving lines on 32 points
 
-**Jiang Sheng · 29 December 2026**
+**[Jiang Sheng](https://orcid.org/0009-0006-4414-2264) · 29 December 2026**
 
 [Read the 19-page Git edition](halving-lines.pdf) · [LaTeX source](halving-lines.tex) · [Reusable AMS template](amsart-template.tex)
 
-This typesetting change is not a new Hexagon version. It preserves the
+Hexagon published [2612.10754v2](https://hexagonmath.org/2612.10754v2) on 29 December 2026.
+Use the [official stamped v2 PDF](https://hexagonmath.org/pdf/2612.10754v2) or
+[Hexagon v2 source](https://hexagonmath.org/src/2612.10754v2) for the published version.
+The 19-page PDF here is the author's compilation without the platform stamp.
+The revised layout preserves the
 mathematical text, figures' data, references, byline, disclosures and license.
 The Git edition adapts the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex)
 with 11 pt AMS typography, A4 paper, one-inch margins, monochrome figures
@@ -13,10 +17,11 @@ space above each page number without moving the body text.
 Subsection numbers remain visible because the
 article cites them.
 
-## Published version
+## Historical version 1
 
-Hexagon has published [2612.10754v1](https://hexagonmath.org/2612.10754).
-The [official stamped PDF](https://hexagonmath.org/pdf/2612.10754v1) and
+The [Hexagon record](https://hexagonmath.org/2612.10754) retains
+[2612.10754v1](https://hexagonmath.org/2612.10754v1).
+The [official stamped v1 PDF](https://hexagonmath.org/pdf/2612.10754v1) and
 [v1 source](https://hexagonmath.org/src/2612.10754v1) are available from Hexagon.
 The [archived 21-page PDF](hexagon-v1/halving-lines.pdf) is the author's
 compilation of the [submitted manuscript](hexagon-v1/halving-lines.tex). The files

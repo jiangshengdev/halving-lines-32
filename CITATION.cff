@@ -1,17 +1,37 @@
 cff-version: 1.2.0
-message: "Cite this software with its exact Git commit or the SHA-256 of SHA256SUMS. See NOTICE.md for inherited material."
+message: "Please cite the paper and the exact reproducible proof snapshot separately. See NOTICE.md for inherited material."
 type: software
 title: "The maximum number of halving lines on 32 points"
 authors:
   - family-names: "Jiang"
     given-names: "Sheng"
+    orcid: "https://orcid.org/0009-0006-4414-2264"
 version: "1.0.0"
+commit: "5e5b24360fdceff12190b96bad8b2d2a25629fcd"
+license: MIT
 repository-code: "https://github.com/jiangshengdev/halving-lines-32"
 abstract: "AI-assisted Lean 4 proof that the maximum number of distinct halving lines for 32 real planar points in general position is 77. Includes an integer witness, an upper bound for reversal words and reproducible certificate checks. No human peer review."
 keywords:
   - halving lines
   - discrete geometry
   - Lean 4
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "The maximum number of halving lines on 32 points"
+  authors:
+    - family-names: "Jiang"
+      given-names: "Sheng"
+      orcid: "https://orcid.org/0009-0006-4414-2264"
+  year: 2026
+  month: 12
+  date-published: '2026-12-29'
+  version: '2'
+  identifiers:
+    - type: other
+      value: "hexagon:2612.10754v2"
+  url: "https://hexagonmath.org/2612.10754v2"
+  license: CC-BY-4.0
 references:
   - type: software
     title: "The maximum number of halving lines on 30 points"
@@ -20,7 +40,15 @@ references:
         given-names: "Sheng"
     repository-code: "https://github.com/jiangshengdev/halving-lines-30"
     commit: "e1664c055436df976706a2aee1c1f8eaae580ddc"
-  - type: preprint
+  - type: software
+    title: "The maximum number of halving lines on 28 points"
+    authors:
+      - name: "Halving Lines on 28 Points"
+    repository-code: "https://github.com/jiangshengdev/halving-lines-28"
+    commit: "0142fc7493bbbba475e6475d66f8d9d518290e05"
+    license: MIT
+  - type: generic
+    status: preprint
     title: "A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers"
     authors:
       - family-names: "Henriksson"
