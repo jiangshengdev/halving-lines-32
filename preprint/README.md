@@ -6,9 +6,11 @@
 
 This typesetting change is not a new Hexagon version. It preserves the
 mathematical text, figures' data, references, byline, disclosures and license.
-The Git edition uses the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex)
+The Git edition adapts the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex)
 with 11 pt AMS typography, A4 paper, one-inch margins, monochrome figures
-and centered page numbers. Subsection numbers remain visible because the
+and centered page numbers. A 24 pt footer offset adds about 4.22 mm of
+space above each page number without moving the body text.
+Subsection numbers remain visible because the
 article cites them.
 
 ## Published version
@@ -25,8 +27,9 @@ filenames. See also the [original repository snapshot](https://github.com/jiangs
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `halving-lines.tex` | 88,420 | `bad3bbfe4cdd12c6c19bc024785b157dcafb2b8eb04bb402e3725f5557a18677` |
-| `halving-lines.pdf` | 513,108 | `18f55a178659900f169836a600a4f5c321985f9418078dee9ff5dccbbf58b0e5` |
+| `halving-lines.tex` | 88,448 | `3bbeb6456bbefacf7415b87eb59ba2838707d082e30196a8287f364dc38f146d` |
+| `halving-lines.pdf` | 513,100 | `34b5726b0f4f11aecab71e4d0662ba8e2fc35b218dae520b30137e5e892133a4` |
+| `amsart-template.tex` | 1,432 | `01e9e66f1938ee0d15c14d812e924a06d637930ae2eb2ca3241618faeb207f98` |
 | `hexagon-v1/halving-lines.tex` | 89,968 | `42cfd4340075b661831ae9357b0e8dd3db7c4e5817fa4971b710848e6765964b` |
 | `hexagon-v1/halving-lines.pdf` | 331,612 | `19e8e71f3ac3487bbb9a6500b55537dffdfc279df9f2f57863ab5c87214d6e17` |
 
