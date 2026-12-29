@@ -1,0 +1,1079 @@
+% The maximum number of halving lines on 32 points
+% Jiang Sheng (family name Jiang), 2026. Manuscript and drawings: CC BY 4.0.
+% Self-contained source. Run pdfLaTeX at least twice, with no shell escape.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper,textwidth=159mm,top=27mm,bottom=26mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,array,enumitem,mathtools}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr,titlesec,caption}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{172F45}
+\definecolor{sea}{HTML}{006F70}
+\definecolor{accent}{HTML}{B44721}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdfauthor={Jiang Sheng},
+  pdftitle={The maximum number of halving lines on 32 points},
+  pdfsubject={Discrete geometry and a computer-assisted proof of h(32) = 77},
+  pdfkeywords={halving lines, allowable sequences, adjacent transpositions, discrete geometry, Lean 4}]{hyperref}
+\hypersetup{bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\usepackage{bookmark}
+\usepackage[capitalize,noabbrev]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Halving lines on 32 points}
+\fancyhead[R]{\small\sffamily\color{ink}Jiang Sheng}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Preprint\enspace\textperiodcentered\enspace 29 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\href{https://creativecommons.org/licenses/by/4.0/}{\copyright\ 2026 Jiang Sheng\enspace\textperiodcentered\enspace CC BY 4.0}}}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.8em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.8em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .5ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .4ex}{.6ex}
+\captionsetup{font=small,labelfont={bf,sf,color=ink},labelsep=period,skip=5pt}
+\setlist{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt}
+\renewcommand{\arraystretch}{1.08}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\newtheoremstyle{plainpaper}{6pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{plainpaper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ch}[1]{\binom{#1}{2}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\file}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\snap}{5e5b24360fdceff12190b96bad8b2d2a25629fcd}
+\newcommand{\repo}{https://github.com/jiangshengdev/halving-lines-32}
+\newcommand{\source}[2]{\href{\repo/blob/\snap/#1}{\texttt{\small\detokenize{#2}}}}
+\newcommand{\upper}[1]{\source{upper/lean/H32/#1.lean}{#1}}
+\newcommand{\shared}[1]{\source{lean/H30/#1.lean}{#1}}
+\newcommand{\pricefile}[1]{\source{lean/Sharp/#1.lean}{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\pt}[3]{\textcolor{sea}{\textsf{#1}}&#2&#3}
+\newcommand{\proofref}[1]{\par\smallskip\noindent{\small\textsf{\textbf{Formal details.}}\enspace #1\par}}
+\newcommand{\shapeA}{(8,9,9)}
+\newcommand{\shapeB}{(8,8,10)}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tri}[1]{\binom{(#1)_+}{2}}
+\title{The maximum number of halving lines on 32 points}
+\author{Jiang Sheng}
+\date{29 December 2026}
+\renewenvironment{abstract}{\begingroup\small\noindent\textsf{\textbf{\color{ink}Abstract.}}\enspace}{\par\endgroup}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{The maximum number of halving lines on 32 points}{paper}
+\begin{center}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}The maximum number of halving lines\\[3pt]on 32 points\par}
+\vspace{10pt}
+{\large Jiang Sheng\par}
+\vspace{2pt}
+{\small\href{mailto:jiangshengdev@outlook.com}{\texttt{jiangshengdev@outlook.com}}\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+We prove that the maximum number of halving lines of 32 real planar points in general position is 77. An integer configuration attains this value. The upper bound holds for every reduced word for the reversing permutation on 32 letters. Assuming at least 78 middle transpositions, we delete three extreme labels and compare the resulting 29-label sweep with three 30-label restrictions. A second deletion shows that at least 248 exchanges in the 29-label sweep have at most eleven labels on the smaller side. The proof tracks which of two adjacent gates is being counted and tests the compatibility of three projected paths on their common arcs. Only three triples of group sizes remain after the first deletion, and we exclude all three. The proof, including coverage of the finite certificates, is formalized in Lean~4. We give the coordinates, the counting argument and a reproducible description of the finite checks.
+\end{abstract}
+\medskip
+\begingroup\small
+\noindent\textsf{\textbf{Keywords.}}\enspace Halving lines, allowable sequences, adjacent transpositions, discrete geometry, Lean~4.\\
+\textsf{\textbf{2020 Mathematics Subject Classification.}}\enspace 52C30, 05A05, 68V15.\\
+\textsf{\textbf{Disclosure.}}\enspace AI-generated under the author's direction. No human peer review is claimed.
+\par\endgroup
+
+\section{The extremal question}\label{sec:intro}
+For an even integer \(n\), let \(h(n)\) be the largest possible number of distinct affine lines containing two points of an \(n\)-point set in \(\R^2\) and leaving equally many points in the two open half-planes. The points must be in general position, meaning that no three lie on a line.
+
+\begin{theorem}\label{thm:main}
+We have \(h(32)=77\). The largest number of occurrences of the adjacent transposition \(s_{16}=(16,17)\) in a reduced word for reversal on 32 letters is also \(77\).
+\end{theorem}
+
+A sweep of a planar set produces a word of the indicated kind. Its middle exchanges correspond exactly to halving lines. Since an abstract allowable sequence need not be realizable by points, an extremal word alone would not establish the geometric lower bound. We give the point set first, then prove a uniform upper bound for words.
+
+The allowable-sequence approach goes back to Goodman and Pollack~\cite{gp}. For small sets see \'Abrego, Fern\'andez-Merchant, Lea\~nos and Salazar~\cite{afls}. Rodrigo and L\'opez~\cite{rl} studied the 32-point lower bound, reporting 74. Bereg and Haghpanah~\cite[Table~1]{bh} give the interval \([74,79]\) for the corresponding halving-pseudoline problem. These are historical comparisons. We make no priority claim. The present argument uses the earlier 28- and 30-point formalizations~\cite{h28,h30}, in particular the bound of 70 for \emph{all} 30-label reversal words.
+
+\subsection{Why two more shallow exchanges matter}
+After deleting three labels, a direct count of shallow exchanges gives a lower bound of 246. The first 29-label problem is substantially simpler at 248. The difference of two exchanges controls a sum of seven nonnegative integers, one counting labels outside three groups and six counting internal exchanges near the boundary. At 248 that sum is at most one. We obtain the improvement by carrying the middle count into a \emph{second} three-label deletion. Here the two windows used for counting need not agree. Tracking their disagreement is essential to the proof.
+
+The upper bound uses finite computations. Sections~\ref{sec:phase}--\ref{sec:grids} give the state spaces and the inequalities checked at every transition. Section~\ref{sec:close} finishes the first deletion. Section~\ref{sec:verify} identifies the formal statement, the pinned proof and the verification record. Links in the text point to the corresponding source files at that revision.
+\clearpage
+
+\section{An integer configuration}\label{sec:witness}
+For labelled points \(p_i=(x_i,y_i)\), put
+\[
+  D(i,j,k)=(x_j-x_i)(y_k-y_i)-(y_j-y_i)(x_k-x_i).
+\]
+For \(i<j\), let \(b_{ij}\) be the number of positive values of \(D(i,j,k)\) as \(k\) runs over the other indices. Once collinearity has been ruled out, the smaller open side has size \(\min(b_{ij},30-b_{ij})\).
+
+\begin{table}[ht]
+\centering
+\caption{The configuration \(Q_{32}\). The indices are one-based throughout the geometric calculations.}\label{tab:points}
+\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrr@{\quad}rrr@{\quad}rrr@{\quad}rrr@{}}
+\toprule
+\(i\)&\(x_i\)&\(y_i\)&\(i\)&\(x_i\)&\(y_i\)&\(i\)&\(x_i\)&\(y_i\)&\(i\)&\(x_i\)&\(y_i\)\\
+\midrule
+\pt{1}{0}{0} & \pt{9}{2514}{2246} & \pt{17}{783}{8517} & \pt{25}{6263}{1791}\\
+\pt{2}{488}{517} & \pt{10}{2284}{3488} & \pt{18}{1536}{7147} & \pt{26}{6565}{1708}\\
+\pt{3}{871}{953} & \pt{11}{2019}{4833} & \pt{19}{2052}{6233} & \pt{27}{7194}{1479}\\
+\pt{4}{1200}{1238} & \pt{12}{2672}{4393} & \pt{20}{2893}{4961} & \pt{28}{7734}{1139}\\
+\pt{5}{1363}{1558} & \pt{13}{2056}{5758} & \pt{21}{4627}{2181} & \pt{29}{8330}{863}\\
+\pt{6}{1717}{1734} & \pt{14}{1615}{6813} & \pt{22}{4239}{3379} & \pt{30}{9088}{465}\\
+\pt{7}{1866}{1764} & \pt{15}{1062}{7927} & \pt{23}{5181}{2258} & \pt{31}{0}{10000}\\
+\pt{8}{1897}{2256} & \pt{16}{384}{9263} & \pt{24}{5721}{2296} & \pt{32}{10000}{0}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{proposition}\label[proposition]{prop:witness}
+The points in \cref{tab:points} are in general position and determine exactly 77 halving lines.
+\end{proposition}
+\begin{proof}
+The 32 points are distinct. Evaluating \(|D(i,j,k)|\) for all \(i<j<k\) gives 4,960 nonzero integers. Their minimum is 7,599, attained only at \((16,17,31)\). For each of the 496 pairs \(i<j\), initialize \(b_{ij}=0\) and add one for each \(k\) with \(D(i,j,k)>0\). The counts \(N_t=\#\{i<j:\min(b_{ij},30-b_{ij})=t\}\) are
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+t &0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+N_t&3&6&9&12&15&18&21&24&28&32&34&40&47&53&77&77 .
+\end{array}
+\]
+No two pairs give the same line, since otherwise three distinct points would be collinear. Thus \(N_{15}=77\) gives the asserted number. The accompanying \file{audit.py} reads the coordinates directly from this table in the source and performs these integer calculations.
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+\begin{scope}[x=6.15cm,y=6.15cm]
+\draw[gray!55,thin] (0,1)--(0,0)--(1,0);
+\foreach \s/\lab in {0/0,0.5/5\,000,1/10\,000}{
+ \draw[gray] (\s,0)--++(0,-.012) node[below,text=ink]{\lab};
+ \draw[gray] (0,\s)--++(-.012,0) node[left,text=ink]{\lab};}
+\draw[accent,line width=.75pt] (0,0.93366195)--(0.61730322,0);
+\fill[ink] (0.0000,0.0000) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.0488,0.0517) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.0871,0.0953) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.1200,0.1238) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.1363,0.1558) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.1717,0.1734) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.1866,0.1764) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.1897,0.2256) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.2514,0.2246) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.2284,0.3488) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.2019,0.4833) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.2672,0.4393) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.2056,0.5758) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[ink] (0.1615,0.6813) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[sea] (0.1062,0.7927) circle[radius=1.42pt];
+\fill[sea] (0.0384,0.9263) circle[radius=1.42pt];
+\fill[sea] (0.0783,0.8517) circle[radius=1.42pt];
+\fill[sea] (0.1536,0.7147) circle[radius=1.42pt];
+\filldraw[fill=white,draw=accent,line width=.9pt] (0.2052,0.6233) circle[radius=1.8pt] node[above right,accent] {\bfseries 19};
+\filldraw[fill=white,draw=accent,line width=.9pt] (0.2893,0.4961) circle[radius=1.8pt] node[above right,accent] {\bfseries 20};
+\fill[ink] (0.4627,0.2181) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[sea] (0.4239,0.3379) circle[radius=1.42pt];
+\fill[sea] (0.5181,0.2258) circle[radius=1.42pt];
+\fill[sea] (0.5721,0.2296) circle[radius=1.42pt];
+\fill[sea] (0.6263,0.1791) circle[radius=1.42pt];
+\fill[sea] (0.6565,0.1708) circle[radius=1.42pt];
+\fill[sea] (0.7194,0.1479) circle[radius=1.42pt];
+\fill[sea] (0.7734,0.1139) circle[radius=1.42pt];
+\fill[sea] (0.8330,0.0863) circle[radius=1.42pt];
+\fill[sea] (0.9088,0.0465) circle[radius=1.42pt];
+\fill[sea] (0.0000,1.0000) circle[radius=1.42pt];
+\fill[sea] (1.0000,0.0000) circle[radius=1.42pt];
+\node[anchor=north west,align=left] at (.55,.98) {\textcolor{sea}{\(\bullet\)}\enspace 15 on one side\\[2pt]
+\textcolor{ink}{\(\scriptstyle\blacksquare\)}\enspace 15 on the other};
+\end{scope}
+\begin{scope}[xshift=7.60cm,yshift=6.15cm,x=1.92mm,y=-1.92mm]
+\fill[sea!5] (.5,.5)--(32.5,.5)--(32.5,32.5)--cycle;
+\draw[gray!50,thin] (.5,.5)--(32.5,.5)--(32.5,32.5)--cycle;
+\foreach \i in {1,5,10,15,20,25,30}{
+ \draw[gray!40,very thin] (\i,.5) node[above,text=ink]{\i}--(\i,\i)--(32.5,\i) node[right,text=ink]{\i};}
+\node at (15,-2.9){\(j\)};
+\node at (36,17){\(i\)};
+\node[align=left,anchor=west] at (.4,27) {\textcolor{sea}{\bfseries 77 pairs}\\[3pt]
+\(\{i,j\}\), \(i<j\)};
+\fill[sea] (2,1) circle[radius=1.65pt];
+\fill[sea] (3,2) circle[radius=1.65pt];
+\fill[sea] (4,2) circle[radius=1.65pt];
+\fill[sea] (4,3) circle[radius=1.65pt];
+\fill[sea] (5,3) circle[radius=1.65pt];
+\fill[sea] (5,4) circle[radius=1.65pt];
+\fill[sea] (6,4) circle[radius=1.65pt];
+\fill[sea] (7,4) circle[radius=1.65pt];
+\fill[sea] (6,5) circle[radius=1.65pt];
+\fill[sea] (8,5) circle[radius=1.65pt];
+\fill[sea] (10,5) circle[radius=1.65pt];
+\fill[sea] (7,6) circle[radius=1.65pt];
+\fill[sea] (8,6) circle[radius=1.65pt];
+\fill[sea] (9,6) circle[radius=1.65pt];
+\fill[sea] (8,7) circle[radius=1.65pt];
+\fill[sea] (9,7) circle[radius=1.65pt];
+\fill[sea] (21,7) circle[radius=1.65pt];
+\fill[sea] (9,8) circle[radius=1.65pt];
+\fill[sea] (10,8) circle[radius=1.65pt];
+\fill[sea] (11,8) circle[radius=1.65pt];
+\fill[sea] (12,8) circle[radius=1.65pt];
+\fill[sea] (10,9) circle[radius=1.65pt];
+\fill[sea] (21,9) circle[radius=1.65pt];
+\fill[sea] (22,9) circle[radius=1.65pt];
+\fill[sea] (23,9) circle[radius=1.65pt];
+\fill[sea] (11,10) circle[radius=1.65pt];
+\fill[sea] (12,10) circle[radius=1.65pt];
+\fill[sea] (13,10) circle[radius=1.65pt];
+\fill[sea] (23,10) circle[radius=1.65pt];
+\fill[sea] (12,11) circle[radius=1.65pt];
+\fill[sea] (13,11) circle[radius=1.65pt];
+\fill[sea] (14,11) circle[radius=1.65pt];
+\fill[sea] (13,12) circle[radius=1.65pt];
+\fill[sea] (20,12) circle[radius=1.65pt];
+\fill[sea] (22,12) circle[radius=1.65pt];
+\fill[sea] (24,12) circle[radius=1.65pt];
+\fill[sea] (14,13) circle[radius=1.65pt];
+\fill[sea] (15,13) circle[radius=1.65pt];
+\fill[sea] (19,13) circle[radius=1.65pt];
+\fill[sea] (20,13) circle[radius=1.65pt];
+\fill[sea] (15,14) circle[radius=1.65pt];
+\fill[sea] (18,14) circle[radius=1.65pt];
+\fill[sea] (19,14) circle[radius=1.65pt];
+\fill[sea] (16,15) circle[radius=1.65pt];
+\fill[sea] (17,15) circle[radius=1.65pt];
+\fill[sea] (18,15) circle[radius=1.65pt];
+\fill[sea] (17,16) circle[radius=1.65pt];
+\fill[sea] (31,16) circle[radius=1.65pt];
+\fill[sea] (18,17) circle[radius=1.65pt];
+\fill[sea] (19,18) circle[radius=1.65pt];
+\fill[sea] (20,18) circle[radius=1.65pt];
+\fill[accent] (20,19) circle[radius=1.65pt];
+\fill[sea] (22,19) circle[radius=1.65pt];
+\fill[sea] (21,20) circle[radius=1.65pt];
+\fill[sea] (22,20) circle[radius=1.65pt];
+\fill[sea] (24,20) circle[radius=1.65pt];
+\fill[sea] (23,21) circle[radius=1.65pt];
+\fill[sea] (25,21) circle[radius=1.65pt];
+\fill[sea] (23,22) circle[radius=1.65pt];
+\fill[sea] (24,22) circle[radius=1.65pt];
+\fill[sea] (27,22) circle[radius=1.65pt];
+\fill[sea] (24,23) circle[radius=1.65pt];
+\fill[sea] (25,23) circle[radius=1.65pt];
+\fill[sea] (26,23) circle[radius=1.65pt];
+\fill[sea] (25,24) circle[radius=1.65pt];
+\fill[sea] (26,24) circle[radius=1.65pt];
+\fill[sea] (27,24) circle[radius=1.65pt];
+\fill[sea] (26,25) circle[radius=1.65pt];
+\fill[sea] (28,25) circle[radius=1.65pt];
+\fill[sea] (27,26) circle[radius=1.65pt];
+\fill[sea] (28,26) circle[radius=1.65pt];
+\fill[sea] (28,27) circle[radius=1.65pt];
+\fill[sea] (29,27) circle[radius=1.65pt];
+\fill[sea] (29,28) circle[radius=1.65pt];
+\fill[sea] (30,28) circle[radius=1.65pt];
+\fill[sea] (30,29) circle[radius=1.65pt];
+\fill[sea] (32,30) circle[radius=1.65pt];
+\draw[accent,line width=.6pt] (20,19) circle[radius=3pt] (19.6,19.4)--++(-3,3) node[left]{\((19,20)\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the line \(1272x+841y=7\,852\,097\) through points 19 and 20 separates the circles from the squares. Right, each dot at column \(j\), row \(i\) denotes one halving pair. The highlighted dot identifies the illustrated line.}\label{fig:points}
+\end{figure}
+
+A second check applies the shear \((x,y)\mapsto(x-y,y)\). The transformed first coordinates are distinct, and all 496 slopes are distinct rational numbers. Starting in increasing order of the first coordinate, exchange the endpoints of each pair in increasing order of slope. Every exchange is adjacent, the final order is reversed and the pairs exchanged in positions 16 and 17 are exactly those counted by \(N_{15}\).
+
+\subsection{From a reversal word to the coordinates}
+The construction was found by searching for three internal paths of sizes \(9,10,10\) of the kind described in \cref{sec:residents,sec:close}. Ordering their mutual exchanges and adding three exterior labels led to the 496-letter word \source{word/W77.txt}{W77.txt}. For a proposed middle exchange of \(i<j\), the 15 preceding labels and the 15 following labels prescribe the two signs of \(D(i,j,k)\). After accounting for alternation of the determinant, the \(77\cdot30\) tests involve 2,012 distinct unordered triples.
+
+With three points fixed at the vertices of a right triangle, numerical optimization sought a positive lower bound on the 2,012 signed determinants. Scaling by 10,000 and rounding produced \cref{tab:points}. Only the integer coordinates enter the proof of attainment. The proposed word and the coordinates agree on the central pairs and their prescribed signs. There is no need for the noncentral crossings of that word to occur in the order of the geometric sweep.
+
+For a line-by-line check, take \(A=y_i-y_j\), \(B=x_j-x_i\), \(C=x_i y_j-x_j y_i\). Divide by the greatest common divisor and choose the sign to make the first nonzero entry of \((A,B)\) positive. The public \source{lower/affine77.tsv}{affine77.tsv} lists each primitive equation together with two disjoint masks of 15 bits set, with bit \(i-1\) representing point \(i\). For example, points \(1,2\) give \(517x-488y=0\).
+
+\section{Sweeps, windows and deletion}\label{sec:sweeps}
+\subsection{From lines to adjacent exchanges}
+For \(S\subset\R^2\), \(\card S=32\), write \(\HH(S)\) for the set of all zero sets of functions \(\ell(x,y)=Ax+By+C\) with \((A,B)\ne(0,0)\) such that
+\[
+ \#\{p\in S:\ell(p)>0\}=\#\{p\in S:\ell(p)<0\}=15 .
+\]
+Exactly two points of \(S\) are left on the zero set. Thus every member of \(\HH(S)\) has a unique supporting pair. Vertical lines are included, and rescaling the equation does not create a second line. This is the formulation used in the principal formal theorem.
+
+Use slots numbered \(0,\ldots,n-1\) in an order of \(n\) labels. An exchange at \emph{gate} \(j\) interchanges the entries in slots \(j-1,j\), so \(1\le j<n\). The numbers of other labels before and after the pair are \(j-1\) and \(n-j-1\). Their minimum is the \emph{layer} of the exchange.
+
+\begin{lemma}\label[lemma]{lem:real}
+For every admissible \(S\) there is a reduced reversal word whose number of gate-16 exchanges is \(\card{\HH(S)}\).
+\end{lemma}
+\begin{proof}
+Choose \(\lambda\) avoiding the finitely many values for which two numbers \(X_i=x_i+\lambda y_i\) coincide. The shear to \((X_i,y_i)\) preserves determinants. Sort the affine functions \(y_i-tX_i\) in increasing order as \(t\) runs from \(-\infty\) to \(+\infty\). Each pair reverses once, at slope \((y_j-y_i)/(X_j-X_i)\). No third function has the same value at the crossing, by general position. Ties in slope therefore consist of disjoint pairs at distinct heights, and can be resolved lexicographically by projected endpoints. Their exchanges commute. At the crossing the functions below and above the common value count the points on the two open sides of the line. These counts are 15 and 15 exactly at gate 16.
+\end{proof}
+
+\proofref{See \shared{Projection} for ties, \source{upper32/H32/Geometry.lean}{Geometry} for the count and \source{upper32/H32/Affine.lean}{Affine} for equality of zero sets. The integer-to-real lower bound is \source{lower/lean/H32/Lower77.lean}{Lower77}.}
+
+\subsection{Three arcs of one half-period}
+Write \(L\) for a half-period. The order at time \(t+L\) is the reverse of the order at \(t\), and the order at \(t+2L\) is the original one. A tick from \(t\) to \(t+1\) is either an adjacent exchange or idle. Every pair exchanges exactly once in any \(L\) consecutive ticks. We call such a system a \emph{sweep}. A reduced reversal word defines one by reading the word and then its reflection. Conversely, erasing idle ticks from any half-period gives a reduced word. On restricting to a subset of labels we keep the same clock and make a tick idle if one of the two exchanged labels is removed.
+
+A \emph{window} is specified by \(a\le b\le c\le a+L\). Its arcs, in cyclic order, are
+\begin{equation}\label{eq:window}
+ A=[a,b),\qquad B=[b+L,c+L),\qquad C=[c,a+L).
+\end{equation}
+The endpoints specify ticks, with the order at the right endpoint included as the final state. Each end order is the reverse of the following start order. We call this a reversed seam. Each pair exchanges once in the union of the arcs, because the middle interval is read at its antipode. The reflection replaces gate \(j\) by \(n-j\). In particular, a layer count is independent of the window, though a single gate count can change. Write \(g_j(X)\) for the gate count on arc \(X\) and \(g_j=\sum_Xg_j(X)\) when the window is understood.
+
+\begin{lemma}[Three extreme labels]\label[lemma]{lem:poles}
+For \(n\ge5\), put \(d=\lfloor n/2\rfloor\). There are three distinct labels \(p,q_0,r_0\), each visiting slot zero, and a window as in \eqref{eq:window} with \(a\le b<c<a+L\). Immediately after every tick in each arc, one designated label is in a slot \(<n-d\), and the other two are in slots \(\ge d\). The designated labels on \(A,B,C\) are \(r_0,p,q_0\), respectively.
+\end{lemma}
+\begin{proof}
+A label first in the order at \(s\) moves monotonically to last by \(s+L\), because it meets each other label once. Call its move from slot \(d-1\) to \(d\) a mark. Every half-period starting at \(s\) contains such a tick \(t\), with \(s<t\) and \(t+1<s+L\). Following the monotone path and its antipode shows that the label has rank at least \(d\) in states \(t+1,\ldots,t+L\), and rank \(< n-d\) in states \(t-L+1,\ldots,t\). Its next mark is at \(t+2L\).
+
+Take a mark \(a\) of \(p\). Choose the first mark at or after \(a+L\), writing it as \(b+L\), with label \(q_0\). The half-period starting at \(b+1\) supplies a mark \(c>b\) strictly before \(b+L\). Minimality of \(b+L\) gives \(c<a+L\). The three marks are distinct modulo \(2L\), so their labels are distinct. Applying the rank bounds to the arcs in \eqref{eq:window} gives the assertion. At odd \(n\) the two allowed ranges overlap in one slot. The designated label is fixed by its mark even in this case.
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \y in {0,1.22}{
+ \draw[gray!60,-{Latex[length=4pt]}] (-.35,\y)--(13.0,\y);
+ \foreach \x in {0,3.5,8.25,12.4}{\draw[gray] (\x,\y-.09)--(\x,\y+.09);}}
+\draw[densely dashed,gray] (3.5,0)--(3.5,1.22) (8.25,0)--(8.25,1.22);
+\draw[sea,ultra thick,->] (0,1.22)--(3.5,1.22) node[midway,above=3pt] {\(A\)};
+\draw[sea,ultra thick,->] (3.5,0)--(8.25,0) node[midway,below=4pt] {\(B\)};
+\draw[sea,ultra thick,->] (8.25,1.22)--(12.4,1.22) node[midway,above=3pt] {\(C\)};
+\foreach \x/\v/\w in {0/a/{a+L},3.5/b/{b+L},8.25/c/{c+L},12.4/{a+L}/{a+2L}}{
+ \node[above=3pt] at (\x,1.22) {\(\v\)};
+ \node[below=3pt] at (\x,0) {\(\w\)};}
+\foreach \x/\y/\z/\anchor in {0/1.22/p/below,3.5/0/q_0/above,8.25/1.22/r_0/below}{
+ \fill[accent] (\x,\y) circle[radius=2.1pt] node[\anchor=3pt,fill=white,inner sep=1pt]{\(\z\)};}
+\end{tikzpicture}
+\caption{The three marks (dots) and the chosen arcs (arrows). The lower row is shifted by \(L\). At the dashed seams the order reverses. Gate indices are read in the order of the chosen row.}\label{fig:arcs}
+\end{figure}
+
+Call the three labels \emph{poles}. For a surviving exchange at gate \(g\), the gate \(i\) after deletion is \(g\) less the number of poles before the exchanged pair. Their slots avoid \(g-1,g\), so \cref{lem:poles} gives
+\begin{equation}\label{eq:lift}
+ 0\le g-i\le 3,\qquad
+ g-i\le1+(g-1-d)_+,\qquad
+ n-g-1\le d\ \Longrightarrow\ g-i\ge1 ,
+\end{equation}
+where \(x_+=\max(x,0)\). Indeed, of the two poles in slots \(\ge d\), at most \((g-1-d)_+\) can precede the pair. The designated pole must precede it if the slots after the pair all have index at least \(n-d\). This proves the last inequality, including the odd case.
+
+\subsection{Shallow exchanges}
+Let \(S_k(w)\) count exchanges of layer at most \(k\) in a half-period of \(w\), and set \(S_{-1}=0\). For a three-pole restriction \(v\) of \(w\), with the window of \cref{lem:poles}, denote its gate counts by \(g_j(v)\).
+\begin{lemma}\label[lemma]{lem:shallow}
+If \(k\ge1\) and \(2k+4\le n\), then
+\begin{equation}\label{eq:recur}
+ S_k(w)\ \ge\ 6k+3+S_{k-2}(v)+g_k(v).
+\end{equation}
+For every window on \(N\) labels and every positive \(r\) with \(2r\le N\), \(g_r\ge (3r-N)_+\).
+\end{lemma}
+\begin{proof}
+A pole crosses every gate once during its monotone half-period, hence participates in \(2(k+1)\) shallow exchanges. This count is invariant under shifting the half-period since the layer is unchanged by reflection. Only the three pole pairs can be counted twice. Thus at least \(6k+3\) shallow exchanges disappear. For a surviving exchange, \eqref{eq:lift} implies that \(i=k\) or \(\min(i-1,n-3-i-1)\le k-2\) forces \(\min(g-1,n-g-1)\le k\). The two inner tests are disjoint under the size assumption.
+
+For the second assertion consider the \(r\) labels initially in the first \(r\) slots of each arc. Except for at most \(g_r(X)\) of them, they stay in these slots throughout arc \(X\). The three sets that stay are pairwise disjoint since, at a reversed seam, the first and last \(r\) slots are disjoint. Hence \(3r-\sum_X g_r(X)\le N\).
+\end{proof}
+
+Starting at \((n,k)=(14,1)\) and adding three labels and two layers per step gives
+\[
+\begin{array}{c|rrrrrr}
+ n&14&17&20&23&26&29\\
+ k&1&3&5&7&9&11\\\hline
+ \text{lower bound for }S_k&9&30&63&109&170&246 .
+\end{array}
+\]
+The increment after the initial 9 is \(6k+3+(3k-(n-3))_+\). We shall need both the value 170 and the unsimplified form \eqref{eq:recur} of the last step.
+\proofref{The common library implements \shared{Word}, \shared{Marks}, \shared{Window}, \shared{Trim}, \shared{Budget} and \shared{Shallow}. The odd-index applications are in \pricefile{Entry}.}
+
+\section{The first deletion and the 30-label bound}\label{sec:first}
+Assume for a contradiction that a 32-label sweep has \(H\ge78\) exchanges at gate 16. Apply \cref{lem:poles}, delete the poles and call the resulting sweep \(w\) and the selected window \(W\). Write \(g_j\) for its 29-label counts. The middle-gate case of \eqref{eq:lift} gives \(g=16\) if and only if \(i=15\) for a surviving pair. Each pole participates once at gate 16. Thus
+\begin{equation}\label{eq:central}
+ H=g_{15}+D,\qquad D\le3,\qquad g_{15}\ge75 ,
+\end{equation}
+where \(D\) counts distinct middle exchanges involving poles. Counting three incidences as three different exchanges without the inequality would be unjustified.
+
+\begin{lemma}\label[lemma]{lem:frame}
+For each of the three arcs \(X\) we have
+\[
+  g_{15}(X)\ge g_{14}(X)+6,\qquad g_{16}(X)\ge5 .
+\]
+Writing \(q=S_{11}(w)\), the full window satisfies
+\begin{equation}\label{eq:frame}
+ g_{14}+g_{15}+g_{16}\ge147,\qquad
+ q+g_{13}+g_{14}+g_{15}+g_{16}=406 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the following consequence of the 30-point proof~\cite{h30}, namely \source{lean/Sharp/AllPrices.lean}{H30.word_upper70}. Every sweep on 30 labels has at most 70 gate-15 exchanges. Its quantifier over sweeps is essential, since we started with an arbitrary word.
+
+Retain the pole designated for \(X\), deleting only the other two. On \(A\), the designated pole \(r_0\) has rank at most 14 in each post-tick state, strengthening the bound 15. Indeed, in state \(a\) slot 15 is occupied by \(p\), and in state \(b+1\) by \(q_0\) by reflection of its mark. Between these states the rank of \(r_0\) first weakly decreases towards its visit to slot zero and then weakly increases, with either segment possibly empty. Its maximum is therefore at an endpoint. This comparison uses \(b<c<a+L\).
+
+An inner gate-14 exchange on \(A\) now becomes a gate-15 exchange in the 30-label restriction. To see this, if the retained pole did not precede the pair, its rank would be at least 15. On the other two arcs the retained pole is in a slot at least 16 in the original order, so every inner gate-15 exchange there stays at gate 15 upon reinsertion. The retained pole itself participates once at the middle gate of its 30-label sweep. Consequently
+\begin{equation}\label{eq:retain}
+  1+g_{14}(A)+g_{15}-g_{15}(A)\le70 .
+\end{equation}
+This already implies \(a<b\), by \eqref{eq:central}. The two cyclic endpoint comparisons are now strict in the required places and give \eqref{eq:retain} for \(B,C\) as well. Rearranging gives the first bound.
+
+Between consecutive exchanges at gate \(j\) in an arc there must be an exchange at \(j-1\) or \(j+1\). Otherwise the same pair would meet twice. Thus \(g_{15}(X)\le g_{14}(X)+g_{16}(X)+1\), proving the second bound. On summing, \(g_{14}+g_{15}+g_{16}\ge2g_{15}-3\ge147\). The four gates outside \(S_{11}\) are precisely 13 through 16, and \(\ch{29}=406\).
+\end{proof}
+
+The proof will use the following strengthening of the last entry of the shallow table.
+\begin{proposition}[The 248 bound]\label[proposition]{prop:248}
+Let \(w\) be any 29-label sweep and \(W\) any window with \(g_{15}(W)\ge75\). Then \(S_{11}(w)\ge248\).
+\end{proposition}
+
+By \eqref{eq:frame} this would imply \(g_{13}\le11\). The formal reduction keeps both per-arc inequalities, though the bound on \(g_{13}\) uses only the total 147 and the shallow count. We prove \cref{prop:248} on the original window \(W\), before permuting its arcs. A chain obtained by changing the order or orientation of the arcs need not come from the same deletion.
+\proofref{See \upper{Retain}, \upper{PoleGap}, \upper{HighGate} and \upper{Frame}. The separation estimate is \shared{Separation}. The target of \cref{prop:248} is \upper{Bound248}.}
+
+\section{Resident groups and a two-sided count}\label{sec:residents}
+We give the counting argument for both restrictions at once. There are \(N=2r+d\) labels. The parameters \((N,r,d)\) will be \((26,11,4)\) and \((29,13,3)\). The low gate is \(r\), and the band consists of gates \(r+1,\ldots,r+d\). Denote its total count by \(V\). The letter \(d\) now denotes the width of this band.
+
+\subsection{Direction of movement}
+Let \(U_X\) be the labels that remain in the first \(r\) slots at \emph{every state} of arc \(X\), endpoints included. Call these labels residents of \(X\). They need not occupy consecutive slots. The three groups are disjoint by the reversed seams, and each has size at most \(r\). Write \(m\) for the number of remaining, or free, labels. On \(A\) write \(a=\card{U_A}\), and call \(U_B\) outgoing and \(U_C\) incoming. These names refer to movement relative to the first slots.
+
+\begin{lemma}\label[lemma]{lem:directions}
+On \(A\), a member of \(U_B\) can cross a nonmember only to the right. A member of \(U_C\) can cross a nonmember only to the left. At the start of \(A\) all members of \(U_C\) are in slots at least \(r+d\), and at the end this holds for \(U_B\).
+\end{lemma}
+\begin{proof}
+The endpoint claims follow by reversal. Suppose \(y\in U_B\) crosses left past \(x\notin U_B\) on \(A\). Then \(y\) precedes \(x\) at the end of \(A\), so \(x\) precedes \(y\) at the start of \(B\). Their pair cannot meet again on \(B\). Thus \(x\) stays in the first \(r\) slots throughout \(B\), a contradiction. Reverse time on all three arcs and reverse their cyclic order for the incoming assertion.
+\end{proof}
+
+For \(r\le j\le r+d\), let \(f_j\) count free labels in the first \(j\) slots at the start of \(A\). By \cref{lem:directions}, exactly \(j-a-f_j\) exchanges at gate \(j\) on \(A\) move a member of \(U_B\) right past a nonmember. In fact this is the drop in the number of \(U_B\) labels in the first \(j\) slots. The remaining exchanges at that gate are internal to \(U_B\) or \(U_C\), or move a free label right. No member of \(U_A\) can participate there. At gate \(r\), each of the \(f_r\) free labels must leave the first \(r\) slots at least once. Summing over arcs gives the useful refinement
+\begin{equation}\label{eq:low}
+  g_r\ \ge\ 3r-N+m+E ,
+\end{equation}
+where \(E\) is the sum of the six internal counts at gate \(r\), two for each group on its two outside arcs. This reasoning also applies to an empty group.
+
+\subsection{The cost of one free label}
+From here on in this section assume \(m\le1\). Read the two outside arcs of \(U_B\) outwards, that is, \(A\) forwards and \(C\) backwards. Write \(C^{-}\) for that backward reading. The starting orders on \(A\) and \(C^{-}\) are opposite. For an outward reading with resident size \(a\) put \(D_a=r+d-a\). If there is a free label \(z\), let \(p\) count the members of the outgoing group preceding \(z\) at the start. Assign this group a charge \(\min(p,D_a)\) for that reading. With no free label the charge is zero. For a group \(U\), let \(C_U\) be the sum of its two charges and \(I_U\) the total number of its internal band exchanges on the two readings.
+
+\begin{lemma}\label[lemma]{lem:free}
+The band count satisfies
+\begin{equation}\label{eq:volume}
+ V\le \sum_U (I_U+C_U)+
+ \begin{cases}
+ 58-16m,&(N,r,d)=(26,11,4),\\
+ 48-17m,&(N,r,d)=(29,13,3).
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On arc \(A\) the count apart from internal exchanges is
+\[
+  d(r-a)+\tfrac12d(d+1)-\sum_{j=r+1}^{r+d} f_j + R_z ,
+\]
+where \(R_z\) counts moves of \(z\) to the right in the band, taken as zero if \(m=0\). For \(m=1\), let \(p\) denote the initial number of \(U_B\) members before \(z\), and \(t\) the final number of \(U_C\) members before \(z\). They give the two charges on this arc, the second in reverse time. Put \(s=r-a\), \(D=D_a\). We claim
+\[
+ R_z+(s-p)_+\le\min(t,D),\qquad
+ \sum_{j=r+1}^{r+d} f_j\ge D-\min(p,D)-(s-p)_+ .
+\]
+For the first inequality, count the \(U_C\) members before \(z\). This count never decreases. Before each counted move it is at least \(s-p\), since \(z\) is in a slot at least \(r\) and at most \(p\) outgoing labels precede it. It is less than \(D\), since all \(a\) residents precede \(z\) there. Each such move passes a member of \(U_C\), increasing the count by one. Even if there are no counted moves, \(z\) visits a slot at least \(r\), since it is free. This proves the first inequality. Initially no incoming label is in the first \(r+d\) slots. Thus \(f_j=1\) whenever \(j>a+p\) in the band, proving the second.
+
+It follows that \(R_z-\sum f_j\le\min(p,D)+\min(t,D)-D\). Sum this over the three arcs and use \(\sum a=N-m\). The residual term is
+\[
+ d(3r-N+m)+\tfrac32d(d+1)-m\bigl(3(r+d)-N+m\bigr),
+\]
+giving \eqref{eq:volume} for \(m=0,1\).
+\end{proof}
+
+\subsection{Triangular losses}
+Write \(k=\card{U_B}\), \(a=\card{U_A}\), \(b=\card{U_C}\). Let \(e,f\) count the exchanges within \(U_B\) at the low gate on \(A,C^{-}\), respectively. Define
+\[
+ \Phi(k,m;S,T)=\ch{k}+km-\tri{k-S}-\tri{k-T}.
+\]
+Here and below \(\binom{u}{2}=u(u-1)/2\) for \(u\in\N\), including \(u=0\).
+
+\begin{lemma}[Row estimate]\label[lemma]{lem:row}
+For nonnegative integers \(S,T\) satisfying
+\begin{equation}\label{eq:widths}
+\begin{aligned}
+ S&\ge\max(D_a-m,d+f),& T&\ge\max(D_b-m,d+e),\\
+ S+T&\ge k+d-1+\max(e,f),
+\end{aligned}
+\end{equation}
+we have \(I_{U_B}+C_{U_B}\le\Phi(k,m;S,T)\).
+\end{lemma}
+\begin{proof}
+Put \(U=U_B\). Assign each unordered pair of \(U\) to the outward reading on which it meets, and choose either reading if it meets on neither. Orient a pair as it appears in the starting order of the reading to which it is assigned. This gives two sets of ordered pairs \(M,N'\), for \(A,C^{-}\). Let \(H\subset M\) be the pairs that exchange in the band on \(A\). Write \(\rho_M(x),\kappa_M(y)\) for row and column counts (first and second coordinate). If \(j_y\) is the number of \(U\) labels initially before \(y\) on \(A\), then
+\begin{equation}\label{eq:partition}
+ \kappa_M(y)+\rho_{N'}(y)=j_y,\qquad
+ \card M+\card{N'}=\ch{k}.
+\end{equation}
+The \(j_y\)'s are \(0,\ldots,k-1\) once each.
+
+\emph{Rows.} Each row of \(H\) has at most \(d+e\) entries. Just before the last band exchange moving \(x\) right, all its earlier band partners in this row precede \(x\). Those now in slots below \(r\) have each moved left through gate \(r\) in an internal exchange, since they belong to the outgoing group. There are at most \(e\) of them. The others occupy slots from \(r\) up to, but excluding, the slot of \(x\), hence at most \(d-1\) slots. Include the final partner.
+
+\emph{Columns.} At the first exchange counted in a nonempty column \(y\) of \(H\), all its band partners and all the partners counted by \(\rho_{N'}(y)\) still precede \(y\). There are at most \(D_a\) group labels before \(y\) at that instant. When \(m=1\) and \(j_y\ge p\), the free label initially precedes \(y\) and still does, by the direction of motion. This removes another slot. In combination with \eqref{eq:partition}, these facts give
+\begin{equation}\label{eq:column}
+ \kappa_H(y)+\min(S,\rho_{N'}(y))\le S+\beta_y,
+ \qquad
+ \beta_y=
+ \begin{cases}
+ 1 & m=1,\ D_a\le j_y<p,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed \(S\ge D_a-m\). For an empty column the inequality is automatic.
+
+\emph{Summation.} Reserve the pairs in \(M\setminus H\) whose column \(y\) has \(j_y>S\). A row has at most \((k-1-S)_+\) reserves. Together with the hits there are at most \(T\) marked cells per row by \eqref{eq:widths}. If \(B_0\) is the number of reserves, then
+\[
+ \card H+B_0+\sum_x(\rho_M(x)-T)_+\le\card M .
+\]
+For each high column the number of reserves is \(\kappa_M(y)-\kappa_H(y)\). By \eqref{eq:partition} and \eqref{eq:column},
+\[
+ \tri{k-S}=\sum_y(j_y-S)_+
+ \le B_0+\sum_y(\rho_{N'}(y)-S)_++\sum_y\beta_y.
+\]
+Add the two inequalities and then their counterparts with the two readings and \(S,T\) interchanged. The row excesses cancel. This bounds \(I_U\) by \(\ch{k}\) minus the two triangular losses, plus the two sums of bonuses.
+
+For \(m=1\), the bonuses on \(A\) total at most \((p-D_a)_+\). Adding the charge \(\min(p,D_a)\) gives at most \(p\). The other reading has the complementary initial count \(k-p\) by the reversed seam. Thus all bonuses and charges combined cost at most \(k\). For \(m=0\) they vanish. This proves the lemma.
+\end{proof}
+
+\proofref{The partition and the summation are \shared{Assignment} and \shared{Rows}. For \(d=4\) see \upper{Layer26}, \upper{Quad26}, \upper{Spare26} and \upper{QuadRows26}. For \(d=3\) see \upper{FrameBudget} and \upper{Row78}. The proof above specializes the charge calculation to at most one free label.}
+
+\section{The second deletion}\label{sec:second}
+Suppose, contrary to \cref{prop:248}, that \(q\le247\). Choose three new poles on the 29-label sweep \(w\), and use their window \(U\) to delete them. Write \(v\) for the resulting sweep on 26 labels and \(g'_j\) for the counts in \(U\). Set \(F=g'_{12}+g'_{13}+g'_{14}+g'_{15}\). The two relations
+\[
+ q\ge69+S_9(v)+g'_{11},\qquad S_9(v)+g'_{11}+F=\ch{26}=325
+\]
+follow from \eqref{eq:recur} and the partition by gates. Since \(S_9(v)\ge170\),
+\begin{equation}\label{eq:second}
+ 239+g'_{11}\le q,\qquad 394\le q+F,\qquad
+ g'_{11}\le8,\qquad F\ge147 .
+\end{equation}
+Use the groups of \cref{sec:residents} for \(U\) at depth 11. By \eqref{eq:low} we have \(7+m+E\le g'_{11}\), so \(m+E\le1\).
+
+For a group of size \(k\) with neighbours of sizes \(a,b\), put \(u=e+f\) and take
+\begin{equation}\label{eq:row26}
+ S=\max(15-a-m,4+u),\qquad T=\max(15-b-m,4+u).
+\end{equation}
+These choices satisfy \eqref{eq:widths}, since \(S+T\ge k+4-m\) and \(m+u\le1\). Thus \(F\le58-16m+\sum\Phi(k,m;S,T)\). In one case we need to improve this estimate by one unit.
+
+\subsection{Representing the exchanges within a group}\label{sec:projection}
+The following projection will be used several times. Work with a group \(U_B\) of size \(k\). Label its members \(0,\ldots,k-1\) in the order at the start of \(A\). Read the internal exchanges of \(A\), then those of \(B\) with the \emph{order of slots} reversed at every state, then those of \(C\) in their given order. The seams now match. The resulting path goes from the identity to reversal. Each exchange swaps an ascending pair, because every pair occurs just once. In this construction time goes forwards on each arc, including \(C\).
+
+The two outside arcs will be called the two faces of the path. For an internal exchange let \(i\) be its local gate, the number of group members preceding its right label. On an outside arc with \(a\) residents define its shift
+\begin{equation}\label{eq:shift}
+ \delta=\min\{r+3,\ a+\#\{\text{labels before the pair outside both the group and the residents}\}\}.
+\end{equation}
+At any physical gate \(g\) in \(r,\ldots,r+3\), we have the equivalence
+\[
+ \text{the exchange is at gate }g\quad\Longleftrightarrow\quad \delta+i=g .
+\]
+Indeed, at or above \(r\) all residents precede the pair. Clipping cannot give a false hit there because \(i\ge1\). Below \(r\) the right label lies among the first \(r\) slots, along with all residents, so even counting all residents gives \(\delta+i<r\). At \(r=11\), every actual gate-15 event also gives \(\delta+i=15\). The converse for 15 is unnecessary and can fail after clipping.
+
+For \(r=11\) assign a column \(c=\delta\) on \(A\), \(c=31-\delta\) on \(C\), and \(c=15\) for the internal exchanges on the resident arc \(B\). Hence
+\begin{equation}\label{eq:columns}
+ a\le c<32-b,\qquad
+ \Delta(c)=\begin{cases}c&c\le15,\\31-c&c>15.\end{cases}
+\end{equation}
+The resident exchanges stay in the path and earn no points.
+
+\begin{lemma}\label[lemma]{lem:sort}
+The path can be sorted stably by increasing column, preserving the permutation endpoints. The relative time order of events of physical gates 13 and 14 on either face is preserved.
+\end{lemma}
+\begin{proof}
+For two exchanges in chronological order on the outgoing face, a decrease in shift means that some nonresident outsider preceded the first pair and follows the second. Its number of group predecessors cannot increase. If the two local gates are \(i,i'\), this number was at most \(i-1\) at the first exchange and is at least \(i'+1\) at the second. Hence \(i\ge i'+2\), so the two local swaps commute. The same argument in reverse time on \(C\) treats the opposite inequality in \(\delta\). Thus each column inversion is an interchange of disjoint local swaps. Stable sorting preserves the ascent path. For physical gates in \(r+1,r+2,r+3\), the shift equals \(r+2\) less the number of group members in the first \(r+2\) slots. This follows by inspecting the two slots of the pair. That prefix count is monotone on either outside arc in the appropriate direction, proving the last assertion.
+\end{proof}
+
+\subsection{A signed count on eight labels}
+Suppose the group sizes are \(7,8,11\) with \(m=0\). After reflection if necessary, the group of size 8 has \(a=7,b=11\). By \eqref{eq:columns} it uses columns 7 through 20. At a local gate \(i\) in column \(c\) give the swap weight
+\[
+ w(c,i)=\ind{12\le\Delta(c)+i\le15}-\ind{\Delta(c)+i=11}.
+\]
+All its band exchanges are counted, and the subtracted count is exactly \(u\). We bound the weight of every ascending path by 23.
+
+For completeness, for a permutation \(\pi\) of \(0,\ldots,7\), set \(P_{21}(\pi)=0\), and use
+\begin{equation}\label{eq:scalar}
+ P_c(\pi)=\max\left(\{P_{c+1}(\pi)\}
+ \cup\{w(c,i)+P_c(\pi s_i):\pi_{i-1}<\pi_i,\ 1\le i<8\}\right).
+\end{equation}
+Process the columns in decreasing order and permutations in reverse lexicographic order. Each successor on the right is already known. For \(c=7,\ldots,20\) the identity entries are
+\[
+  23,\ 23,\ 23,\ 23,\ 22,\ 22,\ 22,\ 22,\ 22,\ 22,\ 22,\ 22,\ 22,\ 22 .
+\]
+The 14 pages of \(8!=40\,320\) entries can be regenerated by \file{audit.py} using permutation tuples. For the formal upper bound it suffices to verify the inequalities against every term on the right of \eqref{eq:scalar}, nonnegativity at exit and \(P_7(\mathrm{id})\le23\). Summation along any path then gives \(I_{U_B}\le23+u\le24\), even if the path is allowed to stop early.
+
+\subsection{Exhaustion of sizes}\label{sec:sizes26}
+Run through every ordered triple in \(\{0,\ldots,11\}^3\). The vector \((m,u_A,u_B,u_C)\) is zero or a unit vector of length four. Retain the population equation \(\sum_X\card{U_X}=26-m\). This gives 144 choices with \(m=0\) and 45 with \(m=1\). For each choice require
+\[
+  \sum_{X}\Phi(\card{U_X},m;S_X,T_X)\ \ge\ 89+16m
+\]
+with \eqref{eq:row26}, and then impose the cap of 24 on the exceptional eight-label contribution. The complete counts, grouped here by sorted sizes, are
+\[
+\begin{array}{lrrr}
+ & (7,8,11)& (8,8,10)& (8,9,9)\\\hline
+ \text{After the row estimate} &6&12&12\\
+ \text{After the scalar estimate} &0&12&12 .
+\end{array}
+\]
+All other counts are zero, including every \(m=1\) case. The two remaining shapes have repeated sizes, so cyclic rotation suffices to put either one in the displayed order. No choice of a preferred direction for the original window has been made.
+
+\proofref{The second deletion is \upper{Layer26}. See \pricefile{SortDepth}, \upper{Tags26} and \upper{Route26} for the projection, \upper{Rate26}, \upper{RareCount26} and \upper{Rare26} for the signed bound, and \upper{OneShape26} for the five-way enumeration.}
+
+\section{Comparing the two windows}\label{sec:phase}
+There are now two windows on the clock of the 29-label sweep. In \(W\) we know \(g_{15}\ge75\). In \(U\) we know the group sizes of the 26-label restriction. A gate-15 exchange on 29 labels becomes a gate-14 exchange on reflection. Simply moving the gate-15 count to \(U\) would therefore lose information. We describe a schedule that retains the count.
+
+\subsection{The cuts of the first window}
+Let \(a_0,b_0,c_0\) denote the parameters of \(W\), with \(L\) the common half-period. Use the nondecreasing integer function
+\[
+ K(t)=\sum_{\xi\in(a_0,b_0,c_0)}
+        \left\lfloor\frac{t-\xi}{L}\right\rfloor .
+\]
+The sum is over three entries with multiplicity. An even additive constant can be used to keep all values nonnegative. We have \(K(t+L)=K(t)+3\), and \(K\) is even at every tick of \(W\), by \eqref{eq:window}. Select gate 15 at even \(K\) and 14 at odd \(K\). The selected indicator is \(L\)-periodic, so its sum on \(U\) is exactly \(g_{15}(W)\).
+
+Consider one arc \([\alpha,\beta)\) of \(U\). Its opening pole enters slot 14 at tick \(\alpha\). This is the label marked at the start of the arc, distinct from the pole designated on the left in \cref{lem:poles}. At state \(\beta+1\) another pole is in slot 14 by reversal of the next mark. The opening pole has rank at least 14 throughout these post-tick states. Thus there exists a first tick \(u\), \(\alpha<u\le\beta\), at which it moves into slot 15. Every gate-14 or gate-15 exchange from \(\alpha\) through \(u\) involves that pole. Departure at the endpoint is allowed.
+
+Over a half-period the opening pole has two incidences at gates 14 and 15 together, by monotonicity from its visit to slot zero and reflection. Write \(J_X\) for its number of selected incidences. If \(K(u)=K(\alpha)\), at most one of entry and departure can be selected, since they use different gates. Consequently
+\[
+ J_X\le 2,\qquad J_X\le1+K(u)-K(\alpha).
+\]
+In this formula \(J_X\) is counted over a half-period for the pole associated with arc \(X\). The count is well-defined even for \(u=\beta\), since the selected incidence indicator is periodic.
+
+\subsection{Schedules on 26 labels}
+On the arc define \(s_X=1-(K(u)\bmod 2)\), \(R_X=K(\beta)-K(u)\), and
+\[
+ j_X(t)=\max(0,K(t)-K(u)),\qquad
+ h_X(t)=13+\bigl((s_X+j_X(t))\bmod 2\bigr).
+\]
+Thus the run index is nondecreasing from 0 up to \(R_X\). It need not take every intermediate value. We count all \(R_X+1\) runs, including empty ones. Call a run positive if its height is 14. The number of positive runs is \(P_X=\lfloor(s_X+R_X+1)/2\rfloor\). Put \(R=\sum_X R_X\), \(P=\sum_X P_X\).
+
+\begin{lemma}\label[lemma]{lem:schedule}
+We have \(R\le3\), \(P\le3\), and there are at least \(69+R\) exchanges at the scheduled heights \(h_X\) on the 26-label sweep in \(U\).
+\end{lemma}
+\begin{proof}
+The three differences \(K(\beta)-K(\alpha)\) sum to 3, using the antipodal seams. Thus \(R\le3\) and \(\sum_X J_X+R\le6\). For the positive runs, write \(\epsilon(t)=K(t)\bmod 2\). Directly from the floor formula,
+\[
+  2P_X\le K(\beta)-K(\alpha)+2-\epsilon(\alpha)-\epsilon(\beta).
+\]
+One can first replace \(\alpha\) by \(u\), for which equality holds, and then use monotonicity of \(K(t)+\epsilon(t)\). Each seam pairs opposite parities, so the six endpoint terms sum to 3. This proves \(P\le3\).
+
+A selected exchange on 29 labels surviving deletion occurs after the blocking interval of its opening pole. It uses slots \(13,14\) or \(14,15\). By \cref{lem:poles} exactly one deleted label precedes the pair, since slot 14 is occupied by the pair. The event therefore descends to gate 13 or 14 as prescribed by \(h_X\). Extending the run at \(u\) backwards loses no surviving selected exchange. Those lost to deletion are at most \(\sum_X J_X\), allowing double counting of a pole pair. This leaves at least \(75-(6-R)\).
+\end{proof}
+
+\subsection{A common-arc obstruction}
+For either system of resident groups, assume there are no free labels. Let \(n_D(g,t)\) count members of group \(D\) in the first \(g\) slots at state \(t\). On \(A\) put \(B_t(g)=n_{U_B}(g,t)\) and \(C_t(g)=n_{U_C}(g,t)\). With \(a=\card{U_A}\),
+\begin{equation}\label{eq:prefix}
+ B_t(g)+C_t(g)=g-a\qquad (r\le g\le N).
+\end{equation}
+For fixed \(g\), \(B_t(g)\) is nonincreasing and \(C_t(g)\) nondecreasing. An internal exchange of the outgoing group at \(g\) has local gate \(i=B_t(g)\), and one of the incoming group has local gate \(j=C_t(g)\).
+
+\begin{lemma}[Common arc]\label[lemma]{lem:conflict}
+Suppose \(r+1\le g<N\). If the outgoing and incoming groups both have an internal exchange at \(g\), at local gates \(i,j\) respectively, then
+\begin{equation}\label{eq:collision}
+ a+i+j\ne g.
+\end{equation}
+The exchanges may occur at different times.
+\end{lemma}
+\begin{proof}
+At the outgoing event \(B_t(g-1)=i-1\) and \(B_t(g+1)=i+1\). At the incoming event both corresponding outgoing counts are \(g-a-j\), by \eqref{eq:prefix}. If \(a+i+j=g\), the earlier event would have the smaller count at \(g-1\) when the outgoing event is first, or at \(g+1\) when the incoming event is first. Either possibility contradicts monotonicity.
+\end{proof}
+
+\subsection{Paying once for each occupied cell}
+On each arc and for each outside group, record a cell \((j,i)\) whenever the group exchanges internally at the scheduled height in run \(j\), with local gate \(i\). The two faces of a group are kept separate. If \(L_D\) is its total number of such events on the two faces and \(B_D\) its number of distinct cells, define its score as \(2L_D-B_D\). The first occurrence of a cell contributes one and each repeat contributes two.
+
+\begin{lemma}\label[lemma]{lem:target}
+For the 26-label configuration under consideration,
+\begin{equation}\label{eq:target}
+ \sum_D (2L_D-B_D)\ \ge\ 87+R+3(3-P).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On arc \(A\), abbreviate \(j=j_A(t)\), \(h=h_A(t)\), and \(p(j)=\lfloor(s_A+j+1)/2\rfloor\). Consider
+\[
+  b(t)=13+p(j)-a-B_t(h).
+\]
+It lies between 0 and \(13+P_A-a\). It cannot decrease. At a fixed height the outgoing prefix only falls, and a rise from 13 to 14 increases the prefix by at most one and \(p(j)\) by at least one. A mixed exchange, between the two outside groups at the selected gate, increases \(b\) by at least one, even if the height then changes. Thus at most \(13+P_A-a\) selected exchanges on this arc are mixed.
+
+Use the integer \(b(t)+j_A(t)\) to count cells. Equal integers at two times require equal run indices and equal outgoing counts, by monotonicity of both summands. Equation~\eqref{eq:prefix} then gives equal incoming counts as well. For internal events of the same group this means the cells are identical. For events of opposite groups the equality is impossible by \cref{lem:conflict}. Hence there are at most \(14+P_A+R_A-a\) distinct cells on \(A\), including both groups.
+
+Summing gives at most \(13+P\) mixed exchanges and \(16+P+R\) cells since the three sizes sum to 26. Subtracting these costs from the count in \cref{lem:schedule} yields
+\[
+ 2(69+R)-2(13+P)-(16+P+R)=87+R+3(3-P).
+ \qedhere
+\]
+\end{proof}
+\proofref{The comparison uses \upper{Clock26}, \upper{Pole26}, \upper{Plan26} and \upper{Cuts26}. The inequalities on prefixes and cells are checked in \upper{Meter26} and \upper{Spots26}. The case \(q\le247\), including its one unit of slack, is handled in \upper{Task248}.}
+
+\section{Certified paths and the exclusion on 26 labels}\label{sec:grids}
+We describe the finite computation for \eqref{eq:target}. A separate certificate is used for each group and each required pair of schedules. The computation for a single group may admit paths that cannot be realized together with its neighbours. Only necessary compatibility tests are used to exclude triples of such paths.
+
+\subsection{States and transitions}
+The input to a grid consists of \(k,a,b\) and the two pairs \((s,R)\) specifying the schedules of the two outside arcs. Use the columns \eqref{eq:columns} and start with the identity permutation in column \(a\), run 0. A state carries a permutation \(\pi\), a bit \(\eta\) indicating whether the current cell has already scored, a score \(w\) and a mask \(M\). Initially \(\eta,w,M\) are zero. The following moves are permitted.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In column \(c\), run \(j\), exchange any ascending adjacent pair at local gate \(i\). Set \(g=\Delta(c)+i\). If \(g=13+((s+j)\bmod2)\), add \(1+\eta\) to \(w\) and set \(\eta=1\). Otherwise leave both unchanged.
+\item If \(j<R\) on this face, advance to run \(j+1\) and clear \(\eta\).
+\item Advance to the next column and clear \(\eta\). Keep \(j\) except on passing from column 15 to 16 or entering the terminal column \(32-b\), when it is reset to zero.
+\end{enumerate}
+All moves in (i) with \(g\in\{13,14\}\) set the bit for \((\text{face},g,i)\) in \(M\), whether or not the move scored. The bit position is \(24\varepsilon+8(g-13)+i-1\), with face bit \(\varepsilon=0\) on \(A\), \(1\) on \(C\). The local indices used in the tests fit in \(1,\ldots,8\). Terminal records use the reversed permutation.
+
+By \cref{lem:sort}, all active events on the same face retain their order. Their run indices are therefore nondecreasing. Unscored events outside the active heights can be placed in the current run, and unused runs can be passed through without exchanging. The bits at heights 13 and 14 refer to actual events by \eqref{eq:shift}. On a given face and run, the selected height fixes a bijection between the local gate \(i\) and the column of a scoring event. Thus the score from each actual group is represented in the grid. In particular, a group cannot evade a conflict by selecting the other height at that time.
+
+\subsection{How a table proves coverage}\label{sec:invariant}
+For a grid position \(z=(c,j)\) and a permutation \(\pi\), a dense table gives upper estimates \(V_z(\pi,\eta)\) of the remaining score. For each permitted transition from \((z,\pi,\eta)\) to \((z',\pi',\eta')\) of gain \(b\), it must satisfy
+\begin{equation}\label{eq:bellman}
+  V_z(\pi,\eta)\ge b+V_{z'}(\pi',\eta').
+\end{equation}
+At exit the remaining score is zero. The graph is acyclic, since the column or run increases on a skip, and an ascent increases the permutation rank. One can generate the estimates by backward maximization. An overestimate is harmless if it still proves the stated bound.
+
+Two estimates at a given permutation are stored in a single byte \(v\), using \(V_z(\pi,\eta)=\lfloor(v+\eta)/2\rfloor\). The values for a used and an unused cell differ by at most one, since only the first future hit in that cell can gain the extra unit. More precisely, for any suffix, the correction to its score computed from a fresh cell is one exactly when \(\eta=1\) and the current cell occurs in the suffix. This correction is included in the path induction.
+
+For clarity, let \(d_\ell=\#\{j>\ell:\pi_j<\pi_\ell\}\) be the Lehmer digits, numbered from zero. The rank is \(\sum_{\ell=0}^{k-1}d_\ell(k-1-\ell)!\). At gate \(i\) the ascent test is \(u=d_i-d_{i-1}\ge0\). On a swap the two digits become \(d_i+1,d_{i-1}\), giving rank increment
+\begin{equation}\label{eq:lehmer}
+    (u+1)(k-i)!-u(k-i-1)! .
+\end{equation}
+This allows the same inequality to be tested at once for many ranks of a given digit difference. The packed comparisons include bounds that prevent carries between entries.
+
+To retain masks, let \(T\) be a cutoff and \(\mathcal L_z\) a proposed sparse list of states, grouped by rank, flag and partial score. The invariant for every prefix is
+\begin{equation}\label{eq:safe}
+  w+V_z(\pi,\eta)<T
+  \quad\text{or}\quad
+  (\rank\pi,\eta,w,M)\in\mathcal L_z .
+\end{equation}
+The start is checked. The first alternative propagates by \eqref{eq:bellman}. From every listed state the checker tests every allowed ascent and every skip, including run changes, for membership in the next list or the strict numerical inequality. At exit, each listed state with reverse permutation and cleared flag is checked against the published masks for its exact score. Induction proves that all masks achieving a score at least \(T\) are covered. If the terminal list is empty, the result is a scalar bound \(T-1\). The generation code does not decide that a missing state is unreachable.
+
+\proofref{See \upper{Chip26} for the dense and sparse checks, \upper{Token26} and \upper{Advance26} for the correction in the suffix induction, and \upper{TagCount26} and \upper{Project26} for the physical meaning of the masks. The generators are \source{upper/phases/grid.py}{grid.py} and \source{upper/phases/more.py}{more.py}.}
+
+\subsection{Forcing the run schedules}
+The certified scalar bounds are in \cref{tab:caps}. A schedule with first bit \(s\) and \(R\) changes embeds into the alternating list starting at 0 with \(s+R\) changes, by leaving the first run empty if \(s=1\). Further empty runs may be appended. Thus a list starting at 0 with four changes suffices on either face. Two changes suffice if at most one positive run is allowed, and zero if none is allowed.
+\begin{table}[!ht]
+\centering
+\caption{Upper bounds on one group score. The middle column of bounds applies when at least one outside arc of the group has no positive run. The last column assumes at most one positive run on each outside arc. A dash means that no additional estimate is needed.}\label{tab:caps}
+\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Sizes & Group size & General & One face without 14 & At most one 14 per face\\
+\midrule
+\(\shapeA\) &8&26&---&---\\
+ &9&32&30&31\\
+\(\shapeB\) &8&25&24&---\\
+ &10&39&---&37\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If an arc lacks a positive run, it is an outside arc of at least one 9-group in \(\shapeA\), or of at least one 8-group in \(\shapeB\). The respective total upper bounds are \(26+30+32=88\) and \(24+25+39=88\). Equation~\eqref{eq:target} would force \(P=3\) and \(R\le1\). But three positive runs distributed over at most two arcs require at least two changes on one of them. Hence every arc has a positive run, and \(P=3\) implies exactly one per arc.
+
+For \(\shapeA\) the new caps are \(26,31,31\), so \(R\le1\). The constant schedule has one unit of permissible loss. If an arc changes once, all three scores must be maximal. For \(\shapeB\) the caps \(25,25,37\) sum to 87, so every arc is constant at height 14 and all scores are maximal.
+
+\subsection{Testing the three common arcs together}
+Index the groups by the cyclic order of their resident arcs. Given masks \(M_1,M_2,M_3\) and sizes \(k_1,k_2,k_3\), compare the first face of \(M_i\) with the second face of \(M_{i+1}\), taking indices cyclically. Their common arc has \(k_{i-1}\) residents. Reject the triple if, at either height \(g=13,14\), the two faces have set bits at local indices \(p,q\) with \(p+q=g-k_{i-1}\). This is exactly \cref{lem:conflict}. All three tests must be passed by the same triple.
+
+Write \(+\) for constant height 14, \(\uparrow\) for \(13,14\), and \(\downarrow\) for \(14,13\). Schedules in \cref{tab:joins} are in arc order, whereas scores and list lengths are in group order. Each row is one Cartesian product of terminal lists. The table gives every case permitted by the preceding score argument.
+
+\begin{table}[!ht]
+\centering
+\caption{Terminal tests on 26 labels. Every triple fails at least one common-arc test. The two 9-groups, and likewise the two 8-groups in the last row, have distinguished faces.}\label{tab:joins}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccrr@{}}
+\toprule
+Sizes & Schedule & Scores & List lengths & Tested & Passed\\
+\midrule
+\(\shapeA\)&\(\uparrow++\)&\(26,31,31\)&\(4,56,102\)&22\,848&0\\
+ &\(+\uparrow+\)&\(26,31,31\)&\(12,32,56\)&21\,504&0\\
+ &\(++\uparrow\)&\(26,31,31\)&\(4,79,32\)&10\,112&0\\
+ &\(+++\)&\(25,31,31\)&\(94,32,32\)&96\,256&0\\
+ &\(+++\)&\(26,30,31\)&\(4,397,32\)&50\,816&0\\
+ &\(+++\)&\(26,31,30\)&\(4,32,397\)&50\,816&0\\
+ &\(+++\)&\(26,31,31\)&\(4,32,32\)&4\,096&0\\
+ &\(++\downarrow\)&\(26,31,31\)&\(12,56,32\)&21\,504&0\\
+ &\(+\downarrow+\)&\(26,31,31\)&\(4,32,79\)&10\,112&0\\
+ &\(\downarrow++\)&\(26,31,31\)&\(4,102,56\)&22\,848&0\\
+\midrule
+\(\shapeB\)&\(+++\)&\(25,25,37\)&\(8,8,48\)&3\,072&0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The first ten rows account for 310,912 triples. Omitting just the test between groups 1 and 2 leaves 384 triples. Omitting instead the test between 2 and 3 leaves 2,822, and omitting the test between 3 and 1 leaves 384. In particular, separate two-arc tests would miss the obstruction. The 3,072 triples in the last row all fail even if one test is dropped.
+
+\begin{proof}[Conclusion of the proof of \cref{prop:248}]
+The assumption \(q\le247\) led to the two size patterns in \cref{sec:sizes26} and, for the same second window, the schedules in \cref{lem:schedule}. By \cref{lem:target} and the certified bounds, a projected triple must occur in \cref{tab:joins}. Its three masks must be compatible by \cref{lem:conflict}. The terminal tests exclude every such triple. This contradiction proves \(q\ge248\).
+\end{proof}
+\proofref{The 35 grids comprise 24 for \(\shapeA\) and 11 for \(\shapeB\). Padding and the two exclusions are in \upper{Pad26}, \upper{Force26}, \upper{Case26}, \upper{CaseMore26} and \upper{FinishMore26}. The file \upper{Task248} applies both exclusions to the same physical reduction.}
+
+\section{Returning to the first window}\label{sec:close}
+We now return to \(W\), with the notation of \cref{sec:first}. By \cref{prop:248} and \eqref{eq:frame},
+\[
+ g_{13}\le406-248-147=11.
+\]
+Take the resident groups afresh, this time for \(N=29,r=13,d=3\). Equation~\eqref{eq:low} reads \(10+m+E\le g_{13}\), so again \(m+E\le1\). We will need a group estimate that can use the entire three-gate band for one group and only the centre for another.
+
+\subsection{Combining two estimates group by group}
+For each group \(D\) let \(L_D\) count its internal gate-15 exchanges on its two outside arcs, and \(B_D\) count the distinct pairs (face, local gate) among them. Define
+\[
+ W_D=2L_D-B_D,\qquad Y_D=C_D+\min(I_D,W_D),
+\]
+using the charges and band counts from \cref{sec:residents}.
+
+\begin{lemma}\label[lemma]{lem:weight}
+We have \(\sum_D Y_D\ge99+17m\).
+\end{lemma}
+\begin{proof}
+Select those groups for which \(W_D\le I_D\). On each arc call an exchange internal for this proof only if it is within a selected outside group. All remaining exchanges in the band are called mixed. Let \(M_0\) be the number of mixed central exchanges on that arc, \(M_1\) the number of mixed exchanges at gates 14 and 16 combined, and \(B_*\) the number of distinct internal central cells on the arc. We first show
+\begin{equation}\label{eq:guard}
+  M_0+B_*\le M_1+1 .
+\end{equation}
+
+Between successive mixed exchanges at gates 14 or 16, examine slots 14 and 15, the central pair of slots. Swaps away from the three gates cannot affect either slot. Internal swaps at the two neighbouring gates preserve the membership class of each slot, with classes outgoing selected, incoming selected, and all remaining labels. If both slots are in the same selected class, a central swap uses the same local gate until there is a mixed neighbour, as the prefix size in that class stays fixed. Hence at most one new cell can occur in such an interval. If the slots have different classes and a mixed central exchange occurs, it puts the outgoing class to the right or the incoming class to the left. A second mixed central exchange is then forbidden by \cref{lem:directions} until a mixed neighbour occurs. If both slots are in the remaining class, the two labels cannot exchange twice and internal neighbours cannot touch them. These cases prove \eqref{eq:guard}, also when no group is selected.
+
+On adding \eqref{eq:guard} over the three arcs and separating the internal contributions,
+\[
+  2g_{15}\ \le\ V+3+\sum_{\text{selected }D}(W_D-I_D).
+\]
+Indeed the mixed contribution to \(2g_{15}-V\) is \(M_0-M_1\) on each arc. Use \(g_{15}\ge75\) and \(V\le48-17m+\sum_D(I_D+C_D)\) from \cref{lem:free}. The right side becomes \(51-17m+\sum_D Y_D\), as required.
+\end{proof}
+
+\subsection{The 114 choices}
+We can now sort the three sizes by cyclic rotation and by reversing time on all three arcs while reversing their cyclic order. These operations preserve the band and low counts, and merely interchange the two faces where appropriate. For each sorted triple \(0\le k_1\le k_2\le k_3\le13\) with \(\sum k_i=29-m\), test all six directed low counts with \(m+E\le1\). For a group \((k;a,b)\) and its counts \(e,f\) as in \cref{lem:row}, start with
+\[
+ S=\max(16-a-m,3+f),\qquad T=\max(16-b-m,3+e).
+\]
+Increase the larger by \((k+2+\max(e,f)-S-T)_+\), resolving equality in favour of \(T\). The result satisfies \eqref{eq:widths}. If \(a=13\) then \(e=0\), and if \(b=13\) then \(f=0\), because the corresponding resident group fills all first 13 slots. Check these conditions and
+\[
+ \sum_D \Phi(k_D,m;S_D,T_D)\ \ge\ 99+17m .
+\]
+There are \(98=14\cdot7\) choices at \(m=0\) and 16 at \(m=1\). Of these, 21 pass, seven each for
+\begin{equation}\label{eq:three}
+  (8,10,11),\qquad(9,9,11),\qquad(9,10,10).
+\end{equation}
+All have \(m=0\). For the first triple the 8-group has \(Y_D\le24\) in each passing case. This enumeration uses the population and low-count inequalities before assuming any group is nonempty.
+
+\subsection{Normalizing the local paths}\label{sec:normalize}
+Apply the projection of \cref{sec:projection} with \(r=13\). On the first face the shifts are in increasing order from \(a\) up to 17, and on the second face in decreasing order from 17 down to \(b\), with empty columns allowed. A silent resident exchange can be inserted with shift 16 on the first face. Formula~\eqref{eq:shift} clips outside shifts at 16, which preserves exactly the hits at gates 14 through 16. The same disjoint-swap argument orders the columns.
+
+For all remaining sizes the shifts are positive. Decrease each shift and each recorded global gate by one, keeping local indices fixed. Add unused columns at shift 17 if necessary. The normalized centre is 14 and the starting backgrounds are \(l=a-1,\ t=b-1\). The column list is now
+\begin{equation}\label{eq:drycols}
+ l,l+1,\ldots,17\quad\big|\quad17,16,\ldots,t .
+\end{equation}
+The vertical bar distinguishes the faces. A column of shift \(s\) and an ascent at gate \(i\) give a hit at \(s+i\). The first hit at 14 in that column scores one, subsequent hits at 14 score two, and all other hits score zero. The projection preserves the total number of central hits. On each face the local index of a hit determines its column, and every such cell occurs in the actual sweep. At most \(B_D\) columns incur a first-hit deduction. Thus the score is at least \(W_D\), with no charge since \(m=0\). The common-arc prohibition becomes
+\begin{equation}\label{eq:dryconflict}
+ (a-1)+i+j\ne g
+\end{equation}
+at normalized gate \(g\) when the common arc has \(a\) residents. Equation~\eqref{eq:prefix} holds for every prefix of length at least \(r\) when \(m=0\), so \cref{lem:conflict} applies at all three original gates, including 16.
+
+Write \(W(k;l,t)\) for the maximum normalized score among reversal paths on \(k\) letters in \eqref{eq:drycols}. Reversing the path, complementing each label and exchanging faces interchanges \(l,t\), preserving the score and each local gate. For \(k\le10\), the same dense and sparse checks as in \cref{sec:invariant} apply, with a single run and fixed normalized centre. The certificates used here give the following bounds.
+\begin{table}[!ht]
+\centering
+\caption{Estimates used after the first deletion. Source names denote the checked bounds in the common library or the generated 32-point modules. The last row has the additional restriction described below.}\label{tab:dry}
+\small
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lcrl@{}}
+\toprule
+Group size & Backgrounds & Bound & Source\\
+\midrule
+9 & \(8,10\)&29&\pricefile{W9_8_10}\\
+9 & \(9,9\)&30&\pricefile{W9_9_9}\\
+10 & \(10,7\)&33&\pricefile{W10_10_7}\\
+10 & \(9,8\)&35&\pricefile{W10_9_8}\\
+11 & \(9,7\)&41&\source{certificates/H32/Left11.lean}{Left11}\\
+11 & \(8,8\)&41&\source{certificates/H32/Full11.lean}{Full11}\\
+11 (restricted) & \(8,8\)&40&\source{certificates/H32/Ban11.lean}{Ban11}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Eleven-label certificates}
+For the three bounds on 11 letters, use a suffix estimate indexed by the first \(11-h\) Lehmer digits, or equivalently by \(\lfloor\rank(\pi)/h!\rfloor\). Use \(h=1\) for the unrestricted \((8,8)\) bound and \(h=2\) for the other two. The first digit selects one of eleven pages, each containing \(10!/h!\) bytes. We spell out why this compression is legitimate.
+\begin{itemize}
+\item If \(i<11-h\), both changed digits are retained. The rank increment is \eqref{eq:lehmer} divided by \(h!\). For \(i=1\) the check relates two pages with the same trailing nine-label order.
+\item If \(i=11-h\), the last retained digit increases by at least one. Every such transition is covered by checking successive unit increases of that digit. No paid index reaches this boundary.
+\item A swap wholly inside the omitted suffix leaves the retained digits unchanged and cannot score.
+\end{itemize}
+These are inequalities on all possible lifts of a compressed state. In particular, arbitrary unscored ascents must still be allowed. A column with no available centre can use the following price table unchanged, since the remaining inequalities include all unscored moves there. Column exits clear the used-cell bit. The asymmetric, unrestricted symmetric and restricted symmetric checks use 12, 12 and 7 priced columns respectively, giving \(31\cdot11=341\) pages. The restricted check forbids only hits at the centre with local indices \(3,4,5\) on the first face and \(3,5\) on the second. It retains the noncentral moves in these columns.
+\proofref{The retained-digit proof is \pricefile{W11Step}, \pricefile{W11Sound}, \pricefile{W11Book} and \pricefile{W11Combine}. The restricted transition rule is \upper{Eleven78}.}
+
+\subsection{Excluding the three triples}
+\emph{Sizes \((8,10,11)\).} The row estimate gave 24 for the 8-group. The middle group uses \(W(10;10,7)\) after reflection and the third uses \(W(11;9,7)\). Therefore \(\sum Y_D\le24+33+41=98\), contradicting \cref{lem:weight}.
+
+\emph{Sizes \((9,9,11)\).} The bounds \(29,29,41\) sum to 99, so every path must be maximal. Orient the two 9-paths to backgrounds \((8,10)\), reflecting the first. Each maximal path is covered by a list of eight masks. On their common arc test \eqref{eq:dryconflict} at \(g=14\) with background 10. Of the 64 pairs, 12 survive. In each surviving pair, the faces towards the 11-group both contain central indices \(1,3\), and at least one also contains 2. The background on each of these latter arcs is 8. The complementary index on the 11-group is therefore \(14-8-i=6-i\). This forbids \(3,5\) on both faces and 4 on at least one. Reflect the 11-path if needed. The restricted bound of 40 in \cref{tab:dry} now contradicts maximality.
+
+\emph{Sizes \((9,10,10)\).} The bounds \(30,35,35\) allow a loss of one. Normalize the 9-path to \((9,9)\) and the two 10-paths to \((9,8)\), reflecting the middle path. The 9-path lists contain 4 masks at score 30 and 176 at score 29. The 10-path lists contain 44 at 35 and 885 at 34. We use the checks at normalized heights 13 and 14 only. Write the masks as \(x,y,z\), with face 0 first and face 1 second in the normalized path. The three tests compare \(x_0,y_0\) with background 9, \(z_0,x_1\) with background 9 and \(y_1,z_1\) with background 8. Here \(x_i\) denotes face \(i\), with the same convention for \(y,z\).
+
+\begin{table}[!ht]
+\centering
+\caption{All allowed scores for \((9,10,10)\). The penultimate column counts triples passing the two tests involving the 9-group.}\label{tab:final}
+\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}ccrrr@{}}
+\toprule
+Scores & List lengths & Product & After two tests & After three\\
+\midrule
+\(30,35,35\)&\(4,44,44\)&7\,744&24&0\\
+\(29,35,35\)&\(176,44,44\)&340\,736&2\,852&0\\
+\(30,34,35\)&\(4,885,44\)&155\,760&971&0\\
+\(30,35,34\)&\(4,44,885\)&155\,760&971&0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The terminal lists and the sparse transition proofs establish coverage at both scores for each group. The 10-label check down to 34 has 10,943 sparse rows with 75,909 mask entries counted with multiplicity. As \cref{tab:final} shows, the common-arc tests exclude all combinations. Testing fewer heights only weakens the rejection criterion, which suffices because there are no survivors.
+\proofref{The selective estimate is \upper{Guard78}, \upper{Weight78} and \upper{Required78}. Size selection uses \upper{Thin248} and \upper{Select248}. See \upper{Profile78}, \upper{Group78}, \upper{Shift78}, \upper{DryScene78} and \upper{Joint248} for the normalized paths. The terminal checks use \pricefile{DryData}, \upper{Mask78}, \upper{SparseTen78}, \upper{Join78}, \upper{Ten78} and \upper{Balanced78}.}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Every sweep with at least 78 middle exchanges would yield the first window of \cref{lem:frame}. The 248 bound and the resident estimates reduce that window to \eqref{eq:three}, and the three exclusions give a contradiction. By \cref{lem:real}, every admissible real point set has at most 77 halving lines. The configuration of \cref{prop:witness} attains 77, and its sweep attains the same number of middle exchanges. This proves both assertions.
+\end{proof}
+
+\clearpage
+\section{Formal statement and reproducibility}\label{sec:verify}
+\subsection{What has been checked}
+The fixed release~\cite{software} states \source{upper/lean/H32/Exact77.lean}{H32.halving_lines_32_exact} as an \file{IsGreatest} assertion. In our notation it asserts that \(77\) belongs to the following set and bounds it above.
+\[
+ \left\{p\in\N:\ \begin{array}{l}
+ \exists S\subseteq\R^2\text{ finite},\ \exists\mathcal L\subseteq\mathcal P(\R^2)\text{ finite},\\
+ \card S=32\ \land\ \bigl(\forall\text{ distinct }a,b,c\in S,\ D(a,b,c)\ne0\bigr)\\
+ {}\land\ \card{\mathcal L}=p\ \land\
+ \bigl(\forall L\subseteq\R^2,\ L\in\mathcal L\ \Longleftrightarrow\ L\in\HH(S)\bigr)
+ \end{array}\right\}.
+\]
+Here \(D(a,b,c)\) is the determinant of \(b-a,c-a\). In the Lean type both the determinant condition and the affine description of \(\HH(S)\) are expanded. The biconditional counts all and only the required zero sets. The statement leaves no condition on the convex hull, order type, crossing number or realizability of any particular abstract word. The separate results in \upper{Final77} concern 154 ordered balanced pairs, the sweep maximum and the count in reversing lists of length 496.
+
+The reduction in \upper{Ceiling77} uses two explicit shared estimates. The first is \file{H30.word_upper70}. The second, \file{H30.Cert.W10_10_7.bound}, bounds the normalized ten-label path in the asymmetric case by 33. Both are supplied in \upper{Exact77}. Other shared lemmas and mask certificates are used inside the reductions. The 30-label proof is rebuilt from the released sources~\cite{h30}. In particular, a bound for realizable 30-point configurations alone would be insufficient here. The \source{audit/h32/dependencies.txt}{single-root traversal} checks the presence of all 35 grid certificates and the required local bounds, and excludes the earlier conditional routes and the separate witness word from the principal theorem.
+
+\subsection{Reconstructing the evidence}
+We used a standalone Python script, \file{audit.py}, for auxiliary arithmetic checks while preparing this article. All references to that script concern these checks. The script is separate from this submission. Section~\ref{sec:witness} gives the integer coordinates and the counting method. The checks covered \cref{fig:points}, the rational sweep, \eqref{eq:scalar}, the size choices and the terminal calculations in \cref{tab:joins,tab:final}. Readers can inspect the certificates and reproduce the formal proof, including coverage of the terminal lists, by following the instructions below for the pinned public repository~\cite{software}. These steps do not require \file{audit.py}.
+
+On Linux x86-64, clone the release and run the following checks. The quick checks require Git, Bash, GNU core utilities, Python 3.12 and a C++20 compiler. They include a comparison of the expanded theorem with the 30-point template after the numerical substitutions, and an offline check of the inputs and terminal tests.
+\begingroup\small
+\begin{verbatim}
+git clone https://github.com/jiangshengdev/halving-lines-32.git
+cd halving-lines-32
+git checkout --detach 5e5b24360fdceff12190b96bad8b2d2a25629fcd
+sha256sum SHA256SUMS
+sha256sum --quiet --strict -c SHA256SUMS
+./verify.sh --quick
+\end{verbatim}
+\endgroup
+For the full check, put the official \href{https://github.com/leanprover/lean4/releases/tag/v4.37.0}{Lean 4.37.0} distribution on \file{PATH} and run \mbox{\file{./verify.sh --source}}. Allow network access for the nine locked dependencies, several hours, at least 16 GiB of memory and 25 GiB of free disk space as recommended in the release. The release includes certificate generators and source digests. No precompiled proofs are required. The toolchain and \source{lean/lake-manifest.json}{library manifest} fix the following revisions.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Lean 4.37.0 & \file{8ace68f13a4e75a6379035dc8cb6366221ca8c1d}\\
+Mathlib & \file{b19a33db3379b26e9dd8e640ee93c4f0548fca0a}
+\end{tabular}
+\end{center}
+
+The 32-label part has 88 project modules, four model files and 70 regenerated modules. Its numerical input consists of the 35 grids (1,278 pages), the scalar estimate (14 pages) and the eleven-label bounds (341 pages). The \source{audit/h32/generated.txt}{input manifest} gives the SHA-256 of each stream of pages in source order, prefixing each page by its eight-byte little-endian length. The earlier library has its own \source{audit/h30/generated.txt}{manifest}. All numerical inputs are proposals until the proof checks their properties.
+
+\begin{table}[!ht]
+\centering
+\caption{Source replays on Lean 4.37.0. Each row starts with an empty kernel environment. The sets of declarations overlap.}\label{tab:replay}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Batch & Streams & Pages & Input bytes & Roots & Declarations\\
+\midrule
+\source{audit/h30/exact-replay.txt}{Shared 30} &38&1\,902&3\,123\,400\,320&98&32\,482\\
+\source{audit/h32/exact-replay.txt}{Combined 32}&67&1\,633&1\,630\,258\,560&190&41\,055\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The \source{lean/Replay.lean}{replay program} reads the compiled declarations as data, rechecks the dependency closure including inductive blocks at trust level zero and verifies the requested roots. It rejects unsafe or partial dependencies and any axiom outside \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The principal theorem uses exactly these three. Its closure alone contains 40,771 declarations. The \source{audit/h32/roots.tsv}{root index} and \source{audit/h32/exact-audit.txt}{expanded types} distinguish the additional audited results from this closure.
+
+\subsection{A sealed export and two kernel checks}
+The \href{\repo/actions/runs/52324171046}{public workflow run 52324171046} of 28 December 2026 succeeded on the revision above. The \href{\repo/actions/runs/52324171046/job/161826228017}{source job} regenerated the certificates, performed both replays in \cref{tab:replay} and prepared one export of the real-plane theorem. A separate comparison module supplies the target type. Its placeholder is confined to that target and is absent from the solution dependencies. Lake checks the statement, primitive definitions and permitted axioms.
+
+For export only, the \source{tools/export.py}{writer} represents large natural literals by balanced additions and binary shifts, with leaves of at most 720 bytes. Each split checks that the low part plus the shifted high part equals the original integer. The source replays use the original literals. The two export jobs check the same \file{Solution.jsonl}. The \href{\repo/actions/runs/52324171046/job/161911764630}{Lean job} reported 41,184 exported declarations at the Lake comparison stage and acceptance by \file{leanchecker --from-export}. The \href{\repo/actions/runs/52324171046/job/161911764637}{con-ron job} reported 40,063 accepted declarations with \file{--verified}. These are counts reported at different stages by different programs. The identical solution digest establishes the common input. The checks are additional to the source replays, which use Lean's own kernel implementation.
+
+\begin{table}[!ht]
+\centering
+\caption{SHA-256 identifiers of the source manifest, coordinates and files in the recorded run. The archive is a temporary workflow artifact. The durable input is the pinned source.}\label{tab:hash}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Object & SHA-256\\
+\midrule
+\file{SHA256SUMS}&\texttt{4a013ba9553a4653cd33956172b2ef83665c798e13c28189eb44af39493dd16c}\\
+\file{Q77.txt}&\texttt{564da523ca898f22f1a06c76453bfcc765bd6e7740ee5770f32f929feafd72bc}\\
+\file{h32.tar.zst}&\texttt{b3d9009cdddb9d39fbcc824dfbebaf3c77b4f9eaf3a8f9a05229fad3c6797a03}\\
+\file{Challenge.jsonl}&\texttt{7ff7b8d5064c4c82994a525fb09708807cd339db692487b21b9cb25ebd55702b}\\
+\file{Solution.jsonl}&\texttt{59445d17da40d3e172c309cd22c94e4822bccd08d77c701d08b14d805b1169fd}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To retain a fresh export, use the following in place of \mbox{\file{./verify.sh --source}}. The first stage rebuilds the proof. Both kernels must then accept the same solution. See the \source{.github/workflows/verify-h32.yml}{workflow} and \source{audit/README.md}{verification notes}.
+\begingroup\small
+\begin{verbatim}
+work=$(mktemp -d)
+./verify.sh --export "$work/export"
+./verify.sh --kernel lean "$work/export"
+./verify.sh --kernel con-ron "$work/export"
+\end{verbatim}
+\endgroup
+\clearpage
+\phantomsection
+\section*{Contributions, review and rights}
+\addcontentsline{toc}{section}{Contributions, review and rights}
+Jiang Sheng (family name Jiang) selected the problem, directed the research and requested independent checks and release. See the software's \source{CONTRIBUTIONS.md}{contribution record}. OpenAI Codex developed the argument and search, found the integer configuration, implemented the Lean formalization and verification tools, ran the source checks and generated this manuscript. Separate Anthropic Claude and Google Gemini sessions reviewed the underlying mathematics before the software release. The reviews included examination of the upper-bound reasoning and possible counterexamples, the geometric interpretation, reductions and integer construction. The review record does not establish exact model versions for this work. Those reviews did not validate the release workflow or this manuscript. No human peer review or independent human verification of the full proof is claimed. Machine checking concerns the formal statements and terms. It does not establish priority or certify every sentence of this exposition.
+
+The witness \(Q_{32}\) in \cref{tab:points} was constructed independently for this problem. Adam Henriksson's 30-point configuration \(Q\)~\cite[Appendix~A]{henriksson} is reproduced in the shared software for the separate 30-point attainment check, with its original CC BY 4.0 attribution. The 32-point upper bound uses the 30-label \emph{upper} theorem. No coordinates from Henriksson's construction enter the 32-point witness.
+
+\noindent\copyright\ 2026 Jiang Sheng. The article and its figures are licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License}. The companion script \file{audit.py} is MIT-licensed. The verification software and original computational certificates carry the repository's \source{LICENSE}{MIT license} to the extent of the rights held by the contributor. Third-party materials retain their respective licenses. See the \source{NOTICE.md}{notices} and \source{audit/dependencies.md}{dependency record}.
+
+\phantomsection
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{4pt}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibitem{afls}
+B.~M. \'Abrego, S.~Fern\'andez-Merchant, J.~Lea\~nos and G.~Salazar.
+The maximum number of halving lines and the rectilinear crossing number of \(K_n\) for \(n\le27\).
+\emph{Electronic Notes in Discrete Mathematics} \textbf{30} (2008), 261--266.
+\doi{10.1016/j.endm.2008.01.045}.
+
+\bibitem{bh}
+S.~Bereg and M.~Haghpanah.
+New algorithms and bounds for halving pseudolines.
+\emph{Discrete Applied Mathematics} \textbf{319} (2022), 194--206.
+\doi{10.1016/j.dam.2021.05.029}.
+
+\bibitem{gp}
+J.~E. Goodman and R.~Pollack.
+On the combinatorial classification of nondegenerate configurations in the plane.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{29} (1980), 220--235.
+\doi{10.1016/0097-3165(80)90011-4}.
+
+\bibitem{henriksson}
+A.~Henriksson.
+\emph{A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers}.
+\href{https://hexagonmath.org/2612.07622v1}{Hexagon 2612.07622v1}, 25 December 2026, Appendix~A, configuration \(Q\).
+See also the author's \href{https://zenodo.org/records/24151619}{Zenodo record 24151619}, version 2, 12 November 2026.
+
+\bibitem{h28}
+S.~Jiang.
+\emph{The maximum number of halving lines on 28 points}.
+\href{https://hexagonmath.org/2612.09142v1}{Hexagon 2612.09142v1} (2026).
+\href{https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05}{Formalization, revision \texttt{0142fc74}}.
+
+\bibitem{h30}
+S.~Jiang.
+\emph{The maximum number of halving lines on 30 points}.
+\href{https://hexagonmath.org/2612.10105v1}{Hexagon 2612.10105v1} (2026).
+\href{https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc}{Formalization, revision \texttt{e1664c05}}.
+
+\bibitem{software}
+S.~Jiang.
+\emph{The maximum number of halving lines on 32 points}. Lean formalization, certificates and verification tools, version 1.0.0 (2026).
+\href{\repo/tree/\snap}{\texttt{github.com/jiangshengdev/halving-lines-32}}, revision \texttt{\snap}.
+
+\bibitem{rl}
+J.~Rodrigo and M.~D. L\'opez.
+An improvement of the lower bound on the maximum number of halving lines in planar sets with 32 points.
+\emph{Electronic Notes in Discrete Mathematics} \textbf{68} (2018), 305--310.
+\doi{10.1016/j.endm.2018.06.052}.
+\end{thebibliography}
+
+\end{document}
