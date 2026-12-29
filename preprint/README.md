@@ -2,22 +2,35 @@
 
 **Jiang Sheng · 29 December 2026**
 
+[Read the 19-page Git edition](halving-lines.pdf) · [LaTeX source](halving-lines.tex) · [Reusable AMS template](amsart-template.tex)
+
+This typesetting change is not a new Hexagon version. It preserves the
+mathematical text, figures' data, references, byline, disclosures and license.
+The Git edition uses the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex)
+with 11 pt AMS typography, A4 paper, one-inch margins, monochrome figures
+and centered page numbers. Subsection numbers remain visible because the
+article cites them.
+
+## Published version
+
 Hexagon has published [2612.10754v1](https://hexagonmath.org/2612.10754).
 The [official stamped PDF](https://hexagonmath.org/pdf/2612.10754v1) and
 [v1 source](https://hexagonmath.org/src/2612.10754v1) are available from Hexagon.
-The [21-page PDF in this directory](halving-lines.pdf) is the author's
-compilation of the [submitted manuscript](halving-lines.tex). The files
+The [archived 21-page PDF](hexagon-v1/halving-lines.pdf) is the author's
+compilation of the [submitted manuscript](hexagon-v1/halving-lines.tex). The files
 preserve the original bytes of `main.tex` and `main.pdf` under descriptive
-filenames.
+filenames. See also the [original repository snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/51d026b5d5ed7536308384b29da3420c46717bf6/preprint).
 
-## Check the archived files
+## Check both editions
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `halving-lines.tex` | 89,968 | `42cfd4340075b661831ae9357b0e8dd3db7c4e5817fa4971b710848e6765964b` |
-| `halving-lines.pdf` | 331,612 | `19e8e71f3ac3487bbb9a6500b55537dffdfc279df9f2f57863ab5c87214d6e17` |
+| `halving-lines.tex` | 88,420 | `bad3bbfe4cdd12c6c19bc024785b157dcafb2b8eb04bb402e3725f5557a18677` |
+| `halving-lines.pdf` | 513,108 | `18f55a178659900f169836a600a4f5c321985f9418078dee9ff5dccbbf58b0e5` |
+| `hexagon-v1/halving-lines.tex` | 89,968 | `42cfd4340075b661831ae9357b0e8dd3db7c4e5817fa4971b710848e6765964b` |
+| `hexagon-v1/halving-lines.pdf` | 331,612 | `19e8e71f3ac3487bbb9a6500b55537dffdfc279df9f2f57863ab5c87214d6e17` |
 
-From the repository root, check all five files in this directory against
+From the repository root, check all files in this directory against
 the [repository manifest](../SHA256SUMS).
 
 ```sh
@@ -32,13 +45,14 @@ A full TeX Live installation suffices. The author used pdfTeX 1.40.26
 (TeX Live 2025/dev/Debian).
 
 ```sh
-./preprint/build.sh
+./preprint/build.sh       # Git edition
+./preprint/build.sh --v1  # archived author compilation
 ```
 
 The script copies the source into a new directory under `TMPDIR` (default
 `/tmp`), fixes the build date and runs pdfLaTeX three times with shell
 escape disabled. It prints the path and SHA-256 of the rebuilt PDF, compares
-it with the archive and leaves the archived files untouched. Other TeX or
+it with the corresponding checked-in PDF and leaves the archived files untouched. Other TeX or
 font versions may produce different bytes. This command only builds the paper.
 
 ## Formal proof
@@ -50,7 +64,7 @@ checked that commit, including both source replays and the two kernel
 checks of one export. For proof reproduction, follow the
 [instructions at that revision](https://github.com/jiangshengdev/halving-lines-32/blob/5e5b24360fdceff12190b96bad8b2d2a25629fcd/README.md#reproduce).
 The manifest digest in the paper refers to that revision, before the
-five manuscript-directory entries were appended.
+original five manuscript-directory entries were appended.
 
 ## Rights
 

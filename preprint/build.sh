@@ -3,6 +3,8 @@
 set -euo pipefail
 
 src=$(cd -- "$(dirname -- "$0")" && pwd -P)
+if [[ ${1:-} == --v1 ]]; then src="$src/hexagon-v1"; shift; fi
+if (( $# )); then echo "Usage: build.sh [--v1]" >&2; exit 2; fi
 out=$(mktemp -d "${TMPDIR:-/tmp}/halving-lines-32.XXXXXXXX")
 printf 'Build directory: %s\n' "$out"
 cp -- "$src/halving-lines.tex" "$out/main.tex"
@@ -20,8 +22,9 @@ done
 
 sha256sum main.pdf
 if cmp -s main.pdf "$src/halving-lines.pdf"; then
-    printf 'The rebuilt PDF matches the archived PDF byte for byte.\n'
+    printf 'The rebuilt PDF matches the checked-in PDF byte for byte.\n'
 else
-    printf 'The PDF differs from the archive. Check the TeX distribution, packages and fonts.\n' >&2
+    printf 'The PDF differs from the checked-in copy. Check the TeX distribution, packages and fonts.\n' >&2
+    exit 1
 fi
 printf 'Rebuilt PDF: %s/main.pdf\n' "$PWD"

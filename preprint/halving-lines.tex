@@ -2,61 +2,34 @@
 % Jiang Sheng (family name Jiang), 2026. Manuscript and drawings: CC BY 4.0.
 % Self-contained source. Run pdfLaTeX at least twice, with no shell escape.
 \newcommand{\DoNotLoadEpstopdf}{}
-\documentclass[a4paper,11pt]{article}
-\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
-\ifdefined\pdftrailerid\pdftrailerid{}\fi
-\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[sc]{mathpazo}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\usepackage[a4paper,textwidth=159mm,top=27mm,bottom=26mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
-\usepackage{microtype,booktabs,array,enumitem,mathtools}
-\usepackage{xcolor,tikz}
+\usepackage{lmodern}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\usepackage{amssymb,graphicx,booktabs,array,microtype}
+\usepackage{mathtools,enumitem,xcolor,tikz,xurl}
 \usetikzlibrary{arrows.meta,positioning}
-\usepackage{fancyhdr,titlesec,caption}
-\usepackage{xurl}
-\definecolor{ink}{HTML}{172F45}
-\definecolor{sea}{HTML}{006F70}
-\definecolor{accent}{HTML}{B44721}
-\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
-  pdfauthor={Jiang Sheng},
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={Jiang Sheng},
   pdftitle={The maximum number of halving lines on 32 points},
   pdfsubject={Discrete geometry and a computer-assisted proof of h(32) = 77},
-  pdfkeywords={halving lines, allowable sequences, adjacent transpositions, discrete geometry, Lean 4}]{hyperref}
+  pdfkeywords={halving lines, allowable sequences, adjacent transpositions, discrete geometry, Lean 4},pdfcreator={LaTeX},pdfproducer={pdfTeX}}
 \hypersetup{bookmarksnumbered=true,pdfdisplaydoctitle=true}
 \usepackage{bookmark}
 \usepackage[capitalize,noabbrev]{cleveref}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Halving lines on 32 points}
-\fancyhead[R]{\small\sffamily\color{ink}Jiang Sheng}
-\fancyfoot[C]{\small\sffamily\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}Preprint\enspace\textperiodcentered\enspace 29 December 2026}
-\fancyfoot[R]{\footnotesize\sffamily\href{https://creativecommons.org/licenses/by/4.0/}{\copyright\ 2026 Jiang Sheng\enspace\textperiodcentered\enspace CC BY 4.0}}}
-\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.8em}{}
-\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.8em}{}
-\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .5ex}{1.0ex}
-\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .4ex}{.6ex}
-\captionsetup{font=small,labelfont={bf,sf,color=ink},labelsep=period,skip=5pt}
-\setlist{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
-\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
-\setlength{\intextsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt}
-\renewcommand{\arraystretch}{1.08}
-\widowpenalty=8000
-\clubpenalty=8000
+\pagestyle{plain}
+\setcounter{secnumdepth}{2} % H32 references numbered subsections.
 \raggedbottom
-\newtheoremstyle{plainpaper}{6pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
-\theoremstyle{plainpaper}
+\setlength{\emergencystretch}{3em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -74,35 +47,27 @@
 \newcommand{\shared}[1]{\source{lean/H30/#1.lean}{#1}}
 \newcommand{\pricefile}[1]{\source{lean/Sharp/#1.lean}{#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
-\newcommand{\pt}[3]{\textcolor{sea}{\textsf{#1}}&#2&#3}
-\newcommand{\proofref}[1]{\par\smallskip\noindent{\small\textsf{\textbf{Formal details.}}\enspace #1\par}}
+\newcommand{\pt}[3]{\textcolor{black}{\textrm{#1}}&#2&#3}
+\newcommand{\proofref}[1]{\par\smallskip\noindent{\small\textrm{\textbf{Formal details.}}\enspace #1\par}}
 \newcommand{\shapeA}{(8,9,9)}
 \newcommand{\shapeB}{(8,8,10)}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\tri}[1]{\binom{(#1)_+}{2}}
-\title{The maximum number of halving lines on 32 points}
+\title{The maximum number of halving lines\\on 32 points}
 \author{Jiang Sheng}
 \date{29 December 2026}
-\renewenvironment{abstract}{\begingroup\small\noindent\textsf{\textbf{\color{ink}Abstract.}}\enspace}{\par\endgroup}
+\thanks{\href{mailto:jiangshengdev@outlook.com}{\texttt{jiangshengdev@outlook.com}}. Preprint. \href{https://creativecommons.org/licenses/by/4.0/}{\copyright\ 2026 Jiang Sheng\enspace\textperiodcentered\enspace CC BY 4.0}}
 \begin{document}
-\thispagestyle{first}
 \pdfbookmark[0]{The maximum number of halving lines on 32 points}{paper}
-\begin{center}
-{\fontsize{21}{25}\selectfont\bfseries\color{ink}The maximum number of halving lines\\[3pt]on 32 points\par}
-\vspace{10pt}
-{\large Jiang Sheng\par}
-\vspace{2pt}
-{\small\href{mailto:jiangshengdev@outlook.com}{\texttt{jiangshengdev@outlook.com}}\par}
-\end{center}
-\vspace{3pt}
 \begin{abstract}
 We prove that the maximum number of halving lines of 32 real planar points in general position is 77. An integer configuration attains this value. The upper bound holds for every reduced word for the reversing permutation on 32 letters. Assuming at least 78 middle transpositions, we delete three extreme labels and compare the resulting 29-label sweep with three 30-label restrictions. A second deletion shows that at least 248 exchanges in the 29-label sweep have at most eleven labels on the smaller side. The proof tracks which of two adjacent gates is being counted and tests the compatibility of three projected paths on their common arcs. Only three triples of group sizes remain after the first deletion, and we exclude all three. The proof, including coverage of the finite certificates, is formalized in Lean~4. We give the coordinates, the counting argument and a reproducible description of the finite checks.
 \end{abstract}
-\medskip
+\maketitle
+\thispagestyle{plain}
 \begingroup\small
-\noindent\textsf{\textbf{Keywords.}}\enspace Halving lines, allowable sequences, adjacent transpositions, discrete geometry, Lean~4.\\
-\textsf{\textbf{2020 Mathematics Subject Classification.}}\enspace 52C30, 05A05, 68V15.\\
-\textsf{\textbf{Disclosure.}}\enspace AI-generated under the author's direction. No human peer review is claimed.
+\noindent\textrm{\textbf{Keywords.}}\enspace Halving lines, allowable sequences, adjacent transpositions, discrete geometry, Lean~4.\\
+\textrm{\textbf{2020 Mathematics Subject Classification.}}\enspace 52C30, 05A05, 68V15.\\
+\textrm{\textbf{Disclosure.}}\enspace AI-generated under the author's direction. No human peer review is claimed.
 \par\endgroup
 
 \section{The extremal question}\label{sec:intro}
@@ -120,7 +85,6 @@ The allowable-sequence approach goes back to Goodman and Pollack~\cite{gp}. For 
 After deleting three labels, a direct count of shallow exchanges gives a lower bound of 246. The first 29-label problem is substantially simpler at 248. The difference of two exchanges controls a sum of seven nonnegative integers, one counting labels outside three groups and six counting internal exchanges near the boundary. At 248 that sum is at most one. We obtain the improvement by carrying the middle count into a \emph{second} three-label deletion. Here the two windows used for counting need not agree. Tracking their disagreement is essential to the proof.
 
 The upper bound uses finite computations. Sections~\ref{sec:phase}--\ref{sec:grids} give the state spaces and the inequalities checked at every transition. Section~\ref{sec:close} finishes the first deletion. Section~\ref{sec:verify} identifies the formal statement, the pinned proof and the verification record. Links in the text point to the corresponding source files at that revision.
-\clearpage
 
 \section{An integer configuration}\label{sec:witness}
 For labelled points \(p_i=(x_i,y_i)\), put
@@ -165,135 +129,135 @@ No two pairs give the same line, since otherwise three distinct points would be 
 
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[font=\sffamily\scriptsize]
+\begin{tikzpicture}[font=\scriptsize]
 \begin{scope}[x=6.15cm,y=6.15cm]
-\draw[gray!55,thin] (0,1)--(0,0)--(1,0);
+\draw[black,thin] (0,1)--(0,0)--(1,0);
 \foreach \s/\lab in {0/0,0.5/5\,000,1/10\,000}{
- \draw[gray] (\s,0)--++(0,-.012) node[below,text=ink]{\lab};
- \draw[gray] (0,\s)--++(-.012,0) node[left,text=ink]{\lab};}
-\draw[accent,line width=.75pt] (0,0.93366195)--(0.61730322,0);
-\fill[ink] (0.0000,0.0000) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.0488,0.0517) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.0871,0.0953) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.1200,0.1238) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.1363,0.1558) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.1717,0.1734) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.1866,0.1764) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.1897,0.2256) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.2514,0.2246) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.2284,0.3488) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.2019,0.4833) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.2672,0.4393) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.2056,0.5758) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[ink] (0.1615,0.6813) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[sea] (0.1062,0.7927) circle[radius=1.42pt];
-\fill[sea] (0.0384,0.9263) circle[radius=1.42pt];
-\fill[sea] (0.0783,0.8517) circle[radius=1.42pt];
-\fill[sea] (0.1536,0.7147) circle[radius=1.42pt];
-\filldraw[fill=white,draw=accent,line width=.9pt] (0.2052,0.6233) circle[radius=1.8pt] node[above right,accent] {\bfseries 19};
-\filldraw[fill=white,draw=accent,line width=.9pt] (0.2893,0.4961) circle[radius=1.8pt] node[above right,accent] {\bfseries 20};
-\fill[ink] (0.4627,0.2181) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
-\fill[sea] (0.4239,0.3379) circle[radius=1.42pt];
-\fill[sea] (0.5181,0.2258) circle[radius=1.42pt];
-\fill[sea] (0.5721,0.2296) circle[radius=1.42pt];
-\fill[sea] (0.6263,0.1791) circle[radius=1.42pt];
-\fill[sea] (0.6565,0.1708) circle[radius=1.42pt];
-\fill[sea] (0.7194,0.1479) circle[radius=1.42pt];
-\fill[sea] (0.7734,0.1139) circle[radius=1.42pt];
-\fill[sea] (0.8330,0.0863) circle[radius=1.42pt];
-\fill[sea] (0.9088,0.0465) circle[radius=1.42pt];
-\fill[sea] (0.0000,1.0000) circle[radius=1.42pt];
-\fill[sea] (1.0000,0.0000) circle[radius=1.42pt];
-\node[anchor=north west,align=left] at (.55,.98) {\textcolor{sea}{\(\bullet\)}\enspace 15 on one side\\[2pt]
-\textcolor{ink}{\(\scriptstyle\blacksquare\)}\enspace 15 on the other};
+ \draw[black] (\s,0)--++(0,-.012) node[below,text=black]{\lab};
+ \draw[black] (0,\s)--++(-.012,0) node[left,text=black]{\lab};}
+\draw[black,line width=.75pt] (0,0.93366195)--(0.61730322,0);
+\fill[black] (0.0000,0.0000) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.0488,0.0517) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.0871,0.0953) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1200,0.1238) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1363,0.1558) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1717,0.1734) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1866,0.1764) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1897,0.2256) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.2514,0.2246) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.2284,0.3488) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.2019,0.4833) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.2672,0.4393) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.2056,0.5758) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1615,0.6813) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.1062,0.7927) circle[radius=1.42pt];
+\fill[black] (0.0384,0.9263) circle[radius=1.42pt];
+\fill[black] (0.0783,0.8517) circle[radius=1.42pt];
+\fill[black] (0.1536,0.7147) circle[radius=1.42pt];
+\filldraw[fill=white,draw=black,line width=.9pt] (0.2052,0.6233) circle[radius=1.8pt] node[above right,black] {\bfseries 19};
+\filldraw[fill=white,draw=black,line width=.9pt] (0.2893,0.4961) circle[radius=1.8pt] node[above right,black] {\bfseries 20};
+\fill[black] (0.4627,0.2181) ++(-1.28pt,-1.28pt) rectangle ++(2.56pt,2.56pt);
+\fill[black] (0.4239,0.3379) circle[radius=1.42pt];
+\fill[black] (0.5181,0.2258) circle[radius=1.42pt];
+\fill[black] (0.5721,0.2296) circle[radius=1.42pt];
+\fill[black] (0.6263,0.1791) circle[radius=1.42pt];
+\fill[black] (0.6565,0.1708) circle[radius=1.42pt];
+\fill[black] (0.7194,0.1479) circle[radius=1.42pt];
+\fill[black] (0.7734,0.1139) circle[radius=1.42pt];
+\fill[black] (0.8330,0.0863) circle[radius=1.42pt];
+\fill[black] (0.9088,0.0465) circle[radius=1.42pt];
+\fill[black] (0.0000,1.0000) circle[radius=1.42pt];
+\fill[black] (1.0000,0.0000) circle[radius=1.42pt];
+\node[anchor=north west,align=left] at (.55,.98) {\textcolor{black}{\(\bullet\)}\enspace 15 on one side\\[2pt]
+\textcolor{black}{\(\scriptstyle\blacksquare\)}\enspace 15 on the other};
 \end{scope}
 \begin{scope}[xshift=7.60cm,yshift=6.15cm,x=1.92mm,y=-1.92mm]
-\fill[sea!5] (.5,.5)--(32.5,.5)--(32.5,32.5)--cycle;
-\draw[gray!50,thin] (.5,.5)--(32.5,.5)--(32.5,32.5)--cycle;
+\fill[white] (.5,.5)--(32.5,.5)--(32.5,32.5)--cycle;
+\draw[black,thin] (.5,.5)--(32.5,.5)--(32.5,32.5)--cycle;
 \foreach \i in {1,5,10,15,20,25,30}{
- \draw[gray!40,very thin] (\i,.5) node[above,text=ink]{\i}--(\i,\i)--(32.5,\i) node[right,text=ink]{\i};}
+ \draw[black,very thin] (\i,.5) node[above,text=black]{\i}--(\i,\i)--(32.5,\i) node[right,text=black]{\i};}
 \node at (15,-2.9){\(j\)};
 \node at (36,17){\(i\)};
-\node[align=left,anchor=west] at (.4,27) {\textcolor{sea}{\bfseries 77 pairs}\\[3pt]
+\node[align=left,anchor=west] at (.4,27) {\textcolor{black}{\bfseries 77 pairs}\\[3pt]
 \(\{i,j\}\), \(i<j\)};
-\fill[sea] (2,1) circle[radius=1.65pt];
-\fill[sea] (3,2) circle[radius=1.65pt];
-\fill[sea] (4,2) circle[radius=1.65pt];
-\fill[sea] (4,3) circle[radius=1.65pt];
-\fill[sea] (5,3) circle[radius=1.65pt];
-\fill[sea] (5,4) circle[radius=1.65pt];
-\fill[sea] (6,4) circle[radius=1.65pt];
-\fill[sea] (7,4) circle[radius=1.65pt];
-\fill[sea] (6,5) circle[radius=1.65pt];
-\fill[sea] (8,5) circle[radius=1.65pt];
-\fill[sea] (10,5) circle[radius=1.65pt];
-\fill[sea] (7,6) circle[radius=1.65pt];
-\fill[sea] (8,6) circle[radius=1.65pt];
-\fill[sea] (9,6) circle[radius=1.65pt];
-\fill[sea] (8,7) circle[radius=1.65pt];
-\fill[sea] (9,7) circle[radius=1.65pt];
-\fill[sea] (21,7) circle[radius=1.65pt];
-\fill[sea] (9,8) circle[radius=1.65pt];
-\fill[sea] (10,8) circle[radius=1.65pt];
-\fill[sea] (11,8) circle[radius=1.65pt];
-\fill[sea] (12,8) circle[radius=1.65pt];
-\fill[sea] (10,9) circle[radius=1.65pt];
-\fill[sea] (21,9) circle[radius=1.65pt];
-\fill[sea] (22,9) circle[radius=1.65pt];
-\fill[sea] (23,9) circle[radius=1.65pt];
-\fill[sea] (11,10) circle[radius=1.65pt];
-\fill[sea] (12,10) circle[radius=1.65pt];
-\fill[sea] (13,10) circle[radius=1.65pt];
-\fill[sea] (23,10) circle[radius=1.65pt];
-\fill[sea] (12,11) circle[radius=1.65pt];
-\fill[sea] (13,11) circle[radius=1.65pt];
-\fill[sea] (14,11) circle[radius=1.65pt];
-\fill[sea] (13,12) circle[radius=1.65pt];
-\fill[sea] (20,12) circle[radius=1.65pt];
-\fill[sea] (22,12) circle[radius=1.65pt];
-\fill[sea] (24,12) circle[radius=1.65pt];
-\fill[sea] (14,13) circle[radius=1.65pt];
-\fill[sea] (15,13) circle[radius=1.65pt];
-\fill[sea] (19,13) circle[radius=1.65pt];
-\fill[sea] (20,13) circle[radius=1.65pt];
-\fill[sea] (15,14) circle[radius=1.65pt];
-\fill[sea] (18,14) circle[radius=1.65pt];
-\fill[sea] (19,14) circle[radius=1.65pt];
-\fill[sea] (16,15) circle[radius=1.65pt];
-\fill[sea] (17,15) circle[radius=1.65pt];
-\fill[sea] (18,15) circle[radius=1.65pt];
-\fill[sea] (17,16) circle[radius=1.65pt];
-\fill[sea] (31,16) circle[radius=1.65pt];
-\fill[sea] (18,17) circle[radius=1.65pt];
-\fill[sea] (19,18) circle[radius=1.65pt];
-\fill[sea] (20,18) circle[radius=1.65pt];
-\fill[accent] (20,19) circle[radius=1.65pt];
-\fill[sea] (22,19) circle[radius=1.65pt];
-\fill[sea] (21,20) circle[radius=1.65pt];
-\fill[sea] (22,20) circle[radius=1.65pt];
-\fill[sea] (24,20) circle[radius=1.65pt];
-\fill[sea] (23,21) circle[radius=1.65pt];
-\fill[sea] (25,21) circle[radius=1.65pt];
-\fill[sea] (23,22) circle[radius=1.65pt];
-\fill[sea] (24,22) circle[radius=1.65pt];
-\fill[sea] (27,22) circle[radius=1.65pt];
-\fill[sea] (24,23) circle[radius=1.65pt];
-\fill[sea] (25,23) circle[radius=1.65pt];
-\fill[sea] (26,23) circle[radius=1.65pt];
-\fill[sea] (25,24) circle[radius=1.65pt];
-\fill[sea] (26,24) circle[radius=1.65pt];
-\fill[sea] (27,24) circle[radius=1.65pt];
-\fill[sea] (26,25) circle[radius=1.65pt];
-\fill[sea] (28,25) circle[radius=1.65pt];
-\fill[sea] (27,26) circle[radius=1.65pt];
-\fill[sea] (28,26) circle[radius=1.65pt];
-\fill[sea] (28,27) circle[radius=1.65pt];
-\fill[sea] (29,27) circle[radius=1.65pt];
-\fill[sea] (29,28) circle[radius=1.65pt];
-\fill[sea] (30,28) circle[radius=1.65pt];
-\fill[sea] (30,29) circle[radius=1.65pt];
-\fill[sea] (32,30) circle[radius=1.65pt];
-\draw[accent,line width=.6pt] (20,19) circle[radius=3pt] (19.6,19.4)--++(-3,3) node[left]{\((19,20)\)};
+\fill[black] (2,1) circle[radius=1.65pt];
+\fill[black] (3,2) circle[radius=1.65pt];
+\fill[black] (4,2) circle[radius=1.65pt];
+\fill[black] (4,3) circle[radius=1.65pt];
+\fill[black] (5,3) circle[radius=1.65pt];
+\fill[black] (5,4) circle[radius=1.65pt];
+\fill[black] (6,4) circle[radius=1.65pt];
+\fill[black] (7,4) circle[radius=1.65pt];
+\fill[black] (6,5) circle[radius=1.65pt];
+\fill[black] (8,5) circle[radius=1.65pt];
+\fill[black] (10,5) circle[radius=1.65pt];
+\fill[black] (7,6) circle[radius=1.65pt];
+\fill[black] (8,6) circle[radius=1.65pt];
+\fill[black] (9,6) circle[radius=1.65pt];
+\fill[black] (8,7) circle[radius=1.65pt];
+\fill[black] (9,7) circle[radius=1.65pt];
+\fill[black] (21,7) circle[radius=1.65pt];
+\fill[black] (9,8) circle[radius=1.65pt];
+\fill[black] (10,8) circle[radius=1.65pt];
+\fill[black] (11,8) circle[radius=1.65pt];
+\fill[black] (12,8) circle[radius=1.65pt];
+\fill[black] (10,9) circle[radius=1.65pt];
+\fill[black] (21,9) circle[radius=1.65pt];
+\fill[black] (22,9) circle[radius=1.65pt];
+\fill[black] (23,9) circle[radius=1.65pt];
+\fill[black] (11,10) circle[radius=1.65pt];
+\fill[black] (12,10) circle[radius=1.65pt];
+\fill[black] (13,10) circle[radius=1.65pt];
+\fill[black] (23,10) circle[radius=1.65pt];
+\fill[black] (12,11) circle[radius=1.65pt];
+\fill[black] (13,11) circle[radius=1.65pt];
+\fill[black] (14,11) circle[radius=1.65pt];
+\fill[black] (13,12) circle[radius=1.65pt];
+\fill[black] (20,12) circle[radius=1.65pt];
+\fill[black] (22,12) circle[radius=1.65pt];
+\fill[black] (24,12) circle[radius=1.65pt];
+\fill[black] (14,13) circle[radius=1.65pt];
+\fill[black] (15,13) circle[radius=1.65pt];
+\fill[black] (19,13) circle[radius=1.65pt];
+\fill[black] (20,13) circle[radius=1.65pt];
+\fill[black] (15,14) circle[radius=1.65pt];
+\fill[black] (18,14) circle[radius=1.65pt];
+\fill[black] (19,14) circle[radius=1.65pt];
+\fill[black] (16,15) circle[radius=1.65pt];
+\fill[black] (17,15) circle[radius=1.65pt];
+\fill[black] (18,15) circle[radius=1.65pt];
+\fill[black] (17,16) circle[radius=1.65pt];
+\fill[black] (31,16) circle[radius=1.65pt];
+\fill[black] (18,17) circle[radius=1.65pt];
+\fill[black] (19,18) circle[radius=1.65pt];
+\fill[black] (20,18) circle[radius=1.65pt];
+\fill[black] (20,19) circle[radius=1.65pt];
+\fill[black] (22,19) circle[radius=1.65pt];
+\fill[black] (21,20) circle[radius=1.65pt];
+\fill[black] (22,20) circle[radius=1.65pt];
+\fill[black] (24,20) circle[radius=1.65pt];
+\fill[black] (23,21) circle[radius=1.65pt];
+\fill[black] (25,21) circle[radius=1.65pt];
+\fill[black] (23,22) circle[radius=1.65pt];
+\fill[black] (24,22) circle[radius=1.65pt];
+\fill[black] (27,22) circle[radius=1.65pt];
+\fill[black] (24,23) circle[radius=1.65pt];
+\fill[black] (25,23) circle[radius=1.65pt];
+\fill[black] (26,23) circle[radius=1.65pt];
+\fill[black] (25,24) circle[radius=1.65pt];
+\fill[black] (26,24) circle[radius=1.65pt];
+\fill[black] (27,24) circle[radius=1.65pt];
+\fill[black] (26,25) circle[radius=1.65pt];
+\fill[black] (28,25) circle[radius=1.65pt];
+\fill[black] (27,26) circle[radius=1.65pt];
+\fill[black] (28,26) circle[radius=1.65pt];
+\fill[black] (28,27) circle[radius=1.65pt];
+\fill[black] (29,27) circle[radius=1.65pt];
+\fill[black] (29,28) circle[radius=1.65pt];
+\fill[black] (30,28) circle[radius=1.65pt];
+\fill[black] (30,29) circle[radius=1.65pt];
+\fill[black] (32,30) circle[radius=1.65pt];
+\draw[black,line width=.6pt] (20,19) circle[radius=3pt] (19.6,19.4)--++(-3,3) node[left]{\((19,20)\)};
 \end{scope}
 \end{tikzpicture}
 \caption{Left, the line \(1272x+841y=7\,852\,097\) through points 19 and 20 separates the circles from the squares. Right, each dot at column \(j\), row \(i\) denotes one halving pair. The highlighted dot identifies the illustrated line.}\label{fig:points}
@@ -349,17 +313,17 @@ Take a mark \(a\) of \(p\). Choose the first mark at or after \(a+L\), writing i
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
 \foreach \y in {0,1.22}{
- \draw[gray!60,-{Latex[length=4pt]}] (-.35,\y)--(13.0,\y);
- \foreach \x in {0,3.5,8.25,12.4}{\draw[gray] (\x,\y-.09)--(\x,\y+.09);}}
-\draw[densely dashed,gray] (3.5,0)--(3.5,1.22) (8.25,0)--(8.25,1.22);
-\draw[sea,ultra thick,->] (0,1.22)--(3.5,1.22) node[midway,above=3pt] {\(A\)};
-\draw[sea,ultra thick,->] (3.5,0)--(8.25,0) node[midway,below=4pt] {\(B\)};
-\draw[sea,ultra thick,->] (8.25,1.22)--(12.4,1.22) node[midway,above=3pt] {\(C\)};
+ \draw[black,-{Latex[length=4pt]}] (-.35,\y)--(13.0,\y);
+ \foreach \x in {0,3.5,8.25,12.4}{\draw[black] (\x,\y-.09)--(\x,\y+.09);}}
+\draw[densely dashed,black] (3.5,0)--(3.5,1.22) (8.25,0)--(8.25,1.22);
+\draw[black,ultra thick,->] (0,1.22)--(3.5,1.22) node[midway,above=3pt] {\(A\)};
+\draw[black,ultra thick,->] (3.5,0)--(8.25,0) node[midway,below=4pt] {\(B\)};
+\draw[black,ultra thick,->] (8.25,1.22)--(12.4,1.22) node[midway,above=3pt] {\(C\)};
 \foreach \x/\v/\w in {0/a/{a+L},3.5/b/{b+L},8.25/c/{c+L},12.4/{a+L}/{a+2L}}{
  \node[above=3pt] at (\x,1.22) {\(\v\)};
  \node[below=3pt] at (\x,0) {\(\w\)};}
 \foreach \x/\y/\z/\anchor in {0/1.22/p/below,3.5/0/q_0/above,8.25/1.22/r_0/below}{
- \fill[accent] (\x,\y) circle[radius=2.1pt] node[\anchor=3pt,fill=white,inner sep=1pt]{\(\z\)};}
+ \fill[black] (\x,\y) circle[radius=2.1pt] node[\anchor=3pt,fill=white,inner sep=1pt]{\(\z\)};}
 \end{tikzpicture}
 \caption{The three marks (dots) and the chosen arcs (arrows). The lower row is shifted by \(L\). At the dashed seams the order reverses. Gate indices are read in the order of the chosen row.}\label{fig:arcs}
 \end{figure}
@@ -925,7 +889,6 @@ The terminal lists and the sparse transition proofs establish coverage at both s
 Every sweep with at least 78 middle exchanges would yield the first window of \cref{lem:frame}. The 248 bound and the resident estimates reduce that window to \eqref{eq:three}, and the three exclusions give a contradiction. By \cref{lem:real}, every admissible real point set has at most 77 halving lines. The configuration of \cref{prop:witness} attains 77, and its sweep attains the same number of middle exchanges. This proves both assertions.
 \end{proof}
 
-\clearpage
 \section{Formal statement and reproducibility}\label{sec:verify}
 \subsection{What has been checked}
 The fixed release~\cite{software} states \source{upper/lean/H32/Exact77.lean}{H32.halving_lines_32_exact} as an \file{IsGreatest} assertion. In our notation it asserts that \(77\) belongs to the following set and bounds it above.
@@ -1012,7 +975,6 @@ work=$(mktemp -d)
 ./verify.sh --kernel con-ron "$work/export"
 \end{verbatim}
 \endgroup
-\clearpage
 \phantomsection
 \section*{Contributions, review and rights}
 \addcontentsline{toc}{section}{Contributions, review and rights}
