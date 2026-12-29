@@ -2,11 +2,13 @@
 
 **Jiang Sheng · 29 December 2026**
 
-The [21-page PDF](halving-lines.pdf) is the author's compilation of the
-[submitted manuscript](halving-lines.tex). At the time of archiving,
-Hexagon submission **2612.10754** was pending moderation. There was no
-public Hexagon v1 at that time. The files preserve the original bytes of
-`main.tex` and `main.pdf` under descriptive filenames.
+Hexagon has published [2612.10754v1](https://hexagonmath.org/2612.10754).
+The [official stamped PDF](https://hexagonmath.org/pdf/2612.10754v1) and
+[v1 source](https://hexagonmath.org/src/2612.10754v1) are available from Hexagon.
+The [21-page PDF in this directory](halving-lines.pdf) is the author's
+compilation of the [submitted manuscript](halving-lines.tex). The files
+preserve the original bytes of `main.tex` and `main.pdf` under descriptive
+filenames.
 
 ## Check the archived files
 
