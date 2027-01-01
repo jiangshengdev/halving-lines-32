@@ -10,7 +10,7 @@ version: "1.0.0"
 commit: "5e5b24360fdceff12190b96bad8b2d2a25629fcd"
 license: MIT
 repository-code: "https://github.com/jiangshengdev/halving-lines-32"
-abstract: "AI-assisted Lean 4 proof that the maximum number of distinct halving lines for 32 real planar points in general position is 77. Includes an integer witness, an upper bound for reversal words and reproducible certificate checks. No human peer review."
+abstract: "AI-generated Lean 4 proof that the maximum number of distinct halving lines for 32 real planar points in general position is 77. Includes an integer witness, an upper bound for reversal words and reproducible certificate checks. Jiang Sheng directed the work. No human peer review or independent human verification of the full proof is claimed."
 keywords:
   - halving lines
   - discrete geometry

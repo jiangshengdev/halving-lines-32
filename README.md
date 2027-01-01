@@ -20,7 +20,9 @@ The Lean theorem [`H32.halving_lines_32_exact`](upper/lean/H32/Exact77.lean#L28)
 * **Upper bound.** A [geometric sweep](upper32/H32/Geometry.lean) converts each such set into an adjacent-swap reversal. Its halving lines correspond to exchanges at gate 16. [The word bound](upper/lean/H32/Exact77.lean#L13) rules out 78 such exchanges even in the larger combinatorial class.
 * **Related statements.** [`H32.exact_pairs`, `H32.exact_words` and `H32.list_exact`](upper/lean/H32/Final77.lean) cover ordered pairs, abstract sweeps and length-496 lists. A [separate reversal word](word/W77.txt) attains 77. The proof of geometric attainment uses the coordinates directly.
 
-Read the [proof guide](audit/guide.md), [theorem index](audit/h32/roots.tsv), [expanded types and axiom reports](audit/h32/exact-audit.txt) and [verification notes](audit/README.md). Jiang Sheng directed this AI-generated project. It has not undergone human peer review. See [contributions](CONTRIBUTIONS.md), [license](LICENSE), [third-party terms](NOTICE.md) and [citation metadata](CITATION.cff).
+Read the [proof guide](audit/guide.md), [theorem index](audit/h32/roots.tsv), [expanded types and axiom reports](audit/h32/exact-audit.txt) and [verification notes](audit/README.md).
+
+Jiang Sheng directed this AI-generated work. The author has not independently verified the full proof. The paper has not undergone human peer review. See [contributions](CONTRIBUTIONS.md), [license](LICENSE), [third-party terms](NOTICE.md) and [citation metadata](CITATION.cff).
 
 ## Reproduce
 
