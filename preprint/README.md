@@ -1,21 +1,18 @@
 # The maximum number of halving lines on 32 points
 
-**[Jiang Sheng](https://orcid.org/0009-0006-4414-2264) · 29 December 2026**
+**Version 3 · 1 January 2027** · [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) (family name Jiang, given name Sheng)
 
-[Read the 19-page Git edition](halving-lines.pdf) · [LaTeX source](halving-lines.tex) · [Reusable AMS template](amsart-template.tex)
+[Author-compiled PDF, 20 pages](halving-lines.pdf) · [Source](halving-lines.tex) · [AMS template](amsart-template.tex) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Hexagon published [2612.10754v2](https://hexagonmath.org/2612.10754v2) on 29 December 2026.
-Use the [official stamped v2 PDF](https://hexagonmath.org/pdf/2612.10754v2) or
-[Hexagon v2 source](https://hexagonmath.org/src/2612.10754v2) for the published version.
-The 19-page PDF here is the author's compilation without the platform stamp.
-The revised layout preserves the
-mathematical text, figures' data, references, byline, disclosures and license.
-The Git edition adapts the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex)
-with 11 pt AMS typography, A4 paper, one-inch margins, monochrome figures
-and centered page numbers. A 24 pt footer offset adds about 4.22 mm of
-space above each page number without moving the body text.
-Subsection numbers remain visible because the
-article cites them.
+This is the Git manuscript revision. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd) are unchanged. The software citation now links directly to the full proof commit. The original auxiliary script `audit.py` was used during preparation and was not bundled with the paper or the pinned repository. We could not verify a public copy. Section 10.2 describes the independent reproduction route, which does not require that script. The repository’s `upper/replay_audit.py` serves a different purpose.
+
+For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-32/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
+
+## Published version 2
+
+[Hexagon 2612.10754v2](https://hexagonmath.org/2612.10754v2) · [Stamped PDF](https://hexagonmath.org/pdf/2612.10754v2) · [Submitted source](https://hexagonmath.org/src/2612.10754v2) · [Archived Git edition](https://github.com/jiangshengdev/halving-lines-32/tree/56ea674212d48de59449875b9e8f630aa98fda9e/preprint)
+
+Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite the published version and the exact proof revision separately.
 
 ## Historical version 1
 
@@ -28,12 +25,12 @@ compilation of the [submitted manuscript](hexagon-v1/halving-lines.tex). The fil
 preserve the original bytes of `main.tex` and `main.pdf` under descriptive
 filenames. See also the [original repository snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/51d026b5d5ed7536308384b29da3420c46717bf6/preprint).
 
-## Check both editions
+## Check the Git revision and v1 archive
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `halving-lines.tex` | 88,448 | `3bbeb6456bbefacf7415b87eb59ba2838707d082e30196a8287f364dc38f146d` |
-| `halving-lines.pdf` | 513,100 | `34b5726b0f4f11aecab71e4d0662ba8e2fc35b218dae520b30137e5e892133a4` |
+| `halving-lines.tex` | 89,155 | `87dcd8a9c025ede9b47a7a12110d4329a0b1b109dc19d85232fcc725183bb1af` |
+| `halving-lines.pdf` | 517,173 | `ecc55fb0bb4b71b58112f40ceac5df66dbe372b6427cd5735c69de1719bf37cb` |
 | `amsart-template.tex` | 1,432 | `01e9e66f1938ee0d15c14d812e924a06d637930ae2eb2ca3241618faeb207f98` |
 | `hexagon-v1/halving-lines.tex` | 89,968 | `42cfd4340075b661831ae9357b0e8dd3db7c4e5817fa4971b710848e6765964b` |
 | `hexagon-v1/halving-lines.pdf` | 331,612 | `19e8e71f3ac3487bbb9a6500b55537dffdfc279df9f2f57863ab5c87214d6e17` |
