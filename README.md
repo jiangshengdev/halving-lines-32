@@ -2,11 +2,11 @@
 
 **[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
 
-This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd). The preferred citation identifies the [published Hexagon v2](https://hexagonmath.org/2612.10754v2).
+This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd). The preferred citation identifies the [published Hexagon v3](https://hexagonmath.org/2612.10754v3).
 
 For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-32/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
 
-[Hexagon preprint 2612.10754v2](https://hexagonmath.org/2612.10754v2) · [Author-compiled v3 PDF](preprint/halving-lines.pdf) · [Source and version history](preprint/README.md)
+[Hexagon preprint 2612.10754v3](https://hexagonmath.org/2612.10754v3) · [Official PDF](https://hexagonmath.org/pdf/2612.10754v3) · [Author-compiled v3 PDF](preprint/halving-lines.pdf) · [Source and version history](preprint/README.md)
 
 Cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) for the [CC BY 4.0 paper](preprint/LICENSE). For reproduction, cite the [MIT-licensed proof snapshot, version 1.0.0](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd) separately. See [third-party terms](NOTICE.md).
 

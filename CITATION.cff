@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "The repository manuscript is version 3. The preferred citation is for the published Hexagon version 2. Please cite the paper and the exact reproducible proof snapshot separately. See NOTICE.md for inherited material."
+message: "The preferred citation is for the published Hexagon version 3. Please cite the paper and the exact reproducible proof snapshot separately. See NOTICE.md for inherited material."
 type: software
 title: "The maximum number of halving lines on 32 points"
 authors:
@@ -24,14 +24,14 @@ preferred-citation:
       given-names: "Sheng"
       email: "jiangshengdev@outlook.com"
       orcid: "https://orcid.org/0009-0006-4414-2264"
-  year: 2026
-  month: 12
-  date-published: '2026-12-29'
-  version: '2'
+  year: 2027
+  month: 1
+  date-published: '2027-01-01'
+  version: '3'
   identifiers:
     - type: other
-      value: "hexagon:2612.10754v2"
-  url: "https://hexagonmath.org/2612.10754v2"
+      value: "hexagon:2612.10754v3"
+  url: "https://hexagonmath.org/2612.10754v3"
   license: CC-BY-4.0
 references:
   - type: generic
@@ -44,7 +44,7 @@ references:
     version: '3'
     year: 2027
     month: 1
-    url: "https://github.com/jiangshengdev/halving-lines-32/blob/main/preprint/halving-lines.pdf"
+    url: "https://github.com/jiangshengdev/halving-lines-32/blob/1c6573d9fb18b033e72563110abd888de4bf3ca0/preprint/halving-lines.pdf"
     license: CC-BY-4.0
     notes: "Author manuscript dated 1 January 2027, Git edition. PDF SHA-256 ecc55fb0bb4b71b58112f40ceac5df66dbe372b6427cd5735c69de1719bf37cb."
   - type: software

@@ -14,6 +14,6 @@ For a reproducible report, identify the commit or the SHA-256 of `SHA256SUMS`, t
 
 ## Citation
 
-For the paper, cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) (family name Jiang), *The maximum number of halving lines on 32 points*, [Hexagon 2612.10754v2](https://hexagonmath.org/2612.10754v2), 29 December 2026. The paper is licensed under [CC BY 4.0](preprint/LICENSE).
+For the paper, cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) (family name Jiang), *The maximum number of halving lines on 32 points*, [Hexagon 2612.10754v3](https://hexagonmath.org/2612.10754v3), 1 January 2027. The paper is licensed under [CC BY 4.0](preprint/LICENSE).
 
 For the Lean proof, cite Jiang Sheng, *The maximum number of halving lines on 32 points*, software version 1.0.0, commit [`5e5b24360fdceff12190b96bad8b2d2a25629fcd`](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd). This is the historical proof snapshot cited in the paper. The [MIT license](LICENSE) and [third-party notices](NOTICE.md) describe the terms of reuse.

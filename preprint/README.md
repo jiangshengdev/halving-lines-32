@@ -4,15 +4,17 @@
 
 [Author-compiled PDF, 20 pages](halving-lines.pdf) · [Source](halving-lines.tex) · [AMS template](amsart-template.tex) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-This is the Git manuscript revision. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd) are unchanged. The software citation now links directly to the full proof commit. The original auxiliary script `audit.py` was used during preparation and was not bundled with the paper or the pinned repository. We could not verify a public copy. Section 10.2 describes the independent reproduction route, which does not require that script. The repository’s `upper/replay_audit.py` serves a different purpose.
+[Hexagon 2612.10754v3](https://hexagonmath.org/2612.10754v3) · [Stamped PDF](https://hexagonmath.org/pdf/2612.10754v3) · [Published source](https://hexagonmath.org/src/2612.10754v3)
+
+Hexagon published version 3 on 1 January 2027. The PDF in this directory is the author compilation without the platform stamp. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd) are unchanged. The software citation now links directly to the full proof commit. The original auxiliary script `audit.py` was used during preparation and was not bundled with the paper or the pinned repository. We could not verify a public copy. Section 10.2 describes the independent reproduction route, which does not require that script. The repository’s `upper/replay_audit.py` serves a different purpose.
 
 For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-32/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
 
-## Published version 2
+## Previous version 2
 
 [Hexagon 2612.10754v2](https://hexagonmath.org/2612.10754v2) · [Stamped PDF](https://hexagonmath.org/pdf/2612.10754v2) · [Submitted source](https://hexagonmath.org/src/2612.10754v2) · [Archived Git edition](https://github.com/jiangshengdev/halving-lines-32/tree/56ea674212d48de59449875b9e8f630aa98fda9e/preprint)
 
-Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite the published version and the exact proof revision separately.
+Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite version 3 and the exact proof revision separately.
 
 ## Historical version 1
 
