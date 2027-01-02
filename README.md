@@ -24,6 +24,14 @@ Read the [proof guide](audit/guide.md), [theorem index](audit/h32/roots.tsv), [e
 
 Jiang Sheng directed this AI-generated work. The author has not independently verified the full proof. The paper has not undergone human peer review. See [contributions](CONTRIBUTIONS.md), [license](LICENSE), [third-party terms](NOTICE.md) and [citation metadata](CITATION.cff).
 
+## Proof provenance
+
+The [upper bound](upper/lean/H32/Exact77.lean#L13-L15) uses `H30.word_upper70` and `Cert.W10_10_7.bound`. The [shared file hashes](audit/h30/modules.sha256) and [dependency report](audit/h32/dependencies.txt) document the H30 inputs. They include [finite verification code and 18 binary price inputs inherited from H28](NOTICE.md#shared-proofs-and-certificates).
+
+[Adam Henriksson’s configuration Q](lean/H30/HenrikssonQ.lean) is retained under CC BY 4.0 only for the 30-point regression checks. The [32-point witness](lower/Q77.txt) was constructed independently.
+
+The [updated metadata](palomar/formalization.yaml) distinguishes these dependencies from the H30 certificate packaging reused in the [frozen H32 comparison](https://github.com/jiangshengdev/halving-lines-32/tree/0f0e27ee6f99abd99436362dc5868e723dd38384/palomar). Its `Solution` and `Challenge` modules belong to that snapshot.
+
 ## Reproduce
 
 Use Linux x86-64, Bash, Git, GNU coreutils, Python 3.12 and a C++20 compiler. The quick checks are offline and require no Lean installation.

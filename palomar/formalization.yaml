@@ -1,0 +1,91 @@
+# Updated provenance for the frozen comparison at
+# https://github.com/jiangshengdev/halving-lines-32/tree/0f0e27ee6f99abd99436362dc5868e723dd38384/palomar
+# Solution, Challenge and the alignment below refer to that tree, not main.
+version: "v0.4"
+project:
+  name: The maximum number of halving lines on 32 points
+  description: >-
+    Among all sets of 32 points in the real plane with no three collinear,
+    the largest number of distinct lines leaving 15 points on either side
+    is 77. A rotating projection and bounds on adjacent exchanges prove the
+    upper bound. An explicit integer configuration attains it.
+    This record describes the comparison at commit 0f0e27ee6f99abd99436362dc5868e723dd38384.
+  authors: ["Jiang Sheng"]
+  responsible_maintainers: ["Jiang Sheng"]
+  license: MIT
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D99"]
+sources:
+  - title: The maximum number of halving lines on 32 points
+    authors: ["Jiang Sheng"]
+    id: "https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd"
+    type: other
+    relationship: adapts
+    license: MIT
+    note: The real-plane theorem and its integer witness come from this release.
+  - title: A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers
+    authors: ["Adam Henriksson"]
+    id: "https://hexagonmath.org/2612.07622v1"
+    type: paper
+    relationship: other
+    license: CC-BY-4.0
+    note: >-
+      Appendix A, configuration Q, is preserved unchanged in the earlier
+      30-point regression material only (H30/HenrikssonQ.lean).
+      The 32-point witness in lower/Q77.txt on main was constructed
+      independently. The comparison does not formalize the paper’s result.
+related_formalizations:
+  - id: "https://github.com/jiangshengdev/halving-lines-32/tree/5e5b24360fdceff12190b96bad8b2d2a25629fcd"
+    relationship: adapts
+    note: Same theorem with a separate Challenge and bounded numerals for comparison.
+  - id: "https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc"
+    relationship: builds-on
+    note: >-
+      Jiang Sheng’s MIT-licensed H30 release supplies the 272 shared inputs
+      listed in audit/h30/modules.sha256 on H32 main. H32/Exact77.lean uses
+      H30.word_upper70 and Cert.W10_10_7.bound in the 32-point upper bound.
+  - id: "https://github.com/jiangshengdev/halving-lines-30/tree/1c1473c7e58907f65d8c978e1bf7a3b66f9650b9"
+    relationship: adapts
+    note: >-
+      The H32 comparison reuses Jiang Sheng’s MIT-licensed H30 comparison
+      tree lean/Sharp under
+      palomar/Sharp, including 38 binary price dictionaries in Pages.
+      It adapts PageReader.lean and the Lake layout. The H32 certificate
+      streams are separate.
+  - id: "https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05"
+    relationship: builds-on
+    note: >-
+      Via H30, the MIT-licensed Halving Lines on 28 Points project supplies
+      the Cells, Dense, Model, P988 and Sparse modules under H28/Finite
+      and 18 binary inputs under H28/Finite/Price. H32 main also retains
+      lean/Replay.lean for kernel replay. See NOTICE.md on main.
+status:
+  scope: All 32-point sets in general position in the real plane, including attainment.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: OpenAI Codex
+      tool_setup: Developed the argument, integer witness, proofs, checking tools and comparison layout.
+      prompting_notes: Jiang Sheng chose the problem and directed the work.
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    The type is copied from the cited theorem. Affine lines are counted as
+    sets. The separate Challenge placeholder is excluded from proof counts.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude", "Gemini"]
+  notes: AI reviews concerned the original argument only. No human peer review is claimed.
+alignment:
+  namespace: PalomarH32
+  statements:
+    - source: H32.halving_lines_32_exact at the cited 32-point commit
+      lean: PalomarH32.maximum
+      module: Solution
+      status: proved
+      note: The proof applies the original theorem directly.
